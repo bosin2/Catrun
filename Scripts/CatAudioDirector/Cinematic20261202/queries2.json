@@ -1,0 +1,13 @@
+{"rain_loop":[["rain",15,120],["rain forest night",15,120]],
+"lightning":[["thunder close",1,10],["thunder clap",1,10],["thunderclap",1,12]],
+"cat_meow_small":[["kitten",0.3,5],["meow weak",0.2,5]],
+"cat_hiss":[["hiss angry cat",0.3,5],["kitten hiss",0.2,5]],
+"footsteps_grass":[["footsteps wet grass",1,15],["footsteps leaves",1,15]],
+"cloak_swish":[["cape",0.2,5],["coat whoosh",0.2,5],["cloth whoosh",0.2,5]],
+"armor_clank":[["armor",0.2,4],["armour",0.2,4],["metal armor",0.2,4],["knight",0.2,4]],
+"wildcat_meow_distant":[["cat meowing outside",0.5,10],["cat yowl",0.3,8],["cat calling",0.3,8]],
+"footsteps_run_stone":[["high heels running",1,10],["running marble",1,10],["running hall",1,10]],
+"dress_rustle":[["dress",0.3,8],["fabric drag",0.3,8],["cloth drag",0.3,8],["clothes movement",0.3,8],["petticoat",0.3,8]],
+"panting_female":[["panting",1,15],["breathing heavy",1,15],["heavy breathing",1,15],["female breath",1,15]],
+"wind_gate":[["wind door",3,30],["wind outside",3,40]],
+"bell_small":[["bell jingle small",0.1,3],["little bell",0.1,3]]}

@@ -5,11 +5,13 @@
 #include "CatrunPuzzleRevealComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/LightComponent.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimSingleNodeInstance.h"
 #include "Camera/CameraShakeBase.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -36,13 +38,35 @@ ACatrunStage3Objectives::ACatrunStage3Objectives()
 }
 void ACatrunStage3Objectives::BeginPlay()
 {
+	bEndingPlay = false;
+	bStartingFinalGate = false;
+	bNotifyingFinalGateOpening = false;
 	Super::BeginPlay();
+	DisableGateUnlockGlow();
 	for (auto& Device : Devices) { Device.bReleased = false; UpdateChain(Device); }
 	if (FinalLeafLeft) LeftStart = FinalLeafLeft->GetActorLocation();
 	if (FinalLeafRight) RightStart = FinalLeafRight->GetActorLocation();
 	if (Puzzle) for (auto& Link : Puzzle->Links)
 		if (Link.PuzzleId == LockedPuzzleId) Link.bExternalGateUnlocked = false;
 	if (Puzzle) Puzzle->OnPuzzleEvent.AddUniqueDynamic(this, &ACatrunStage3Objectives::HandlePuzzleEvent);
+}
+void ACatrunStage3Objectives::DisableGateUnlockGlow() const
+{
+	// These three cosmetic lights are driven every tick by the legacy unlock
+	// presenter. Visibility stays off even when that graph changes intensity.
+	// Do not touch castle lighting, OutsideGround or the cinematic white exit card.
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		if (It->GetClass()->GetPathName() != TEXT("/Game/Environment/Stage3/Polish_20261126/BP_S3Polish_Presenter.BP_S3Polish_Presenter_C")) continue;
+		TInlineComponentArray<ULightComponent*> Lights;
+		It->GetComponents(Lights);
+		for (auto* Light : Lights)
+			if (Light && (Light->GetFName() == TEXT("GateLight0") || Light->GetFName() == TEXT("GateLight1") || Light->GetFName() == TEXT("GateLight2")))
+			{
+				Light->SetVisibility(false);
+				Light->SetHiddenInGame(true);
+			}
+	}
 }
 void ACatrunStage3Objectives::HandlePuzzleEvent(FName, ECatrunStatueEvent Event, int32)
 {
@@ -225,11 +249,14 @@ void ACatrunStage3Objectives::FinishInteraction(bool bInterrupted)
 }
 void ACatrunStage3Objectives::EndPlay(const EEndPlayReason::Type Reason)
 {
+	bEndingPlay = true;
 	FinishInteraction(true); Super::EndPlay(Reason);
 }
 void ACatrunStage3Objectives::Tick(float DeltaSeconds)
 {
+	if (!IsFinalGateOwnerActive() || bNotifyingFinalGateOpening) return;
 	Super::Tick(DeltaSeconds);
+	if (!IsFinalGateOwnerActive()) return;
 	// Once started, the final gate is a timed presentation: cat state, reveals and the statue seat no
 	// longer gate it (only a world pause stops it, because this actor does not tick while paused).
 	if (bFinalRevealPending)
@@ -267,29 +294,51 @@ void ACatrunStage3Objectives::Tick(float DeltaSeconds)
 	// The independent final gate opens only at the final hall. Existing D1/D2 remain statue-driven.
 	if (FVector::DistSquared2D(Cat->GetActorLocation(),(LeftStart+RightStart)*.5)>FMath::Square(400.f)) return;
 	BeginFinalGate();
-	if (bFinalGateOpen) AdvanceFinalGate(DeltaSeconds);
+	// A Blueprint opening listener can end this actor synchronously.
+	if (IsFinalGateOwnerActive() && bFinalGateOpen) AdvanceFinalGate(DeltaSeconds);
 }
 void ACatrunStage3Objectives::BeginFinalGate()
 {
-	if (bFinalGateOpen || bFinalRevealPending || !FinalLeafLeft || !FinalLeafRight) return;
+	if (!IsFinalGateOwnerActive() || bStartingFinalGate || bFinalGateOpen || bFinalRevealPending || !FinalLeafLeft || !FinalLeafRight) return;
 	FBox Bounds = FinalLeafLeft->GetComponentsBoundingBox(true) + FinalLeafRight->GetComponentsBoundingBox(true);
 	if (!Bounds.IsValid) Bounds = FBox::BuildAABB((LeftStart+RightStart)*.5, FVector(50.f));
 	AActor* const OtherLeaf[] = { FinalLeafRight.Get() };
-	if (FinalReveal && FinalReveal->BeginReveal(FinalRevealId(), FinalLeafLeft, Bounds, OtherLeaf))
+	// BeginReveal broadcasts ToGate before returning. A listener's duplicate request must not
+	// mistake that in-progress acquisition for a failed reveal and announce an early opening.
+	bStartingFinalGate = true;
+	const bool bRevealStarted = FinalReveal && FinalReveal->BeginReveal(FinalRevealId(), FinalLeafLeft, Bounds, OtherLeaf);
+	if (!IsFinalGateOwnerActive()) return;
+	bStartingFinalGate = false;
+	if (bRevealStarted)
 	{
 		bFinalRevealPending = true;
 		return;
 	}
 	// Presentation unavailable (disabled, contended or aborted): gameplay never waits on it.
-	bFinalGateOpen = true;
-	FinalHoldTime = 0.f;
+	CommitFinalGateOpening();
 }
-void ACatrunStage3Objectives::OpenFinalGate(float DeltaSeconds)
+bool ACatrunStage3Objectives::IsFinalGateOwnerActive() const
 {
+	return IsValid(this) && !bEndingPlay && !IsActorBeingDestroyed()
+		&& !HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed) && GetWorld() && !GetWorld()->bIsTearingDown;
+}
+bool ACatrunStage3Objectives::CommitFinalGateOpening()
+{
+	if (!IsFinalGateOwnerActive() || bFinalGateOpen || bNotifyingFinalGateOpening) return false;
+	// Commit every observable field before calling external code. Reentrant requests see an open gate,
+	// and a manually reentered Tick cannot advance the leaves in the middle of this notification.
 	bFinalRevealPending = false;
 	bFinalGateOpen = true;
 	FinalHoldTime = 0.f;
-	AdvanceFinalGate(DeltaSeconds);
+	bNotifyingFinalGateOpening = true;
+	OnFinalGateOpening.Broadcast();
+	if (!IsFinalGateOwnerActive()) return false;
+	bNotifyingFinalGateOpening = false;
+	return true;
+}
+void ACatrunStage3Objectives::OpenFinalGate(float DeltaSeconds)
+{
+	if (CommitFinalGateOpening()) AdvanceFinalGate(DeltaSeconds);
 }
 bool ACatrunStage3Objectives::IsFinalRevealOpening() const
 {
@@ -306,7 +355,10 @@ float ACatrunStage3Objectives::FinalGateOffsetAt(float Seconds)
 }
 void ACatrunStage3Objectives::AdvanceFinalGate(float DeltaSeconds)
 {
-	if (!FinalLeafLeft || !FinalLeafRight) { SetActorTickEnabled(false); return; }
+	if (!IsValid(FinalLeafLeft) || !IsValid(FinalLeafRight)
+		|| FinalLeafLeft->IsActorBeingDestroyed() || FinalLeafRight->IsActorBeingDestroyed()
+		|| FinalLeafLeft->HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed)
+		|| FinalLeafRight->HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed)) { SetActorTickEnabled(false); return; }
 	const bool bWasOpen = FinalGateTime>=FinalGateDuration;
 	FinalGateTime=FMath::Min(FinalGateTime+FMath::Max(0.f,DeltaSeconds),FinalGateDuration);
 	if (FinalGateTime>=FinalGateDuration-1e-4f) FinalGateTime=FinalGateDuration;

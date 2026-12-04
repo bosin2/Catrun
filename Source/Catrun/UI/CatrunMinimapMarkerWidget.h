@@ -4,7 +4,7 @@
 #include "Blueprint/UserWidget.h"
 #include "CatrunMinimapMarkerWidget.generated.h"
 
-enum class ECatrunMinimapGlyph : uint8 { Cat, Armor, Candle };
+enum class ECatrunMinimapGlyph : uint8 { Cat, Armor, Candle, Basket, SealRing, ReleasedRing };
 
 /** Flat translucent silhouettes. Map position and visibility stay with the presenter. */
 UCLASS(Abstract, meta=(DisableNativeTick))
@@ -42,4 +42,28 @@ class CATRUN_API UCatrunMinimapCandleMarker : public UCatrunMinimapMarkerWidget
  GENERATED_BODY()
 public:
  UCatrunMinimapCandleMarker() { Glyph = ECatrunMinimapGlyph::Candle; Side = 18.f; }
+};
+
+UCLASS(meta=(DisableNativeTick))
+class CATRUN_API UCatrunMinimapBasketMarker : public UCatrunMinimapMarkerWidget
+{
+ GENERATED_BODY()
+public:
+ UCatrunMinimapBasketMarker() { Glyph = ECatrunMinimapGlyph::Basket; Side = 21.f; }
+};
+
+UCLASS(meta=(DisableNativeTick))
+class CATRUN_API UCatrunMinimapSealRingMarker : public UCatrunMinimapMarkerWidget
+{
+ GENERATED_BODY()
+public:
+ UCatrunMinimapSealRingMarker() { Glyph = ECatrunMinimapGlyph::SealRing; Side = 22.f; }
+};
+
+UCLASS(meta=(DisableNativeTick))
+class CATRUN_API UCatrunMinimapReleasedRingMarker : public UCatrunMinimapMarkerWidget
+{
+ GENERATED_BODY()
+public:
+ UCatrunMinimapReleasedRingMarker() { Glyph = ECatrunMinimapGlyph::ReleasedRing; Side = 20.f; }
 };

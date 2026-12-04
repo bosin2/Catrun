@@ -1,0 +1,1522 @@
+{
+  "success": true,
+  "engine": "BLENDER_EEVEE",
+  "samples": 16,
+  "resolution": [
+    960,
+    960
+  ],
+  "fps": 30,
+  "render_source_frames": [
+    1,
+    91
+  ],
+  "video_frames": 135,
+  "video_seconds": 4.5,
+  "video_source_frame_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "audio": "none",
+  "saved_blend": false,
+  "source_files_before": {
+    "source": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+    "work": "7ad5098e265ff4c0b1a370c5cb7458820d8dd3e17e6a878d05962520eabeb5b4",
+    "ue_mesh": "9b5b3cf9a6e633b3ae040443c8cc956326035a616445d38e76b1d49d7dd98a4e",
+    "ue_skeleton": "d3e475cdc1e408c114c932fa7e6866735e14fae587cc0c6355744a28e59d9b01"
+  },
+  "signature_before": "833820a4ee74d0d4a841c6ea01f3ec857f46b592ad4a74082415189a5d633f3a",
+  "color_management": {
+    "view": {
+      "look": "None",
+      "view_transform": "AgX",
+      "exposure": 0.0,
+      "gamma": 1.0,
+      "curve_mapping": null,
+      "use_curve_mapping": false,
+      "use_white_balance": false,
+      "white_balance_temperature": 6500.0,
+      "white_balance_tint": 10.0,
+      "white_balance_whitepoint": [
+        0.9993047714233398,
+        1.0003489255905151,
+        0.9985780119895935
+      ],
+      "is_hdr": false,
+      "support_emulation": true
+    },
+    "display": {
+      "display_device": "sRGB",
+      "emulation": "AUTO"
+    },
+    "sequencer": {
+      "name": "sRGB"
+    }
+  },
+  "ffmpeg": "C:\\Users\\whghk\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe",
+  "ffprobe": "C:\\Users\\whghk\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffprobe.exe",
+  "outputs": [
+    {
+      "camera": {
+        "name": "cam_A_turnside",
+        "location": [
+          0.30000001192092896,
+          -0.3799999952316284,
+          0.17000000178813934
+        ],
+        "target": [
+          0.0,
+          -0.009999999776482582,
+          0.10000000149011612
+        ],
+        "rotation_quaternion_wxyz": [
+          0.713281512260437,
+          0.6161227822303772,
+          0.2183954268693924,
+          0.2528350353240967
+        ],
+        "type": "ORTHO",
+        "ortho_scale": 0.34899213910102844,
+        "clip_start": 0.1643141806125641,
+        "clip_end": 0.7333903312683105,
+        "margin_each_edge": 0.05,
+        "checked_frames": 91,
+        "checked_corners": 728,
+        "screen_min": [
+          0.16601748764514923,
+          0.162095308303833
+        ],
+        "screen_max": [
+          0.9500001668930054,
+          0.9249623417854309
+        ],
+        "fixed_camera": true
+      },
+      "frames": [
+        {
+          "source_frame": 1,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0001.png",
+          "bytes": 850294,
+          "sha256": "85ff8cbb022304994057966e8e9f8834d0bbe77bf6ddb94062236e6865a9e48b"
+        },
+        {
+          "source_frame": 2,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0002.png",
+          "bytes": 850319,
+          "sha256": "f2be5e92c28ee38fef6e3def0dc52979721948f539424ed76e6bea9f76f119ab"
+        },
+        {
+          "source_frame": 3,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0003.png",
+          "bytes": 850458,
+          "sha256": "5883cb914dfe6616be1ad578e55251589b884d8e2c3c3786c798a2d5372902a5"
+        },
+        {
+          "source_frame": 4,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0004.png",
+          "bytes": 850398,
+          "sha256": "0ef28559dc2fc7406b766cb8b28b6c6b9cfeab31288e59e83a3f064b48377b58"
+        },
+        {
+          "source_frame": 5,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0005.png",
+          "bytes": 850335,
+          "sha256": "c6631ad0dd915516fe2665bad36f3d5a7600e72289f88c9a23bbed147f14e0b0"
+        },
+        {
+          "source_frame": 6,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0006.png",
+          "bytes": 851995,
+          "sha256": "b9d2182c7d831b6793a35e7acface78fa257ca6840fed3cdd5a9819ad7dfa12f"
+        },
+        {
+          "source_frame": 7,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0007.png",
+          "bytes": 852513,
+          "sha256": "992de1d8a3489cf24a2ddbd42a818c62e52c1415ec4a8c82eefa67ac56e7fcfe"
+        },
+        {
+          "source_frame": 8,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0008.png",
+          "bytes": 852596,
+          "sha256": "d5b42103b6b9138a2a3178d4ec545686a9c58b6fc3f91b4f155ca236e75ca740"
+        },
+        {
+          "source_frame": 9,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0009.png",
+          "bytes": 852957,
+          "sha256": "b3ce060946bcaca0003fd0e10ae75da03a152dac7be5bda5fb21f46e258b41e3"
+        },
+        {
+          "source_frame": 10,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0010.png",
+          "bytes": 853054,
+          "sha256": "a9f9bf582dd5a316229f912e45cdab0223739d7e5a3ec752c205ecc1121e73aa"
+        },
+        {
+          "source_frame": 11,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0011.png",
+          "bytes": 852807,
+          "sha256": "81b146813a597ac7d6ad3e1db68421c8a7d063bcbd886c439e8ccc8ac9128639"
+        },
+        {
+          "source_frame": 12,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0012.png",
+          "bytes": 853183,
+          "sha256": "48628b27c45ac8b6ab516759b5a3b1e7658b7057d70f4464ae2293e347b5bea0"
+        },
+        {
+          "source_frame": 13,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0013.png",
+          "bytes": 852706,
+          "sha256": "8c7f6b1486fc71c84324baf6f2990e8efc51285108fb1e18b37da7e9fc191761"
+        },
+        {
+          "source_frame": 14,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0014.png",
+          "bytes": 856383,
+          "sha256": "226e8597fc0572530d05a2f437bf2e899ccbf72ba566c13116d3d7d8cc729be1"
+        },
+        {
+          "source_frame": 15,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0015.png",
+          "bytes": 860082,
+          "sha256": "7ba273095c798b6dbc917ad430ce100a9d75e1b9b3b13ebfb5b3cd707809ecd2"
+        },
+        {
+          "source_frame": 16,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0016.png",
+          "bytes": 862766,
+          "sha256": "c456acdd9c6a9c781c7cc50c8806cf6c2613a22d379eb66ec99967ac70e97019"
+        },
+        {
+          "source_frame": 17,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0017.png",
+          "bytes": 861864,
+          "sha256": "4d69f4bd68d977e1b87766a34b1eba4ee1b5d390c5a04404d0a824c251550839"
+        },
+        {
+          "source_frame": 18,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0018.png",
+          "bytes": 857976,
+          "sha256": "35edc34c0a17c3f32e7fcdeb6e788f51ccee8f0a5a98bf9bb93cea26d90056bf"
+        },
+        {
+          "source_frame": 19,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0019.png",
+          "bytes": 859760,
+          "sha256": "1c37287d1dc88826df82151c7bf8512e01bfdb541590bfc1e13580c218d4177b"
+        },
+        {
+          "source_frame": 20,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0020.png",
+          "bytes": 857116,
+          "sha256": "3a8bc98e8d48ef1e2baf4bd8a975a9de4d01110ea1bcc43830a5ec6598917056"
+        },
+        {
+          "source_frame": 21,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0021.png",
+          "bytes": 855826,
+          "sha256": "38288e6e10b4e211596d654d37b5003c4b3cc7968c4d0be97190b74d9f90247b"
+        },
+        {
+          "source_frame": 22,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0022.png",
+          "bytes": 856000,
+          "sha256": "0834c0a5c1fe1fb8cf775b35cd1d9c757f201b2f1e189d90f1367d8fb88b0b87"
+        },
+        {
+          "source_frame": 23,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0023.png",
+          "bytes": 856555,
+          "sha256": "c2abe822b9e9aa4a460403a2bd2b1a87f3282640dc1e2518c0e1628ef602edc0"
+        },
+        {
+          "source_frame": 24,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0024.png",
+          "bytes": 856592,
+          "sha256": "20a6d064a317c9e358f5b60a31d658b472cda7c696e9eb791e85e0ff0cf62714"
+        },
+        {
+          "source_frame": 25,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0025.png",
+          "bytes": 856809,
+          "sha256": "baa3d19f09fc16d981fc2e09cd640f326d8ea1465e341b2abe2c5c4c13f13a60"
+        },
+        {
+          "source_frame": 26,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0026.png",
+          "bytes": 857316,
+          "sha256": "5ec1e9f5ca7f9afc4c212bd771fc5dcded144638f3aa8c952eec6bf414a43ddb"
+        },
+        {
+          "source_frame": 27,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0027.png",
+          "bytes": 857875,
+          "sha256": "c172a80daa92b72836fc3e571a759a43325360b5f09961ecec3cfa02946f880b"
+        },
+        {
+          "source_frame": 28,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0028.png",
+          "bytes": 857379,
+          "sha256": "ed97e7af6fa58560371f4ee239070826d32bee8a64dea803600db444cc2d05c6"
+        },
+        {
+          "source_frame": 29,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0029.png",
+          "bytes": 857753,
+          "sha256": "cefe0ed0ec9c49932cdcf806642bd695bc0558c6b6c62f89c16503124b38682f"
+        },
+        {
+          "source_frame": 30,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0030.png",
+          "bytes": 858138,
+          "sha256": "b3d24541af945ae05f3ce7b8000f3e7243cbb04de8a419c6c27d5f2d90bf79e4"
+        },
+        {
+          "source_frame": 31,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0031.png",
+          "bytes": 858155,
+          "sha256": "bbd8c2b85d72faa95f676c287513ae20bc8f29f4d8f5e4785e0c8eb9eed2658a"
+        },
+        {
+          "source_frame": 32,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0032.png",
+          "bytes": 858344,
+          "sha256": "88f8aaa17ee5b0579fdab045d78c3ddaae7babe6c9a8f42f2b62a50f0a9a7c8b"
+        },
+        {
+          "source_frame": 33,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0033.png",
+          "bytes": 858049,
+          "sha256": "a0079d7c8368891660fa235be63a9488583159b3dd73a293268f786504cdeae1"
+        },
+        {
+          "source_frame": 34,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0034.png",
+          "bytes": 858004,
+          "sha256": "7c48cdefeb82347294dc2d8e5281012d1227abde13b01bc50cd682dbd4ecb2b2"
+        },
+        {
+          "source_frame": 35,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0035.png",
+          "bytes": 858224,
+          "sha256": "5ded9b0c8a08d1b4c9c76140c8c03bae7c402b31d1850aadd753643223386439"
+        },
+        {
+          "source_frame": 36,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0036.png",
+          "bytes": 857787,
+          "sha256": "7cec51742a6d0b883a388a6ba0263572fab947c85589be4474711f570a43ed5f"
+        },
+        {
+          "source_frame": 37,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0037.png",
+          "bytes": 857705,
+          "sha256": "617aab035b5d360e9986418d3e9c95b0320c2d924682ed6484482ff0aafc4424"
+        },
+        {
+          "source_frame": 38,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0038.png",
+          "bytes": 857958,
+          "sha256": "03ee010df2c64c9d018f5e872d675444eb15ba6eb5c99d0b928744f06e3bcfd2"
+        },
+        {
+          "source_frame": 39,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0039.png",
+          "bytes": 857889,
+          "sha256": "556f04cd629c08f84e385705caf6dc3bbb45b3ac8dba2b595651aab6612a686d"
+        },
+        {
+          "source_frame": 40,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0040.png",
+          "bytes": 858150,
+          "sha256": "df084f4db4a57a72d171174bbc5f01187ad90c9b375761f39987a25a28e1bff3"
+        },
+        {
+          "source_frame": 41,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0041.png",
+          "bytes": 858274,
+          "sha256": "fab922b46a7d515162e239f7618d842424cd0e5505bb4807c3e76d27ad8c332d"
+        },
+        {
+          "source_frame": 42,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0042.png",
+          "bytes": 858473,
+          "sha256": "b2ca8ba7bb58fe10288a33991206046743186a4157fbc34097904fa665f0dca6"
+        },
+        {
+          "source_frame": 43,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0043.png",
+          "bytes": 858287,
+          "sha256": "4d3df632d5c3ddb38d579055c8908cca2d2ea1fa5a32c58bccafa51c91acb306"
+        },
+        {
+          "source_frame": 44,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0044.png",
+          "bytes": 858513,
+          "sha256": "53339eef7515837264e685e00240c5737a30c2e7bdd243e4c5529c76c52e71b9"
+        },
+        {
+          "source_frame": 45,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0045.png",
+          "bytes": 858520,
+          "sha256": "948beb2dc1330cc40622d13244b11e6ad91d120d67791e450fb125f765db2af4"
+        },
+        {
+          "source_frame": 46,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0046.png",
+          "bytes": 858787,
+          "sha256": "fb477d119a768c8843bdf24f7e0dbf5f730a866db4ce9b86284f8b1071c0b261"
+        },
+        {
+          "source_frame": 47,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0047.png",
+          "bytes": 858691,
+          "sha256": "04c6b29618772f76c3ff90825e6a27cb25a8cc67f3b9be23f9140901cc97a80a"
+        },
+        {
+          "source_frame": 48,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0048.png",
+          "bytes": 859078,
+          "sha256": "fb0cc698ced19192d71907bd8cd5fc3be49338abd57cd9cc5548468c374f5d5b"
+        },
+        {
+          "source_frame": 49,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0049.png",
+          "bytes": 859190,
+          "sha256": "e8f5725612a2311bfd6ae92bc9ae4263870399a5d0b757f691e0b65f562154a7"
+        },
+        {
+          "source_frame": 50,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0050.png",
+          "bytes": 858979,
+          "sha256": "b7c2fe125336466fc59af508c7129bcc69fdaaa3f08c2d8585b67c561fbc0872"
+        },
+        {
+          "source_frame": 51,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0051.png",
+          "bytes": 858819,
+          "sha256": "a45f792d2aee70766c804d96dfd8bda2278fcd3eb4546b7552d2a14daa44a8ca"
+        },
+        {
+          "source_frame": 52,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0052.png",
+          "bytes": 858849,
+          "sha256": "5415530890c7792895df21fa1060d52c746ea553225c8a07c67f4fd9814b875b"
+        },
+        {
+          "source_frame": 53,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0053.png",
+          "bytes": 858915,
+          "sha256": "7870e2ac987a01144659d548e6b888216db1cea4b4ee8963e5d9896845f5a6ff"
+        },
+        {
+          "source_frame": 54,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0054.png",
+          "bytes": 858676,
+          "sha256": "3f13caac0bc448fea76c662a1f70b0086a2bb123e37c67340d091960632e2e9b"
+        },
+        {
+          "source_frame": 55,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0055.png",
+          "bytes": 858588,
+          "sha256": "18958c585dad26a68b3071235f15897c09fc17d47b8cd6ea6828b468578233f3"
+        },
+        {
+          "source_frame": 56,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0056.png",
+          "bytes": 858274,
+          "sha256": "05db287e8ae87298d39f56957cad16bc218f9a62f193f7598d78f2e67d915fba"
+        },
+        {
+          "source_frame": 57,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0057.png",
+          "bytes": 858402,
+          "sha256": "b99f3e0bf25910441eedb88e0ba60d651f2a23fe88f6640dd2b4fa5a2dd5bb4a"
+        },
+        {
+          "source_frame": 58,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0058.png",
+          "bytes": 858460,
+          "sha256": "5d5180ca1aa9b66aacc2f7e176b6334496a4f5b910e5f1851fef575dccef3996"
+        },
+        {
+          "source_frame": 59,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0059.png",
+          "bytes": 858591,
+          "sha256": "1e0a46440a69bac168f7e6f4eceba50fe7b347092146beb17fc0fc4add76b743"
+        },
+        {
+          "source_frame": 60,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0060.png",
+          "bytes": 858620,
+          "sha256": "99bf865311210b986131f391f9abcac6bd7b98dbcddd459ad996edbad4ca9f4d"
+        },
+        {
+          "source_frame": 61,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0061.png",
+          "bytes": 858690,
+          "sha256": "cb05802a1e60a3529411eb43fdf1d8d307838b3c8c6348a2947ca8691c221d3b"
+        },
+        {
+          "source_frame": 62,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0062.png",
+          "bytes": 858335,
+          "sha256": "44cb04e4778ba1cd86234b9e6fc6c2bb511fd1c8219dc7de17df18972354799f"
+        },
+        {
+          "source_frame": 63,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0063.png",
+          "bytes": 858626,
+          "sha256": "5b60559c33ddf4c9fc110e8d54d1b5c31d048627a98afaf937d341f231512b90"
+        },
+        {
+          "source_frame": 64,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0064.png",
+          "bytes": 858381,
+          "sha256": "811daf58ddcd0904011d9cb488ba11de17f080550151814257e2f45372a644ac"
+        },
+        {
+          "source_frame": 65,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0065.png",
+          "bytes": 858555,
+          "sha256": "0e79b7ebc6b19649dc1f25dc7f8814d8d3681e3ed3503a0b663959bb62053020"
+        },
+        {
+          "source_frame": 66,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0066.png",
+          "bytes": 858196,
+          "sha256": "84cd95dd22d1abb24f35abf5f732aaf87e7d91e72c32cac4c2bfa92bb565575b"
+        },
+        {
+          "source_frame": 67,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0067.png",
+          "bytes": 858126,
+          "sha256": "b8d560042e7539727a07f96dba20fd0ebb4f6e17c1bf0340cfd6c0ceec6274d2"
+        },
+        {
+          "source_frame": 68,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0068.png",
+          "bytes": 858436,
+          "sha256": "ccddcff8ca013d0f91d1b2f734f95ba2c3e42a5df74417675a0b2b40dbea5ee7"
+        },
+        {
+          "source_frame": 69,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0069.png",
+          "bytes": 858392,
+          "sha256": "fba44f257b9ff4aac08ce0e0437444707167167fef80e612c5aa96b66270b740"
+        },
+        {
+          "source_frame": 70,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0070.png",
+          "bytes": 858571,
+          "sha256": "eb3389f488b896de50c604a83625f10da7a52c7f8e75b5ed02a2ee3d54c5cb6e"
+        },
+        {
+          "source_frame": 71,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0071.png",
+          "bytes": 858442,
+          "sha256": "e4d04c39cf70390892bfe6430aae03d5107ef77e003a66d3506cd3d54484bccf"
+        },
+        {
+          "source_frame": 72,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0072.png",
+          "bytes": 858414,
+          "sha256": "744dfbd4061ff8ecfe15556c2b90409bc125bcdf75e9df79cf0c87d7ad2439d4"
+        },
+        {
+          "source_frame": 73,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0073.png",
+          "bytes": 858378,
+          "sha256": "42591a140dd1c0bedc477864cf82564047c01eed8983dafb57299f34b74c7ccf"
+        },
+        {
+          "source_frame": 74,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0074.png",
+          "bytes": 858243,
+          "sha256": "2899766ec2abe39ebd258b97c0fd72f8dc9b5e387160c1f7a87f4c37ca1ba0cd"
+        },
+        {
+          "source_frame": 75,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0075.png",
+          "bytes": 858235,
+          "sha256": "0be8b43853bb2069839e37f58a6f723e3b9e094ddecd399c7d242482abb574ea"
+        },
+        {
+          "source_frame": 76,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0076.png",
+          "bytes": 858145,
+          "sha256": "ff21bff87f69900ecdf42fff456428059a810c59ccbc77cf95d83708be4dfcc5"
+        },
+        {
+          "source_frame": 77,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0077.png",
+          "bytes": 857892,
+          "sha256": "d2d28268f6023c60c4b5ef8b0a7881381a97cba2cfdbc9b14021c0964cba274c"
+        },
+        {
+          "source_frame": 78,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0078.png",
+          "bytes": 857748,
+          "sha256": "7ea27739c860cee2d22c044308e27fda8984cebee927eaa34a45caddc3dec54b"
+        },
+        {
+          "source_frame": 79,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0079.png",
+          "bytes": 857754,
+          "sha256": "e8323106a683d3e4c9c182bc6317342c0df0b44b2ac8fe3f742dbe7fd8d85bb5"
+        },
+        {
+          "source_frame": 80,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0080.png",
+          "bytes": 857477,
+          "sha256": "2969099fbcf5eba7bb0d3cb311f2d7b0a86f22a7fd880c97a01deee757da5e66"
+        },
+        {
+          "source_frame": 81,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0081.png",
+          "bytes": 857436,
+          "sha256": "d0571ae8ea6a9c2a4e23aa1aca66cadb1adb0cdf0b49f3a83d1bf43e66e4c4c6"
+        },
+        {
+          "source_frame": 82,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0082.png",
+          "bytes": 857592,
+          "sha256": "adc0b17d2330e804312b2303bedd106717544db7940255a19f9dd2b4ac92c3da"
+        },
+        {
+          "source_frame": 83,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0083.png",
+          "bytes": 858077,
+          "sha256": "a92ef4cdea4ed5a09875974bb33c11a826f14a585340bfdf87b337af590ec578"
+        },
+        {
+          "source_frame": 84,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0084.png",
+          "bytes": 857797,
+          "sha256": "ff370dc52ac26675d39f5369f75f55164b3a64bb28e85a35d0ad043de6ce47ca"
+        },
+        {
+          "source_frame": 85,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0085.png",
+          "bytes": 858150,
+          "sha256": "e41c31efd711b9b5cedc6d00392af9b627a3be8b05e3042df807073639f8204d"
+        },
+        {
+          "source_frame": 86,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0086.png",
+          "bytes": 858274,
+          "sha256": "004cbbde0af01aa6a4c15263b35eeedc11476de0858d4e375fc0692f74d339c2"
+        },
+        {
+          "source_frame": 87,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0087.png",
+          "bytes": 858473,
+          "sha256": "37f8154c187f4b2684c68984b5f7d3ac145a82ba11043191eec8e0c0df23b7db"
+        },
+        {
+          "source_frame": 88,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0088.png",
+          "bytes": 858287,
+          "sha256": "e71a70697f8e74e9490d1a50883093e7355b78d69517bb1111885e1aadeebd1f"
+        },
+        {
+          "source_frame": 89,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0089.png",
+          "bytes": 858513,
+          "sha256": "07890b4d33c6ced332a4df2f6aa6a0d552ced59f87c7f57f92c8883829c05735"
+        },
+        {
+          "source_frame": 90,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0090.png",
+          "bytes": 858520,
+          "sha256": "b8d73e774c7799c9134fe86da42eed3006060b84c0ba4d474878e151462e3571"
+        },
+        {
+          "source_frame": 91,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_A_turnside\\f0091.png",
+          "bytes": 858787,
+          "sha256": "4dd2a06d3b43e2cadb23831ba128af8b8a3d402a918d0baf3116cc7ca2e392e4"
+        }
+      ],
+      "stills": [
+        {
+          "source_frame": 1,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f001.png",
+          "bytes": 850294,
+          "sha256": "85ff8cbb022304994057966e8e9f8834d0bbe77bf6ddb94062236e6865a9e48b"
+        },
+        {
+          "source_frame": 13,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f013.png",
+          "bytes": 852706,
+          "sha256": "8c7f6b1486fc71c84324baf6f2990e8efc51285108fb1e18b37da7e9fc191761"
+        },
+        {
+          "source_frame": 22,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f022.png",
+          "bytes": 856000,
+          "sha256": "0834c0a5c1fe1fb8cf775b35cd1d9c757f201b2f1e189d90f1367d8fb88b0b87"
+        },
+        {
+          "source_frame": 30,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f030.png",
+          "bytes": 858138,
+          "sha256": "b3d24541af945ae05f3ce7b8000f3e7243cbb04de8a419c6c27d5f2d90bf79e4"
+        },
+        {
+          "source_frame": 46,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f046.png",
+          "bytes": 858787,
+          "sha256": "fb477d119a768c8843bdf24f7e0dbf5f730a866db4ce9b86284f8b1071c0b261"
+        },
+        {
+          "source_frame": 68,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f068.png",
+          "bytes": 858436,
+          "sha256": "ccddcff8ca013d0f91d1b2f734f95ba2c3e42a5df74417675a0b2b40dbea5ee7"
+        },
+        {
+          "source_frame": 91,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside_f091.png",
+          "bytes": 858787,
+          "sha256": "4dd2a06d3b43e2cadb23831ba128af8b8a3d402a918d0baf3116cc7ca2e392e4"
+        }
+      ],
+      "video": {
+        "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_A_turnside.mp4",
+        "bytes": 218944,
+        "sha256": "019c2580effe31fd4bbe22ef7c83bbfb8be2dd2349b5f1508b2cf1f03b67fc8c",
+        "ffprobe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 960,
+              "height": 960,
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "30/1",
+              "duration": "4.500000",
+              "nb_frames": "135",
+              "nb_read_frames": "135"
+            }
+          ],
+          "format": {
+            "duration": "4.500000"
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "name": "cam_B_gazeside",
+        "location": [
+          0.30000001192092896,
+          0.36000001430511475,
+          0.1899999976158142
+        ],
+        "target": [
+          0.0,
+          -0.009999999776482582,
+          0.10000000149011612
+        ],
+        "rotation_quaternion_wxyz": [
+          0.25724050402641296,
+          0.21318873763084412,
+          0.6014338135719299,
+          0.7257101535797119
+        ],
+        "type": "ORTHO",
+        "ortho_scale": 0.33123838901519775,
+        "clip_start": 0.15141595900058746,
+        "clip_end": 0.723688006401062,
+        "margin_each_edge": 0.05,
+        "checked_frames": 91,
+        "checked_corners": 728,
+        "screen_min": [
+          0.08941779285669327,
+          0.11533066630363464
+        ],
+        "screen_max": [
+          0.8919199705123901,
+          0.949999988079071
+        ],
+        "fixed_camera": true
+      },
+      "frames": [
+        {
+          "source_frame": 1,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0001.png",
+          "bytes": 849265,
+          "sha256": "cfd0bf961c89cfc5ee50c67e3f960f3df8140a22abb5ed2ab07eaa653647cd38"
+        },
+        {
+          "source_frame": 2,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0002.png",
+          "bytes": 849249,
+          "sha256": "abf554313291b9842f124197f4207f692aada2a60aaaba5636088601f21cd90c"
+        },
+        {
+          "source_frame": 3,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0003.png",
+          "bytes": 849235,
+          "sha256": "fb8edd5673878517f9600376b7932df02e26f5a283d02492589fe14f63f32180"
+        },
+        {
+          "source_frame": 4,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0004.png",
+          "bytes": 849094,
+          "sha256": "53d36197bf2bd05c26c281946c84731a826203545cac059b792936a450f817ec"
+        },
+        {
+          "source_frame": 5,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0005.png",
+          "bytes": 849113,
+          "sha256": "87d7907cc020823269c1d06088d73e0d6fae2ec03cf8b270ccb668c0dad81af6"
+        },
+        {
+          "source_frame": 6,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0006.png",
+          "bytes": 850383,
+          "sha256": "da0b8e709326847fa7d1112bd6cefdba7002c31c412865231a2f9e20191752d3"
+        },
+        {
+          "source_frame": 7,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0007.png",
+          "bytes": 851075,
+          "sha256": "2ce4566ae4e47e3df7d74b85b37026e4e7bf10006d45e787a803c9fd117db64e"
+        },
+        {
+          "source_frame": 8,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0008.png",
+          "bytes": 852388,
+          "sha256": "7ea593c8717d8c4f276078b93e9d9faf0a6c70513be722b7da6edf9f017653eb"
+        },
+        {
+          "source_frame": 9,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0009.png",
+          "bytes": 852970,
+          "sha256": "2729ef3c0b219e99fcbecf90f4570a7e761ae5dc9adc548a9fd4521872156536"
+        },
+        {
+          "source_frame": 10,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0010.png",
+          "bytes": 852350,
+          "sha256": "a9f681c1602181dd889aafab222b9ef382b01d1279b7c95dea9a38c81ce47506"
+        },
+        {
+          "source_frame": 11,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0011.png",
+          "bytes": 850967,
+          "sha256": "7622dabeba1415067f45044d95497a231feb5cb7040e4f6d57d205b149de4a66"
+        },
+        {
+          "source_frame": 12,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0012.png",
+          "bytes": 851264,
+          "sha256": "5cea3ce331e5c265695fcce64c7a7a4d4f3684c239ea34c4f84bef8a2d5c8f65"
+        },
+        {
+          "source_frame": 13,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0013.png",
+          "bytes": 850871,
+          "sha256": "7e6f8bc7b2022276ecc21ef8b86e2aa9f71f6c3e27d296ba6983a75dc67e65eb"
+        },
+        {
+          "source_frame": 14,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0014.png",
+          "bytes": 864566,
+          "sha256": "9661681cad6442285b675374c4df97d6daa42cdbd84a4706749f7f0fab970957"
+        },
+        {
+          "source_frame": 15,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0015.png",
+          "bytes": 872641,
+          "sha256": "0f3db029fa25513bdcc9ce63e667b342787d1bf2118ea04df6fd9f4bbe2b461a"
+        },
+        {
+          "source_frame": 16,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0016.png",
+          "bytes": 880302,
+          "sha256": "170a2ee2dd63690e5c9f78b2ba4c78da854a50fb74910fd0d05e498c3060da0a"
+        },
+        {
+          "source_frame": 17,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0017.png",
+          "bytes": 885507,
+          "sha256": "84c10a768f053515f31a763ec5615c805c3078a6789018983351b325d337cecd"
+        },
+        {
+          "source_frame": 18,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0018.png",
+          "bytes": 882232,
+          "sha256": "70b426cc58cb8801da635f2270af2c6251ac8429f1eea997b993452dfa028bc8"
+        },
+        {
+          "source_frame": 19,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0019.png",
+          "bytes": 889380,
+          "sha256": "cecef756f4fa8d5931bd232d6ce60008289611b71a199e46709d08a0723fe410"
+        },
+        {
+          "source_frame": 20,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0020.png",
+          "bytes": 892290,
+          "sha256": "5c948c4b456ddcdf210121d58a5031d18ab3d0ce6925680019346b577a61c596"
+        },
+        {
+          "source_frame": 21,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0021.png",
+          "bytes": 892058,
+          "sha256": "d0c32afe58c247c89e01765584ddfcac01214f222e41935707200a3fa1bfc1f5"
+        },
+        {
+          "source_frame": 22,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0022.png",
+          "bytes": 892334,
+          "sha256": "6c6a80508339b05ac681fc71e94d459c54ca76db70be163742f170de966f6791"
+        },
+        {
+          "source_frame": 23,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0023.png",
+          "bytes": 892338,
+          "sha256": "6304f4ba7f022de15848723dd8ad585d7f9c2e12212bfe8edcf45a07d6c4b689"
+        },
+        {
+          "source_frame": 24,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0024.png",
+          "bytes": 891492,
+          "sha256": "cd85e61f14814c422dbf0d20282cb79dd30f3599c291db212055da4305b027b8"
+        },
+        {
+          "source_frame": 25,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0025.png",
+          "bytes": 892741,
+          "sha256": "dc35e08ebc61b24cd90d77a48d18714579eb91c521dd240b3071ba5338abd699"
+        },
+        {
+          "source_frame": 26,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0026.png",
+          "bytes": 892487,
+          "sha256": "9e27144046270ba156728f37f9577be1ddf50c5c541a2403d7c5404f28571411"
+        },
+        {
+          "source_frame": 27,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0027.png",
+          "bytes": 891501,
+          "sha256": "16be16cc497ba7bd28bc950ac5472f2e06edb5aad804b313e4592ea332a85ccd"
+        },
+        {
+          "source_frame": 28,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0028.png",
+          "bytes": 890423,
+          "sha256": "e1a8c5cef86f76ab3f62d3a71c76cb8b3dbd8d59ce151b6aad53c897389433cb"
+        },
+        {
+          "source_frame": 29,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0029.png",
+          "bytes": 889499,
+          "sha256": "113c26acfc58978b23d447cd7e7b37412c1d8cdd02fcf2641cd3391c7328b35d"
+        },
+        {
+          "source_frame": 30,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0030.png",
+          "bytes": 889189,
+          "sha256": "63aed9a63125fa7a56ecde7f5ae79fc61a96db3fd021d8996aea24d4092428ce"
+        },
+        {
+          "source_frame": 31,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0031.png",
+          "bytes": 888577,
+          "sha256": "b1e221a768bdfaf516966f32cd08b0747d86a70134ff685988aa01fa507c847e"
+        },
+        {
+          "source_frame": 32,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0032.png",
+          "bytes": 888890,
+          "sha256": "6bfedbfa9a6b51035fa02df023f3df2189fa30d8f1a1c5593f407dc6ef5b26f8"
+        },
+        {
+          "source_frame": 33,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0033.png",
+          "bytes": 888697,
+          "sha256": "25c45f0cb3afa23e876bb0b99a4820cf9674c5460c9e7c162a917b5545cd7c5d"
+        },
+        {
+          "source_frame": 34,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0034.png",
+          "bytes": 888251,
+          "sha256": "678754c9e81ab479ba41993445458fb5095a758f9a8188b0d944982ad859b683"
+        },
+        {
+          "source_frame": 35,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0035.png",
+          "bytes": 888419,
+          "sha256": "c894141a438ac2879147ade45a8b85c0b6a5f519d659dfa7245b5c3b194dd2f2"
+        },
+        {
+          "source_frame": 36,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0036.png",
+          "bytes": 888227,
+          "sha256": "0bbfca71d44ae20ec43cbb57c9606f55a3aeefe1021551603bc89f999b49b45a"
+        },
+        {
+          "source_frame": 37,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0037.png",
+          "bytes": 888245,
+          "sha256": "57101e4a1cea293e9425b3a659e158c7207dc59248ace467ff2b8e3e7d7527a2"
+        },
+        {
+          "source_frame": 38,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0038.png",
+          "bytes": 888360,
+          "sha256": "0930f93a4e246fc39125c63505c7cbe50bdca5f3116a67c24c3ff03a978bdffa"
+        },
+        {
+          "source_frame": 39,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0039.png",
+          "bytes": 888523,
+          "sha256": "4a86937336fc9f53ad185037d98489c67e30f2d3081c3e227bf55b1b54e3a43b"
+        },
+        {
+          "source_frame": 40,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0040.png",
+          "bytes": 888457,
+          "sha256": "37958c3f536508f27625d04e62bb62c2bc745ba10ce6b059f323fa17d19a6cbb"
+        },
+        {
+          "source_frame": 41,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0041.png",
+          "bytes": 888364,
+          "sha256": "78750bc00dc7829a887298ab9e3c6d04e67eb030c88e6359433575fd80b83826"
+        },
+        {
+          "source_frame": 42,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0042.png",
+          "bytes": 888816,
+          "sha256": "c4ede741152af1f359959bb4ec6a27b82b97a8536d3c105a7a47ae6a2e2c1a9b"
+        },
+        {
+          "source_frame": 43,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0043.png",
+          "bytes": 889046,
+          "sha256": "dbaf2b1798a6152d8f5fba8f0c8cf0c3855e33d5cb56692fb185ba1bc2d55434"
+        },
+        {
+          "source_frame": 44,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0044.png",
+          "bytes": 888913,
+          "sha256": "b51f791992e7f66ba351de76b8e62c1ea551d43346381b7ed61f10e8dde3b811"
+        },
+        {
+          "source_frame": 45,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0045.png",
+          "bytes": 889267,
+          "sha256": "bba5055d7881bec70b60231cd4c5dbcd04af7b763af1e526774e67c933567c53"
+        },
+        {
+          "source_frame": 46,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0046.png",
+          "bytes": 889059,
+          "sha256": "bc0b826cd432f72575ef53fbe6b024439d89e2258feb51a67a8626402bf82c74"
+        },
+        {
+          "source_frame": 47,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0047.png",
+          "bytes": 888952,
+          "sha256": "0ac77e3ff81c7b13d00f7a7468cf9234d3c690fe449d0fdf6f285b763dd12044"
+        },
+        {
+          "source_frame": 48,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0048.png",
+          "bytes": 889044,
+          "sha256": "a085b6c28d400190e1876216481edbb6e9ef305d986a2337fbdd662538509107"
+        },
+        {
+          "source_frame": 49,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0049.png",
+          "bytes": 888980,
+          "sha256": "638e736983f183cb6d1fa7422cf5f7964f769dcdca9d01c36ef6ee10d2cc6ce3"
+        },
+        {
+          "source_frame": 50,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0050.png",
+          "bytes": 889164,
+          "sha256": "02e1fb464f26e3128b96785fe5e3d9b7a93ec3ab751c301b3e334f236001300f"
+        },
+        {
+          "source_frame": 51,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0051.png",
+          "bytes": 888677,
+          "sha256": "7f85a91a805483f43ab430e5c5bd514f58a98f2b5b7ff0614ba8b4bbfd849bb8"
+        },
+        {
+          "source_frame": 52,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0052.png",
+          "bytes": 888651,
+          "sha256": "8fa4220e41cb072cb20847526c06d49ee37d0d9fcf6517ea3abef13e881a389f"
+        },
+        {
+          "source_frame": 53,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0053.png",
+          "bytes": 888823,
+          "sha256": "ab75bc67e78a1fd59a83e8d763e3224acb8a4a555dcf2e2510b25e5757d84bcb"
+        },
+        {
+          "source_frame": 54,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0054.png",
+          "bytes": 888181,
+          "sha256": "3e9916d429ca674dcb434d01c80bebb6ff5e85766fd4deaba85bd29ad1d4e75b"
+        },
+        {
+          "source_frame": 55,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0055.png",
+          "bytes": 887945,
+          "sha256": "0cfd191ddd6336edb949bb6899dd7dad06591580d614763ffbb0a07c52ce214a"
+        },
+        {
+          "source_frame": 56,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0056.png",
+          "bytes": 888099,
+          "sha256": "f2cceacce5ae8bcea7f675fe47fcf1156ebf04258a2c22707b90a7619bfdeefb"
+        },
+        {
+          "source_frame": 57,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0057.png",
+          "bytes": 887993,
+          "sha256": "c6d0928b7b857cfdca04e837f6434a12944c546d9b046675e4e1518cb674da7f"
+        },
+        {
+          "source_frame": 58,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0058.png",
+          "bytes": 888235,
+          "sha256": "686b6e0eff9aed2e1757fcdead6bbc6835dc68b086b8f2ef3f823e1510d79151"
+        },
+        {
+          "source_frame": 59,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0059.png",
+          "bytes": 888467,
+          "sha256": "50ec589b1383a37027a96ab3c0143820151b0174b1568f945cede5aecd97fed1"
+        },
+        {
+          "source_frame": 60,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0060.png",
+          "bytes": 888369,
+          "sha256": "df2992f27cc01846407327e4b9616723a256a85d1bae0c4c29f32b095fe96d41"
+        },
+        {
+          "source_frame": 61,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0061.png",
+          "bytes": 888498,
+          "sha256": "4896ff4621cd640ed032fcb2d3cf68578f964c0ebf58994b8dffa262b964a94a"
+        },
+        {
+          "source_frame": 62,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0062.png",
+          "bytes": 888454,
+          "sha256": "eae3705c9819a2f002d8e2fd46728cdd832d6c99a1ff6d29a821ea7ef90d504b"
+        },
+        {
+          "source_frame": 63,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0063.png",
+          "bytes": 888560,
+          "sha256": "6e7ab7d6c8f27d187bc3a0dc99cfbda6cc74b125b6cf6e5dd2c2cc66ce6e506e"
+        },
+        {
+          "source_frame": 64,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0064.png",
+          "bytes": 888890,
+          "sha256": "b72cde641120b30d9726d52de78c144421519cb8b806d1f518992d13711e7d62"
+        },
+        {
+          "source_frame": 65,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0065.png",
+          "bytes": 888979,
+          "sha256": "bc56ff32d248371ada9311ff154f9241a0871ab07dad99399a0afb99e73179c0"
+        },
+        {
+          "source_frame": 66,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0066.png",
+          "bytes": 888871,
+          "sha256": "91f3b5451d67a455aef3dcbd7f5282cbd2de553b1b0dc7ea3c3079cfc881a771"
+        },
+        {
+          "source_frame": 67,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0067.png",
+          "bytes": 888906,
+          "sha256": "73ebe6a7fdb81c3f15a444d2f6aa1c7fe812873ca402a60410f914943a48ef55"
+        },
+        {
+          "source_frame": 68,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0068.png",
+          "bytes": 888984,
+          "sha256": "ee9a7f4b69074013d0fcf4e1d2ec03c745fb3789af0e2249b4d08e552c955e44"
+        },
+        {
+          "source_frame": 69,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0069.png",
+          "bytes": 889302,
+          "sha256": "b06956b3d3aa33a3f9e6b578be54d302368aee1c843dd1e8a9b96c33567ee116"
+        },
+        {
+          "source_frame": 70,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0070.png",
+          "bytes": 889256,
+          "sha256": "4bca976092173faf86060af04bc94868461d6251ced76935daf6d36754a2dd3c"
+        },
+        {
+          "source_frame": 71,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0071.png",
+          "bytes": 889208,
+          "sha256": "2f8dba24fbebfe0e34804068691daa09775934d9fffee0f57a9d5ed46952f9f0"
+        },
+        {
+          "source_frame": 72,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0072.png",
+          "bytes": 889081,
+          "sha256": "d5df6ee963fba82c4dc5a3e75a308a73f4651c8cc0153867e09d191610356397"
+        },
+        {
+          "source_frame": 73,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0073.png",
+          "bytes": 889468,
+          "sha256": "5a0aff4838a3092cd64f32ba92f10ac92c05a8a3c918aa4fe164990bdaff3d76"
+        },
+        {
+          "source_frame": 74,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0074.png",
+          "bytes": 889210,
+          "sha256": "0dc1ddbc7c7e3a03ba40cf238e950465f44c37498046858298fa287879db61b6"
+        },
+        {
+          "source_frame": 75,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0075.png",
+          "bytes": 888926,
+          "sha256": "8df1fa10ad341647425259512cb8198ffc8037b00865fd81a6c88033194504cc"
+        },
+        {
+          "source_frame": 76,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0076.png",
+          "bytes": 888429,
+          "sha256": "59e651f3b1b4edcc38badd810e24698035f37dc3080cca846700918f763bfdc8"
+        },
+        {
+          "source_frame": 77,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0077.png",
+          "bytes": 888376,
+          "sha256": "b171ab6cd92dd03187f3fc8484802496dcd135d597d023bd94f42a5c4b98a95f"
+        },
+        {
+          "source_frame": 78,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0078.png",
+          "bytes": 888582,
+          "sha256": "0a98a691ca49bcccbf33d4e51894639f2fd39b81459b595be84f223fa540fe60"
+        },
+        {
+          "source_frame": 79,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0079.png",
+          "bytes": 888490,
+          "sha256": "2b099e08313671e2f6dcb7eb2070c3764fb849d16d17f6ccd206c232fe7352ac"
+        },
+        {
+          "source_frame": 80,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0080.png",
+          "bytes": 888431,
+          "sha256": "825ca3ce03220299ff4ef4e65c5bd39692de2be7eb457785ebefe2a2d9d8b685"
+        },
+        {
+          "source_frame": 81,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0081.png",
+          "bytes": 888806,
+          "sha256": "a484027a93e9cc71025bedfcb507e07c7b6830020f9bbd48572bb01e3624691f"
+        },
+        {
+          "source_frame": 82,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0082.png",
+          "bytes": 888518,
+          "sha256": "8487917b43bc8a3d1f60780e0330e34e33f64693b7888c5edc6248ee43303921"
+        },
+        {
+          "source_frame": 83,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0083.png",
+          "bytes": 888649,
+          "sha256": "a5ca505cddcb1780f73d5989ab48fd28c8900d2ff224084e8c7cbacfce8b9ee6"
+        },
+        {
+          "source_frame": 84,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0084.png",
+          "bytes": 888245,
+          "sha256": "97237a6e0b9df6839e64d9672929c5e8607985c49b09496162c8f4f8e75f4eb2"
+        },
+        {
+          "source_frame": 85,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0085.png",
+          "bytes": 888457,
+          "sha256": "30a9b1adad936a51e6374bba95d2bdb2c55f015a6c91d4d6f527872a822354aa"
+        },
+        {
+          "source_frame": 86,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0086.png",
+          "bytes": 888364,
+          "sha256": "7c8a538bf41242b0ac2ac544638d13e0f3ea346008c7952803b065e6c5c4c5a4"
+        },
+        {
+          "source_frame": 87,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0087.png",
+          "bytes": 888816,
+          "sha256": "20e3f270fe1dc7b1d501a6ed13c60ae89c352af14eb4ecda29347fc938aa4e5c"
+        },
+        {
+          "source_frame": 88,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0088.png",
+          "bytes": 889046,
+          "sha256": "73768be913280fe985f10bbc1e437149d64a6a3eaa1c9c75c7d1a057154f8b4d"
+        },
+        {
+          "source_frame": 89,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0089.png",
+          "bytes": 888913,
+          "sha256": "886185b27a23243ad558b8ccd0560257073269aad9edb86eabff72bdb92143f8"
+        },
+        {
+          "source_frame": 90,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0090.png",
+          "bytes": 889267,
+          "sha256": "21def4fa1ed0a1769fb576431e14c6f3d37d4a06304c7f3a88279a970d4dd4e4"
+        },
+        {
+          "source_frame": 91,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\cam_B_gazeside\\f0091.png",
+          "bytes": 889059,
+          "sha256": "9710988d991659f962ba3ce2460d9fb1b89e5d21147e7e36127b2621c7e7039d"
+        }
+      ],
+      "stills": [
+        {
+          "source_frame": 1,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f001.png",
+          "bytes": 849265,
+          "sha256": "cfd0bf961c89cfc5ee50c67e3f960f3df8140a22abb5ed2ab07eaa653647cd38"
+        },
+        {
+          "source_frame": 13,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f013.png",
+          "bytes": 850871,
+          "sha256": "7e6f8bc7b2022276ecc21ef8b86e2aa9f71f6c3e27d296ba6983a75dc67e65eb"
+        },
+        {
+          "source_frame": 22,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f022.png",
+          "bytes": 892334,
+          "sha256": "6c6a80508339b05ac681fc71e94d459c54ca76db70be163742f170de966f6791"
+        },
+        {
+          "source_frame": 30,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f030.png",
+          "bytes": 889189,
+          "sha256": "63aed9a63125fa7a56ecde7f5ae79fc61a96db3fd021d8996aea24d4092428ce"
+        },
+        {
+          "source_frame": 46,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f046.png",
+          "bytes": 889059,
+          "sha256": "bc0b826cd432f72575ef53fbe6b024439d89e2258feb51a67a8626402bf82c74"
+        },
+        {
+          "source_frame": 68,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f068.png",
+          "bytes": 888984,
+          "sha256": "ee9a7f4b69074013d0fcf4e1d2ec03c745fb3789af0e2249b4d08e552c955e44"
+        },
+        {
+          "source_frame": 91,
+          "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside_f091.png",
+          "bytes": 889059,
+          "sha256": "9710988d991659f962ba3ce2460d9fb1b89e5d21147e7e36127b2621c7e7039d"
+        }
+      ],
+      "video": {
+        "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\QA\\Review\\LookBackGaze_cam_B_gazeside.mp4",
+        "bytes": 306251,
+        "sha256": "a483449b264825264802703cef0a4c8aa03bc3f4c614e058e425a84a65113d76",
+        "ffprobe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 960,
+              "height": 960,
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "30/1",
+              "duration": "4.500000",
+              "nb_frames": "135",
+              "nb_read_frames": "135"
+            }
+          ],
+          "format": {
+            "duration": "4.500000"
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Visual review evidence only; not numeric animation QA or user art approval.",
+  "preservation_checks": {
+    "files_unchanged": {
+      "passed": true
+    },
+    "source_signature_unchanged": {
+      "passed": true
+    },
+    "all_action_data_unchanged": {
+      "passed": true
+    },
+    "color_management_unchanged": {
+      "passed": true
+    },
+    "lock_owner_unchanged": {
+      "passed": true
+    }
+  },
+  "error": null
+}

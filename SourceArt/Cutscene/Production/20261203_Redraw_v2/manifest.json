@@ -1,0 +1,408 @@
+{
+  "outdir": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2",
+  "common_canvas": [
+    1672,
+    941
+  ],
+  "items": [
+    {
+      "id": "OP_00",
+      "folder": "Opening",
+      "filename": "OP_00_HallPaint.png",
+      "bell": "absent",
+      "transition_validation": "composition only; final 3D capture match pending",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nREFERENCE: image1 is the established simplified drawing of the ACTUAL model queen, keep this hood, small flat spiral horns, short rounded black eyeveil, detached sleeves and silhouette. Images2/3 are the authoritative actual3D model, not its colors. Image4 sets cat body/paper. Keep eyes/brows/lashes fully hidden; small mouth and beauty mark only.\nOP_00 latest scene (the filename is legacy; DO NOT DRAW A HALL): on a rainy NIGHT FIELD, the queen KNEELS on both knees and gently hugs the little black cat to her chest. She stays kneeling, never stands, never walks/carries it away. Cat's own black head and body remain visible, not wrapped in any blanket or cape. Cat has NO COLLAR, NO BELL, NO MOUTH. One forearm supports its body; other hand rests gently at back, clear actual contact.\nA simple small lantern rests on the ground beside her and one plain rough rock nearby connects to the field scene. Lantern light is bare paper only, no colored light. A handful of slanted black rain strokes and sparse low grass indicate the weather; no swirls or decorative dots. Quiet empty night field, small group centered with large surrounding dark parchment. Queen head slightly bowed, tender tiny mouth. No door, architecture, hall, castle exterior, extra person or umbrella. Native common canvas1672x941. This is a composition plate, not a claimed match to an unseen3D camera.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-016ecb6c-f982-41d1-b3ae-29e15a748c19.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_00_HallPaint.png",
+      "relative_output": "Opening/OP_00_HallPaint.png",
+      "sha256": "0a49afcb89f721877b8904e3be5e7de6755ab1c4945d96e4cfe56b4b0cf35200",
+      "byte_count": 2666035,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_01",
+      "folder": "Opening",
+      "filename": "OP_01_Window.png",
+      "bell": "absent",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png",
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\BlackCat\\PortalEntry20261125\\QA\\AN_BlackCat_Idle_1.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nImage1 is the ink/paper and cat identity reference. Image2 is actual cat model only, translate proportions not its colors or3D polygons.\nOP_01: redraw the escape scene with a diagonal side view of the inside of a castle window. The little black cat is crouched low on the sill, hind legs tucked, front paws at the outer edge, head and nose peering DOWN and OUT as it prepares to jump into daylight. Body is angled toward the open space, with a thin tail extended back for balance. Eye is visible in side view and focused, no mouth. NO COLLAR, NO BELL.\nUse only a partial irregular stone window arch and a few sill lines, enough to explain inside/outside; avoid a perfect centered arch frame. Cat centered slightly above middle; open window space goes diagonally to the right, daylight represented by plain parchment. No sun/moon, candle, plants or extra symbols. Distinct new pose and composition, not the previous front-facing crouch within a symmetric frame. Same dark paper material and spare black brush style as image1.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_01_Window.png",
+      "relative_output": "Opening/OP_01_Window.png",
+      "sha256": "6ddb307285266c0731b89fb84ad57da0b570599d031ae85239af29da7715e3a9",
+      "byte_count": 2866782,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_02",
+      "folder": "Opening",
+      "filename": "OP_02_Caught.png",
+      "bell": "absent",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png",
+        "D:\\CatrunWork\\armor-hand\\p_fr_0001.png",
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\BlackCat\\PortalEntry20261125\\QA\\AN_BlackCat_Idle_1.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nImage1 sets the spare rustic ink and cats; image2 is actual game armor design ONLY; image3 actual blackcat proportions. Render all in image1's crude ink on same paper.\nNew OP_02 composition on SAME WIDE LANDSCAPE canvas1672x941: one armor soldier standing in THREE-QUARTER view on the left two-thirds, one small black cat dangling from a gentle SCRUFF grip at the back of its neck to the soldier's right, in lower half. The soldier's helmet tilts down a little toward cat. Arm bent naturally. A few short walking/weight-shift clues in stance, not stiff frontal lineup.\nHAND MUST grip the loose skin IMMEDIATELY BEHIND THE SKULL at neck level. Normal round head with exactlytwo ears stays intact; do not hold top of skull, ear or hair, and do NOT stretch neck into a cone. Show the side/back neck and gloved fingers clearly. Cat body hangs under head, four relaxed paws down and a natural curved tail, annoyed half-lidded eyes but NO MOUTH. No collar/bell. Keep enough gap so hand and head do not merge into a blob.\nArmor: actual plain rounded closed helmet with horizontal visor, rounded broad shoulderplates, plain chest, segmented waist and limbs; no weapons/shield/plume/heraldry. Use about a dozen short irregular contour shapes, not many scratchy metal details. Whole helmet and cat in safe frame; spare ground line only. No floating symbols or extra objects. Do NOT output a portrait canvas or near-square frame; all set is exactsame1672x941.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-0c1a4c3f-110c-4e5e-978a-ef19b75f4384.png",
+      "supersedes": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-4e3ad0dc-15ce-476a-899a-97a1d9d979c5.png",
+      "correction_prompt": "Precise localized edit only: remove the two unnecessary grass tufts beside the armored soldier's feet, left and right, restoring the same parchment. The scene is indoors. Preserve the soldier's weight-shift pose, actual armor shape, gloved scruff grip, cat anatomy, annoyed eyes, no collar/no bell/no cat mouth, the ground stroke, proportions, framing and rustic ink/paper style exactly. Do not redraw or smooth anything else. Same exact1672x941 output.",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_02_Caught.png",
+      "relative_output": "Opening/OP_02_Caught.png",
+      "sha256": "f8d70bd9ee7798d2025587a8e9ee10bff19ee8cb8c9a4460ac3910f199f65379",
+      "byte_count": 2227343,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_03",
+      "folder": "Opening",
+      "filename": "OP_03_Command.png",
+      "bell": "absent",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "D:\\CatrunWork\\armor-hand\\p_fr_0001.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nImage1 gives actual-model queen translated into this ink series; image2 actual3D model confirms proportions and costume; image3 actual armor; image4 blackcat drawing/paper. No copying any reference composition.\nOP_03 redesigned inside-room composition on exact common1672x941 canvas: queen on LEFT in three-quarter view, pointing firmly toward THREE armor soldiers on right who face HER rather than the viewer. Their row recedes gently in depth, not a lineup of identical frontal copies. Different small gaps and overlaps make a natural group; still tense at attention. No weapons. Queen has one natural extended hand with index finger indicating them, not a long stretched pointing arm. Her expression is a small firm mouth below the short rounded DARK VEIL; no eyes or eyebrows on it. Actual snug hood and small flat side horns, adult body. A tiny black cat sits at her feet looking indifferently aside, no mouth/collar/bell.\nReadable full bodies with generous top/side margin in landscape. Simple plain armor silhouette from reference, few rough contours, no dense etching. At most one ground stroke. NO GRASS, flowers, decorative symbols, tremble marks, sweat drops or captions. Do not put queen and soldiers on separate panels, and do not make an extra-wide canvas. Same exact output size as all other cuts.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-51d98864-8290-4f91-8e48-ea3b4ada3592.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_03_Command.png",
+      "relative_output": "Opening/OP_03_Command.png",
+      "sha256": "db1b065a14a39d9d4868ab50925e4a1700be558991bbb7d8bad06f6d340a28d2",
+      "byte_count": 2489881,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_04a",
+      "folder": "Opening",
+      "filename": "OP_04a_Bell.png",
+      "bell": "attaching",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nOP_04a new intimate close-up. Crop to the queen's two hands, modest detached-sleeve cuffs, and the small black cat's chin/neck and upper body at three-quarter side angle. The queen is fastening ONE thin simple collar with ONE small plain bell for the FIRST time. One hand steadies the strap near the cat's throat without squeezing; the other connects the clasp at the side of neck. Bell hangs clearly at front. Natural gentle fingers, not stiff diagrammatic mirrored hands.\nCat face upper part may crop outside frame, but preserve neck/chin shape and whiskers. ABSOLUTELY NO MOUTH, smile/crescent, tongue, teeth or mouth slit anywhere on cat. Do not invent a pale mouth-shaped highlight under nose. Collar small and believable, bell no larger than one-fifth the head width. Queen body/face/horns not in the close crop, only hands and cuffs matching actual3D model sleeves.\nOnly subjects against the same coarse parchment, no grass or background scenery, no extra ornaments on collar, no motion icons. Keep clasp, bell and hands in safe area. All simple uneven black ink; no realistic skin detail. Same1672x941 landscape canvas.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-e9501091-ea62-4aa5-b0ad-c5df549b9c30.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_04a_Bell.png",
+      "relative_output": "Opening/OP_04a_Bell.png",
+      "sha256": "d78afe8f225bcf91e32a144095548f79866aa5e786bd95a623218dfeca41af88",
+      "byte_count": 2612055,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_04b",
+      "folder": "Opening",
+      "filename": "OP_04b_HeadsTurn.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-51d98864-8290-4f91-8e48-ea3b4ada3592.png",
+        "D:\\CatrunWork\\armor-hand\\p_fr_0001.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nNew OP_04b: the same little black cat at lower-left foreground has just jingled its plain collar's ONE small bell. It looks startled only through widened eyes and erect ears, NO MOUTH. Three armor soldiers farther back on right, torsos oriented away/forward, have ALL TURNED THEIR HELMETS distinctly toward the cat to the LEFT. Show side/profile helmet shapes and visor directions aimed at cat; not three heads merely tilted the same way. The neck twist, body/head angle contrast clearly tells the reaction.\nMatch the actual game armor's rounded visor helmets, rounded shoulders and segmented waist, no weapons. Mild comedy through synchronized head turn. Cat small but bell visible, not oversized mascot. All mouths absent (helmets have visor slits only). No queen here.\nAt most two tiny short motion ticks right beside helmet edges. No sound wave circles, burst symbols, sweat, stars, punctuation or decor. No grass/plants. Only one floor baseline, generous parchment. Same1672x941 landscape and same series brush/paper. Do not repeat prior symmetrical frontal lineup.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-aa03f472-013f-4f24-8344-62caa351a2a5.png",
+      "supersedes": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b0d1702d-9a21-4720-8e4b-bab2f2fcc208.png",
+      "correction_prompt": "Precise localized edit only: erase ONLY the two small curved sound/motion marks immediately to the RIGHT of the cat's bell in the lower-left portion. Keep the tiny helmet turn ticks beside the three soldiers because those belong to the scene. Do not change the cat, bell or collar, armor poses/helmets, perspective, paper brightness and fibers, rough ink lines or any other detail. No visible sound waves. No cat mouth. Same exact1672x941 output.",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_04b_HeadsTurn.png",
+      "relative_output": "Opening/OP_04b_HeadsTurn.png",
+      "sha256": "c271e0d297775944e57ae71125d002f0c9b2b7e025156694ed03e97033f00ae5",
+      "byte_count": 2185502,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_05",
+      "folder": "Opening",
+      "filename": "OP_05_WindowNight.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nCompletely redraw OP_05 with a quiet asymmetrical composition: black cat seen mostly from behind sits on a rough castle window sill in the lower center-left, gazing out at a moonlit open field. Its thin tail curves loosely across the sill. ONE small plain collar bell seen at side of neck, no mouth. One simple moon outside, one tiny candle inside near lower right, no stars or sparkles. The white cat is heard only in this scene and MUST NOT be visible.\nWindow is a partial tall uneven stone arch rising from the left and curving into the upper center, with broad open night space to the right. The cat is relatively small, about quarter canvas height, leaving wistful quiet negative space. Two distant land contours and a restrained black night-sky patch distinguish inside and outside while keeping paper visible. No clouds, bushes, decorative bricks, flowers or extra props. Candle and moon light are bare parchment only, not colored. Keep dark matte papyrus background brightness/texture of references. Sparse rough ink strokes, not a perfect symmetric window icon. Same exact1672x941 canvas.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-af3e64c7-b00c-4478-a911-1607878b39e2.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_05_WindowNight.png",
+      "relative_output": "Opening/OP_05_WindowNight.png",
+      "sha256": "43c8e32da65a44a7369428645d084a179fac94240f7e1dc3646e3cff274a3005",
+      "byte_count": 2698179,
+      "copy_verified": true
+    },
+    {
+      "id": "OP_06",
+      "folder": "Opening",
+      "filename": "OP_06_Sleep.png",
+      "bell": "present",
+      "transition_validation": "composition only; final MainMenu capture match pending",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nOP_06 is a new bedroom sleep composition. Render the actual-model queen in image1/2/3, same snug hood, flat side spiral horns, rounded DARK eyeveil fully concealing eyes, small mouth and mole, detached sleeves and black dress. She reclines asleep in a SIMPLE BED, head to the left, her shoulders raised slightly by one plain pillow, body/dress extending right. A small black cat curls up sleeping BESIDE her near her waist, on the mattress, not in her arms and not on her lap in this scene. Cat has ONE thin collar with small bell visible. NO CAT MOUTH. Closed cat eyelids are fine; no eyes visible on queen's veil.\nCamera: consistent wide1672x941 three-quarter view slightly above mattress, showing queen's upper body and enough lower body/bed to establish sleeping. This composition will be reused for endingB3; keep it simple and coherent. Frame entire pillow, queen head, cat, bed edge inside safe margins. Bed is indicated by few unadorned strokes, no ornamental headboard, no curtains, no flowers, no candle, no grass. Sparse comfortable scene on the same dark textured parchment.\nNo real3D matching is claimed; this is a composition plate pending actual MainMenu capture. Single scene, no inset or multi-panel.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-94d817c8-c653-40df-927f-48ce33433d48.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Opening\\OP_06_Sleep.png",
+      "relative_output": "Opening/OP_06_Sleep.png",
+      "sha256": "0a8048c51a60460b8a832b0daca632de572e85ab532f84f9206f9007fe616ba4",
+      "byte_count": 2582742,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_A1",
+      "folder": "Epilogue",
+      "filename": "EP_A1_Field.png",
+      "bell": "present",
+      "transition_validation": "composition only; final daylight field capture match pending",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-016ecb6c-f982-41d1-b3ae-29e15a748c19.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-c3cd610b-70bd-4fc2-ae65-be8775fb5618.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nEP_A1 new daylight field: a single small black cat stands calmly beside the SAME SIMPLE ROCK shown in image1. Use image1 ONLY for paper/ink language and rock's squat rounded shape; REMOVE the queen, lantern, rain and night elements. Use image2 for cat identity. Cat now wears one narrow plain collar with one small bell, no mouth. It is upright on four legs, looking toward the open field, ears alert and tail softly lifted. Show a natural 3/4 side view, cat on left of rock, both modestly sized with generous breathing room.\nDaylight is expressed by broad bare paper, NOT by lightening the whole parchment relative to series. A few sparse grass/ground strokes and one low distant field contour only. No sun, clouds, birds, butterflies, flowers, other cats or decoration. The white cat has not appeared yet. Same1672x941 landscape output. Composition plate pending actual daylight3D capture matching.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-904b1575-8dce-4638-81c1-1e3c2eb02303.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_A1_Field.png",
+      "relative_output": "Epilogue/EP_A1_Field.png",
+      "sha256": "a5b59a8fc8c64c9d9dc7af3fbfc0a890d970870307bc72a89b7426cff6fa7af3",
+      "byte_count": 2507179,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_A2",
+      "folder": "Epilogue",
+      "filename": "EP_A2_Meet.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261202_RoughPapyrus_v1\\Native\\Epilogue\\EP_A2_Meet.png",
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\BlackCat\\PortalEntry20261125\\QA\\AN_BlackCat_Idle_1.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nReference1 is ONLY for the WHITE CAT'S approved appearance: small, compact, triangular ears, slender curved tail, completely unmarked body represented by unpainted paper and simple black outline. KEEP that white cat identity. Do not copy the old scene composition or embossed paper texture. Reference2 is only for black cat identity, not colors or rendered geometry.\nRedraw the meeting scene entirely. Two cats stand quietly nose-to-nose in a simple field, shown in a slight three-quarter side view with one cat a little farther back for natural depth. Black protagonist on left, unmarked white cat on right. Black protagonist wears ONE plain narrow collar with a small round bell; white cat wears no collar or bell. Both mouths absent, all affection conveyed by pose and eyes. White cat has no dark spots, stripes, dark ears or tail patches. Its exposed paper fur is not white paint.\nBlack cat proportions match the actual model with compact small body and triangular ears but large eyes should stay in the head rather than bulge. Use rough black silhouette with very restrained uninked gaps. No cat has human expression lines. The cats occupy the central lower two-thirds at modest size with air around them, not full-height mascots.\nOnly a short broken ground line and a few sparse grass marks. No flowers, clouds, sun, moon or decorative extras. Rebuild the whole paper and composition anew while preserving white cat design.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_A2_Meet.png",
+      "relative_output": "Epilogue/EP_A2_Meet.png",
+      "sha256": "cb24453763314d6daf688b48d57c76d8a5603fed685a2525a316d8fafe8a70de",
+      "byte_count": 2907284,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_A3",
+      "folder": "Epilogue",
+      "filename": "EP_A3_Kittens.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nEntirely new EP_A3 family composition using the WHITE CAT'S same unmarked appearance in reference. FOUR cats: black adult protagonist, white adult, one black kitten and one white kitten. Two kittens each less than half adult height; coats plain black/paper respectively. All mouths ABSENT. Only black adult wears a single plain collar+small bell; no collar/bell on others.\nBlack parent sits a little behind at center-left with one front paw relaxed. White parent lies comfortably at center-right watching; its plain paper coat has no spots/stripes/dark ear or tail tips. BLACK kitten stands on hind legs in front of black parent's chest, one front paw clearly touching the hanging bell. WHITE kitten lies with front paws tucked against white parent's side, gently alert. Natural paws/legs, no human arms, extra limbs or merged bodies.\nThis must be a newly staged intimate family moment, not the old symmetrical four-cat row. Leave quiet paper around them, only a few grass/ground strokes. No hearts, toys, flowers, extra animals or effect marks. Maintain same papyrus tone/texture and spare rough blackline style as ref. Same1672x941 landscape.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-58c726aa-bae0-4036-b215-2bb29df2c4dd.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_A3_Kittens.png",
+      "relative_output": "Epilogue/EP_A3_Kittens.png",
+      "sha256": "8f4c81316cd519c22460266ea215b68b60352721d6623e1edb1e492643a6c4e4",
+      "byte_count": 2564622,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_A4",
+      "folder": "Epilogue",
+      "filename": "EP_A4_Hill.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-58c726aa-bae0-4036-b215-2bb29df2c4dd.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nEntirely redraw EP_A4. SAME FAMILY OF FOUR as ref1: black adult protagonist with ONE smallbell collar, unmarked white adult with no collar, one small blackkitten and one smallwhitekitten without collars. All mouthless. Whiteadult andwhitekitten remain entirely bare-paper coats, no black patches.\nA very wide FEELING composition within the fixed1672x941 canvas: family seen from behind on a hill crest in LOWER RIGHT, looking diagonally across open valley toward a SMALL distant simple stone castle in UPPER LEFT. Adults together, kittens nestled close between/in front of them, not four evenly spaced icons. Blackparent turns head just enough to show tinybell at side of neck. White adult's slim curvedtail wrapsclose, same approved identity.\nCastle is a restrained dark silhouette of a few stone blocks/towers. ExactlyONE tiny window shows a bare-paper candlelit opening. Do not draw other light windows or large out-of-scale candle; no coloredlight. The emotion is distance and quiet remembrance. Two or three low sweeping hill lines and sparse groundmarks only. No sun/moon/stars/clouds/birds/flowers/flags/banners or extra ornaments. Lots of coarse papyrus negative space, samebrightness and inkstyle. Single image, no frames.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-0052c410-de55-4051-a539-46b33e6d9832.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_A4_Hill.png",
+      "relative_output": "Epilogue/EP_A4_Hill.png",
+      "sha256": "9217caeff78028ae78e1161d1a3c6bf7701e02bd3564b5f252da05704fb3cb75",
+      "byte_count": 2495370,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_B1",
+      "folder": "Epilogue",
+      "filename": "EP_B1_Hug.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-b16dae6c-307f-47d8-8d46-ee95a0471da5.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nIMPORTANT REFERENCE ROLES: image1 is the ACTUAL built 3D queen's full body and costume. Image2 is the ACTUAL final 3D face and hood/veil, authoritative for facial identity. Image3 supplies the simple rough ink drawing language, the black cat's shape and the series paper brightness. Do not copy rendered colors or shading. The queen MUST look like that actual3D model in a simplified black ink illustration.\nQueen's exact identity: close-fitting hood, small FLAT BLACK SPIRAL horns against sides of the head; dark bangs; a SHORT rounded-lower-edge veil covering the eye area. The veil fits around the upper face, not a large triangular curtain. Mouth and pointed chin exposed, small beauty mark beside mouth. No visible eyes/brows/lashes. Exposed shoulders, separate long sleeves, narrow raised collar and one small diamond detail indicated with one minimal mark, long black dress. Preserve this costume construction, no crossed X straps, no flowing pale hair ribbons, no big striped ram horns. Translate to sparse rough strokes and a handful of broad black shapes, without glossy detail.\nEP_B1 new pose: adult queen seated in 3/4 view, head gently inclined toward a small black cat nestled naturally against her chest. She smiles softly with tiny mouth; one forearm supports cat's body, other hand wraps gently around its back. Cat stays about one-third her upper-body height, never giant. One plain collar and one small bell. NO CAT MOUTH. Queen has adult body proportions, not a chibi head. Keep pair in middle-left, about65% of canvas height with plenty of paper around. No ornate seat or background props. Natural relaxed anatomy. Render as simple rustic storybook ink, not a detailed anime painting. New composition at exactly the common landscape output.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-219df16d-fb25-4f2e-aadf-a0a288230c22.png",
+      "supersedes": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+      "correction_prompt": "Precise localized edit only: remove the two small grass tufts, one near each bottom side of this queen-hugging-cat scene. This is an indoor moment. Restore those spots to the same paper; retain the quiet ground/seat stroke if present. Preserve EVERY other element, the actual-model queen's snug hood and flat side spiral horns, rounded dark eyeveil with no eyes, body pose, wardrobe, hands, cat, single collar bell, all rough black strokes and paper tone/texture. Cat has no mouth. Same exact1672x941 output, no added detail or restyling.",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_B1_Hug.png",
+      "relative_output": "Epilogue/EP_B1_Hug.png",
+      "sha256": "b92febe297b664c9799fbed978ff86acadb1567c65dd40676704364b1948fb3c",
+      "byte_count": 2379763,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_B2",
+      "folder": "Epilogue",
+      "filename": "EP_B2_BellOff.png",
+      "bell": "removing",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-8d0e95fa-99da-40eb-acd3-12d16e6f1074.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png",
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-e9501091-ea62-4aa5-b0ad-c5df549b9c30.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nEP_B2 actual-model queen removes the cat's bell collar with a slightly wistful, gentle small mouth. Same snug hood, small flat spiral horns, SHORT rounded black veil obscuring all eyes/brows/lashes, exposed shoulder, detached black sleeves, neck collar and diamond as3D refs. Do not draw large curtain bangs or giant horns.\nNew close medium three-quarter composition: queen bends her upper body toward the seated black cat at her side, her two hands AT THE CAT'S NECK, near the clasp. One hand gently steadies the strap; the other has just opened clasp and draws ONE loose end a short distance away. Show a loose OPEN collar with one small bell still hanging against the cat's chest, clearly being taken OFF. Do NOT hold it stretched overhead like a displayed necklace. No second collar, no second bell.\nCat looks up calmly, NO MOUTH, same original compact shape. Queen's face above/left and hands/neck are the focus, both bodies can be cropped below waist. Plenty of bare paper around. No grass, background furniture, candle, tears/hearts or other symbols. Anatomy natural, sparse rough ink. Keep outputexact1672x941 and same paper tone.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-96b29d06-6a7b-492c-b3fa-f8b939ca1e8f.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_B2_BellOff.png",
+      "relative_output": "Epilogue/EP_B2_BellOff.png",
+      "sha256": "e2d9f4329fdc85474f7e43819c2624e4e15569d0d44fdbad13de2c0f72b228fe",
+      "byte_count": 2516335,
+      "copy_verified": true
+    },
+    {
+      "id": "EP_B3",
+      "folder": "Epilogue",
+      "filename": "EP_B3_Lap.png",
+      "bell": "absent",
+      "transition_validation": "shared composition with OP_06; final MainMenu capture match pending",
+      "refs": [
+        "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-94d817c8-c653-40df-927f-48ce33433d48.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+        "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n\nEdit/reference OP_06 sleeping composition in image1 for its EP_B3 ending counterpart. Keep EXACT SAME camera, bed/pillow position, queen reclining pose, silhouette, hood, small flat sidehorns, short rounded blackeyeveil, hiddeneyes, adult proportions, outfit and paper treatment. Use actual3D refs2/3 only to preserve queen identity.\nOnly narrative difference: MOVE the single sleeping BLACK CAT from beside the queen on mattress to curled asleep ON HER LAP over the blackdress. Remove the oldcat entirely from mattress so there is ONE CAT total. Neck has ABSOLUTELY NO COLLAR AND NO BELL; no loosebell elsewhere either. Cat mouth completely absent, closed eyelids and tinynose allowed. A thin paper separation contour can distinguish blackcat from blackdress, no artificial halo. The queen's near hand may rest lightly next to the cat on her lap, a tiny natural change from oldarms; keep restqueen fixed. Tender quiet peacefulsleep.\nNo grass, scenery, candle, extra furnishings or decoration. This is shared composition artwork, not a falsely claimed matching real3D screenshot. Exact common1672x941 landscapeoutput.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-0fcce402-7589-4d55-b223-032fa51691f9.png",
+      "measured_width": 1672,
+      "measured_height": 941,
+      "mode": "RGB",
+      "output": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261203_Redraw_v2\\Epilogue\\EP_B3_Lap.png",
+      "relative_output": "Epilogue/EP_B3_Lap.png",
+      "sha256": "5efa7c46860871106c4348a5d0297e39bab216102bb93f138916d7cc7963122c",
+      "byte_count": 2465188,
+      "copy_verified": true
+    }
+  ],
+  "refs": {
+    "queen": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Maou_DesignSheet.png",
+    "white": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\Production\\20261202_RoughPapyrus_v1\\Native\\Epilogue\\EP_A2_Meet.png",
+    "cat": "C:\\Users\\whghk\\Catrun\\SourceArt\\BlackCat\\PortalEntry20261125\\QA\\AN_BlackCat_Idle_1.png",
+    "armor": "D:\\CatrunWork\\armor-hand\\p_fr_0001.png",
+    "queen_model_full": "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step43\\full_q34.png",
+    "queen_model_face": "C:\\Users\\whghk\\Catrun\\Saved\\MaouModel\\step44\\face_q34.png"
+  },
+  "cccc": {
+    "group_id": "g_ff81782e7768",
+    "transport": "CLI relay",
+    "initial_event": "16b8696ec37a418c8ef37cfe6c4d7d3d",
+    "acknowledgment_event": "94587c8b711445f099926ef233658c06",
+    "model_reference_event": "859ca627a1d7418cbc2f787ca0c92280",
+    "progress_event": "321ae6db3a0b4055a067fcedb5617265",
+    "final_handoff_event": "323d7625492f4a4c8298793f12a6bda0",
+    "final_acknowledgment_event": "a9ce20fe351545b6b54e263af0adab04"
+  },
+  "status": "15 illustrations packaged and technically verified; user art review and four transition capture matches pending",
+  "rejected": [
+    {
+      "id": "EP_B1",
+      "folder": "Epilogue",
+      "filename": "EP_B1_Hug.png",
+      "bell": "present",
+      "refs": [
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Maou_DesignSheet.png",
+        "C:\\Users\\whghk\\Catrun\\SourceArt\\BlackCat\\PortalEntry20261125\\QA\\AN_BlackCat_Idle_1.png"
+      ],
+      "prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nReferences: image1 is the QUEEN'S identity sheet only; image2 is the black cat's original model only. Do NOT copy colors, realistic shading, reference layout or lettering. Draw a new rustic ink scene.\nScene EP_B1: side/three-quarter view of the queen sitting and cuddling the small black cat close to her heart, head bent toward it, a gentle happy small smile. One hand supports the cat's body from below, the other lightly cups its back; arms wrap naturally, never hold it upright like a product. Cat settles naturally against her, its head near her shoulder and visible plain collar with ONE small bell.\nRestore the queen's ADULT graceful proportions and recognizable silhouette: modest head size, long neck, small curled ram horns close to the sides of the hood (each about one quarter of her face width, not enormous circular ears). A narrow DARK veil hangs from the hood, covers her eye area in black ink, ending above mouth and chin; the lower face remains simple bare paper. The veil is not wide curtain bangs. Black chunky pointed hair locks, not pale wavy ribbons; a long black dress with only a few paper breaks for folds. Simplify the reference costume without X-shaped chest bands or added jewelry. Keep her face tiny and entirely eye-free.\nCompose the pair slightly left of center, about 65 percent of frame height, leaving broad paper around them. No furniture details except at most one short indication of seat edge. No candle, room objects, flowers or symbols. Keep the pose relaxed and the drawing sparse. This is a new composition, not the old frontal oversized-head sample.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-2367c539-fa1c-43b6-893a-2e2966fa3346.png",
+      "status": "superseded by latest user request: use actual 3D Maou model"
+    }
+  ],
+  "production_date": "2026-12-03",
+  "common_prompt": "Create ONE entirely new cutscene illustration, landscape canvas with exactly the SAME 16:9 output framing and pixel dimensions for this whole series. Requested working output: 1672 x 941 pixels. Never change the aspect ratio for a pan, never make a portrait or extra-wide panel.\nMedium: monochrome BLACK INK on aged matte parchment with long uneven visible papyrus fibers. Neutral muted grey-tan paper, medium-low brightness, soft broad natural wear and restrained creases. The paper should be tactile and flat: no embossed leather effect, shiny relief, regular curly noise or artificial vignette. Black ink is the only applied pigment. Sparse, rustic storybook drawing with a few expressive broken dry-brush contours and deliberate black silhouettes. Slightly uneven pressure, natural missing ink; simple readable shapes and lots of quiet negative space. Economical, composed, gently poetic illustration, not a polished vector icon, detailed painting, 3D render or diagram.\nMake character anatomy and gestures clear even with simple lines. Do not distort necks, heads, fingers or limbs to show an action. No text, labels, watermarks, decorative stars/sparkles/hearts, floating emotion symbols, frames, random props or elaborate scenery.\nEvery cat is MOUTHLESS: no mouth line, smile, slit, teeth or tongue. Tiny nose and whiskers allowed. Queen's eyes, eyebrows and lashes are COMPLETELY hidden by her DARK OPAQUE VEIL; never draw them on the veil. The queen's small mouth below it is allowed. Same small plain bell design where scene specifies it.\nKeep important forms at least 7 percent from every canvas edge. All fifteen scenes use this exact medium, paper value, fiber scale, brush width and simplified detail density.\nDo not copy grass/landscape marks from reference images into indoor scenes. Indoor scenes have NO GRASS, plants or leaves; bare paper and at most one quiet floor/seat stroke.\n",
+  "transition_capture_matching": {
+    "status": "pending",
+    "scene_ids": [
+      "OP_00",
+      "OP_06",
+      "EP_A1",
+      "EP_B3"
+    ],
+    "note": "Drawings are scene composition plates. No final Unreal camera capture matching or Unreal import is claimed."
+  },
+  "visual_review": {
+    "reviewed": true,
+    "art_approval": "awaiting user",
+    "constraints": [
+      "all cats mouthless",
+      "queen eyes, eyebrows and eyelashes fully concealed by opaque short veil",
+      "actual produced 3D queen used as primary identity reference",
+      "white cat unmarked, appearance preserved; every scene redrawn",
+      "bell continuity checked"
+    ],
+    "independent_reviews": [
+      "EP_B1, OP_01: paper_references",
+      "OP_06, EP_B3, EP_A3, EP_A4: paper_references"
+    ],
+    "cleanup": [
+      "EP_B1 indoor grass removed",
+      "OP_02 indoor grass removed",
+      "OP_04b bell motion marks removed; required helmet-turn marks retained"
+    ]
+  },
+  "technical_qa": {
+    "passed": true,
+    "png_count": 15,
+    "unique_images": 15,
+    "all_dimensions": [
+      1672,
+      941
+    ],
+    "all_copies_hash_verified": true,
+    "resize_or_upscale_performed": false
+  }
+}

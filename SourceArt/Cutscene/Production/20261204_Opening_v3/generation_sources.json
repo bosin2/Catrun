@@ -1,0 +1,18 @@
+{
+  "provider": "image_gen.imagegen",
+  "mode": "built-in",
+  "source_directory": "C:/Users/whghk/.codex/generated_images/01a23b08-2962-7461-b928-1b5938274044",
+  "sources": {
+    "OP_06_Sleep": "exec-d4eef299-e563-40a7-8a02-246adf1ee35d.png",
+    "OP_01_Window": "exec-05e5cc9c-69b6-4c9e-9ec8-3a42ae96e139.png",
+    "OP_02_Caught": "exec-b7508a0c-ef14-40b2-b97a-e4f0795a865d.png",
+    "OP_03_Command": "exec-495e1907-8edd-4c96-8d43-dbe251a921b1.png",
+    "OP_04a_Bell": "exec-842ed659-0d69-412a-b7d6-e2fdeb2fa0d6.png",
+    "OP_04b_HeadsTurn": "exec-7e905c08-0f1f-4684-8c46-550204f2399c.png",
+    "OP_05_WindowNight": "exec-071ed222-480d-4206-b8be-74e988d20f31.png",
+    "OP_00_HallPaint": "exec-d3737f00-61f6-47da-b999-8c22fa385a4a.png"
+  },
+  "menu_reference": "D:/Catrun/Saved/CineSets20261202/claude_opening_runtime02/placed_menu_replay_control.png",
+  "OP_06_prompt_summary": "Actual MainMenu screenshot camera composition as first geometry reference, prior OP06 for ink/papyrus style only. Cat lower right; cropped indistinct Maou lower left, desk/candle left, basket center, shelf rear, bench upper right. Remove UI. 1672x941 black ink on tan papyrus; bell on cat, no cat mouth.",
+  "opening_reference": "D:/Catrun/Saved/CineSets20261202/claude_open13_still/f1162.png"
+}

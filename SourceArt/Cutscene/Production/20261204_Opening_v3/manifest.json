@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "generated_by": "image_gen.imagegen built-in",
+  "user_event": "2b12dbae3a294a8e94af7e73b2ec0067",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "style": "Black ink on aged papyrus, no cat mouths",
+  "bell_continuity": "Absent OP00..03; first fitted OP04a; present thereafter",
+  "images": [
+    {
+      "id": "OP_00_HallPaint",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_00_HallPaint.png",
+      "sha256": "c01573c46b171410496be72ef317c24a1e5feec7e032b451cff35ce6cdc891c5"
+    },
+    {
+      "id": "OP_01_Window",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_01_Window.png",
+      "sha256": "48eeee28fc3b0d7b64556b483d44d2338b4e2bf8ac2ff4c999c39d7a4e30cb17"
+    },
+    {
+      "id": "OP_02_Caught",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_02_Caught.png",
+      "sha256": "e855a06af75e28e192a934dbb190de1f959fcdd51055d808a609f604755aad4f"
+    },
+    {
+      "id": "OP_03_Command",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_03_Command.png",
+      "sha256": "ee07d01aefc80c2ddb319769bb0dcd8b5efc1f7a1f81cd55ae3045f5397ac49f"
+    },
+    {
+      "id": "OP_04a_Bell",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_04a_Bell.png",
+      "sha256": "96052b8ac2b2585705a7a575595fac08e87e7ecde668c21a4688a8a42186848d"
+    },
+    {
+      "id": "OP_04b_HeadsTurn",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_04b_HeadsTurn.png",
+      "sha256": "f57c14f9c0801371a847796ffcadc4f9abf0583a17a01d36c74e901fdc3be982"
+    },
+    {
+      "id": "OP_05_WindowNight",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_05_WindowNight.png",
+      "sha256": "4f80a9e1e3e91f8b0af2f55cc8a5ed5beb7a24a4525b71152341e8cc164ad6a2"
+    },
+    {
+      "id": "OP_06_Sleep",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v3\\Opening\\OP_06_Sleep.png",
+      "sha256": "b62dcb2f6689df71876f17d0143c9c614995ace3cba4a710772bdd0775a78578"
+    }
+  ],
+  "OP00_camera_reference": "D:\\Catrun\\Saved\\CineSets20261202\\claude_open13_still\\f1162.png",
+  "OP06_camera_reference": "D:\\Catrun\\Saved\\CineSets20261202\\claude_opening_runtime02\\placed_menu_replay_control.png",
+  "visual_review": "All eight generated outputs viewed by Codex; camera composition matched broadly, not pixel-identity.",
+  "runtime_verified": false
+}

@@ -3,6 +3,7 @@
 #include "Interaction/CatrunStage3Objectives.h"
 #include "Interaction/CatrunPuzzleRevealComponent.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
+#include "CatrunStage3ObjectivesTestTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -72,6 +73,13 @@ bool FStage3CheckpointTest::RunTest(const FString&)
 namespace Stage3FinalGateTest
 {
     constexpr float GateCurveTolerance = 1e-4f;
+
+    UCatrunStage3ObjectivesTestObserver* ObserveOpening(ACatrunStage3Objectives* Objectives)
+    {
+        auto* Observer = NewObject<UCatrunStage3ObjectivesTestObserver>(Objectives->GetWorld());
+        Objectives->OnFinalGateOpening.AddDynamic(Observer, &UCatrunStage3ObjectivesTestObserver::Opening);
+        return Observer;
+    }
 
     AActor* SpawnLeaf(UWorld* World, const FVector& Location)
     {
@@ -210,7 +218,8 @@ namespace Stage3FinalGateTest
         }
         ~FRevealRig()
         {
-            Objectives->FinalReveal->CancelReveal();
+            if (IsValid(Objectives) && !Objectives->HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed)
+                && IsValid(Objectives->FinalReveal)) Objectives->FinalReveal->CancelReveal();
             GEngine->DestroyWorldContext(World);
             World->DestroyWorld(false);
         }
@@ -223,6 +232,7 @@ bool FStage3FinalGateRevealTest::RunTest(const FString&)
 {
     using T = ACatrunStage3Objectives;
     Stage3FinalGateTest::FRevealRig Rig;
+    auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
     auto* R = Rig.Objectives->FinalReveal.Get();
     if (!TestNotNull(TEXT("Final gate owns a native reveal"), R)) return false;
     TestTrue(TEXT("Lock bound covers travel, opening, hold and return"),
@@ -232,6 +242,7 @@ bool FStage3FinalGateRevealTest::RunTest(const FString&)
     TestEqual(TEXT("Camera travels first"), R->Phase, ECatrunPuzzleRevealPhase::ToGate);
     TestTrue(TEXT("Reveal is tagged as the final gate"), R->PuzzleId == T::FinalRevealId());
     TestFalse(TEXT("Presenter edge has not risen yet"), Rig.Objectives->bFinalGateOpen);
+    TestEqual(TEXT("No opening notification while the camera is travelling"), Observer->Openings, 0);
     TestTrue(TEXT("Player movement is locked like D1/D2"), Rig.PC->IsMoveInputIgnored() && Rig.PC->IsLookInputIgnored());
     TestTrue(TEXT("Hostiles and exits are suspended"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives));
     TestFalse(TEXT("Final gate pans without camera collision probes"), R->bProbeCameraCollision);
@@ -247,6 +258,9 @@ bool FStage3FinalGateRevealTest::RunTest(const FString&)
     Rig.Objectives->Tick(Dt);
     TestTrue(TEXT("Opening starts on arrival"), Rig.Objectives->bFinalGateOpen && !Rig.Objectives->bFinalRevealPending);
     TestEqual(TEXT("Opening starts from the closed pose"), Rig.LeftOffset(), 0.f);
+    TestEqual(TEXT("Camera arrival emits one opening notification"), Observer->Openings, 1);
+    Rig.Objectives->BeginFinalGate();
+    TestEqual(TEXT("A duplicate opening request does not notify again"), Observer->Openings, 1);
     for (int32 I = 0; I < 206; ++I) Rig.Objectives->Tick(Dt);
     TestTrue(TEXT("Not at the stops just before 3.45 s"), Rig.LeftOffset() < T::FinalGateTravel);
     Rig.Objectives->Tick(Dt);
@@ -264,6 +278,8 @@ bool FStage3FinalGateRevealTest::RunTest(const FString&)
     TestFalse(TEXT("Suspension is released"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives));
     TestTrue(TEXT("View is back on the cat"), Rig.PC->GetViewTarget() == Rig.Cat);
     TestTrue(TEXT("Gate stays open"), Rig.Objectives->bFinalGateOpen && FMath::IsNearlyEqual(Rig.LeftOffset(), T::FinalGateTravel, .01f));
+    Rig.Objectives->BeginFinalGate();
+    TestEqual(TEXT("Fully-open completion and later requests never emit a second opening"), Observer->Openings, 1);
     return true;
 }
 
@@ -274,27 +290,187 @@ bool FStage3FinalGateRevealFallbackTest::RunTest(const FString&)
     {
         // Disabled presentation: open at once, never lock the player.
         Stage3FinalGateTest::FRevealRig Rig;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
         Rig.Objectives->FinalReveal->bEnabled = false;
         Rig.Objectives->BeginFinalGate();
         TestTrue(TEXT("Disabled reveal opens immediately"), Rig.Objectives->bFinalGateOpen && !Rig.Objectives->bFinalRevealPending);
+        TestEqual(TEXT("Disabled reveal still notifies once"), Observer->Openings, 1);
         TestFalse(TEXT("No input lock without a reveal"), Rig.PC->IsMoveInputIgnored());
         for (int32 I = 0; I < 40; ++I) Rig.Objectives->Tick(.1f);
         TestFalse(TEXT("No hold without a reveal"), Rig.Objectives->IsActorTickEnabled());
         TestEqual(TEXT("Fully open"), Rig.LeftOffset(), T::FinalGateTravel, .01f);
+        Rig.Objectives->BeginFinalGate();
+        TestEqual(TEXT("Disabled reveal never repeats its notification"), Observer->Openings, 1);
     }
     {
         // Reveal cancelled during travel (capture, stage end, external view): the gate still opens.
         Stage3FinalGateTest::FRevealRig Rig;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
         Rig.Objectives->BeginFinalGate();
         TestTrue(TEXT("Pending before cancel"), Rig.Objectives->bFinalRevealPending);
+        TestEqual(TEXT("Pending cancellation has not notified"), Observer->Openings, 0);
         Rig.Objectives->FinalReveal->CancelReveal();
         Rig.Objectives->Tick(.1f);
         TestTrue(TEXT("Cancelled travel falls back to opening"), Rig.Objectives->bFinalGateOpen && !Rig.Objectives->bFinalRevealPending);
+        TestEqual(TEXT("Cancelled reveal notifies on the actual opening"), Observer->Openings, 1);
         TestFalse(TEXT("Cancel released input"), Rig.PC->IsMoveInputIgnored());
         for (int32 I = 0; I < 40; ++I) Rig.Objectives->Tick(.1f);
         TestFalse(TEXT("Finishes without waiting for a dead reveal"), Rig.Objectives->IsActorTickEnabled());
         Rig.Objectives->BeginFinalGate();
         TestEqual(TEXT("An open gate never starts a second reveal"), Rig.Objectives->FinalReveal->SessionId, 1);
+        TestEqual(TEXT("Cancelled reveal never repeats its notification"), Observer->Openings, 1);
+    }
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStage3FinalGateOpeningOwnershipTest, "Catrun.Stage3.FinalGateOpeningFallbackOwnership", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FStage3FinalGateOpeningOwnershipTest::RunTest(const FString&)
+{
+    {
+        Stage3FinalGateTest::FRevealRig Rig;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
+        auto* Guard = UCatrunPuzzleSuspension::Get(Rig.Objectives);
+        UObject* OtherOwner = NewObject<UCatrunStage3ObjectivesTestObserver>(Rig.World);
+        if (!TestTrue(TEXT("Another presentation acquires suspension"), Guard && Guard->Acquire(OtherOwner))) return false;
+        Rig.Objectives->BeginFinalGate();
+        TestEqual(TEXT("Contended reveal still emits the opening once"), Observer->Openings, 1);
+        TestFalse(TEXT("Contended reveal never owns input"), Rig.PC->IsMoveInputIgnored() || Rig.PC->IsLookInputIgnored());
+        TestEqual(TEXT("Contended reveal leaves the current view alone"), Rig.PC->GetViewTarget(), static_cast<AActor*>(Rig.Cat));
+        Rig.Objectives->Tick(ACatrunStage3Objectives::FinalGateDuration);
+        Rig.Objectives->BeginFinalGate();
+        TestEqual(TEXT("Contended fallback completes the original gate motion"), Rig.LeftOffset(), ACatrunStage3Objectives::FinalGateTravel, .01f);
+        TestEqual(TEXT("Contended fallback never repeats notification"), Observer->Openings, 1);
+        TestTrue(TEXT("The other presentation still owns suspension"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives));
+        Guard->Release(OtherOwner);
+        TestFalse(TEXT("The actual owner can still release suspension"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives));
+    }
+    {
+        Stage3FinalGateTest::FRevealRig Rig;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
+        Rig.Objectives->BeginFinalGate();
+        auto* Reveal = Rig.Objectives->FinalReveal.Get();
+        Reveal->TickComponent(Reveal->MaximumLockTime + .01f, LEVELTICK_All, nullptr);
+        TestEqual(TEXT("Timed-out reveal is inactive"), Reveal->Phase, ECatrunPuzzleRevealPhase::Inactive);
+        TestEqual(TEXT("Timeout alone is not a gate opening"), Observer->Openings, 0);
+        Rig.Objectives->Tick(.1f);
+        TestEqual(TEXT("Timeout fallback emits the actual opening once"), Observer->Openings, 1);
+        TestFalse(TEXT("Timeout releases only the original reveal's input"), Rig.PC->IsMoveInputIgnored() || Rig.PC->IsLookInputIgnored());
+        TestFalse(TEXT("Timeout releases the original reveal's suspension"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives));
+    }
+    {
+        Stage3FinalGateTest::FRig Rig; // No player exists: camera acquisition fails.
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
+        Rig.Objectives->FinalLeafRight = nullptr;
+        Rig.Objectives->BeginFinalGate();
+        TestEqual(TEXT("Missing gate wiring does not announce an opening"), Observer->Openings, 0);
+        Rig.Objectives->FinalLeafRight = Rig.Right;
+        Rig.Objectives->BeginFinalGate();
+        Rig.Objectives->BeginFinalGate();
+        TestEqual(TEXT("Unavailable player/camera fallback emits once after valid wiring"), Observer->Openings, 1);
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStage3FinalGateOpeningReentryTest, "Catrun.Stage3.FinalGateOpeningNotificationIsReentrantSafe", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FStage3FinalGateOpeningReentryTest::RunTest(const FString&)
+{
+    for (bool bUseReveal : {false, true})
+    {
+        Stage3FinalGateTest::FRevealRig Rig;
+        Rig.Objectives->FinalReveal->bEnabled = bUseReveal;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
+        Rig.Objectives->FinalReveal->OnPhaseChanged.AddDynamic(Observer, &UCatrunStage3ObjectivesTestObserver::RevealPhase);
+        Observer->DuringRevealPhase = [&](ECatrunPuzzleRevealPhase Phase)
+        {
+            if (Phase != ECatrunPuzzleRevealPhase::ToGate) return;
+            Rig.Objectives->BeginFinalGate();
+            Rig.Objectives->BeginFinalGate();
+            TestFalse(TEXT("Reentrant ToGate requests cannot open the gate before camera arrival"), Rig.Objectives->bFinalGateOpen);
+            TestEqual(TEXT("Reentrant ToGate requests cannot emit an early opening"), Observer->Openings, 0);
+        };
+        Observer->DuringOpening = [&]()
+        {
+            TestTrue(TEXT("Opening callback sees the committed open edge"), Rig.Objectives->bFinalGateOpen);
+            TestFalse(TEXT("Opening callback never sees a pending reveal"), Rig.Objectives->bFinalRevealPending);
+            TestEqual(TEXT("Opening is announced before leaf travel, not at fully open"), Rig.LeftOffset(), 0.f);
+            Rig.Objectives->BeginFinalGate();
+            Rig.Objectives->Tick(100.f);
+            TestEqual(TEXT("Reentrant Tick cannot consume gate time during notification"), Rig.LeftOffset(), 0.f);
+            TestEqual(TEXT("Reentrant Begin cannot emit a second opening"), Observer->Openings, 1);
+            TestEqual(TEXT("Notification does not change the reveal's input ownership"), Rig.PC->IsMoveInputIgnored(), bUseReveal);
+            TestEqual(TEXT("Notification does not change suspension ownership"), UCatrunPuzzleSuspension::IsSuspended(Rig.Objectives), bUseReveal);
+        };
+        Rig.Objectives->BeginFinalGate();
+        if (bUseReveal)
+        {
+            Rig.Objectives->BeginFinalGate();
+            TestEqual(TEXT("Duplicate requests while travelling do not announce an opening"), Observer->Openings, 0);
+            Rig.Objectives->FinalReveal->TickComponent(ACatrunStage3Objectives::FinalRevealTravel + .01f, LEVELTICK_All, nullptr);
+            Rig.Objectives->Tick(.1f);
+        }
+        TestEqual(TEXT("Each actual opening invokes the reflected receiver once"), Observer->Openings, 1);
+        Rig.Objectives->Tick(ACatrunStage3Objectives::FinalGateHold);
+        TestEqual(TEXT("The original unlatch hold remains intact"), Rig.LeftOffset(), 0.f);
+        Rig.Objectives->Tick(.65f);
+        TestEqual(TEXT("Gate time advances normally after the callback returns"), Rig.LeftOffset(), ACatrunStage3Objectives::FinalGateOffsetAt(1.f), .01f);
+        Observer->DuringOpening = {};
+        Observer->DuringRevealPhase = {};
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStage3FinalGateOpeningLifetimeTest, "Catrun.Stage3.FinalGateOpeningCallbackMayEndOwnerOrLeaf", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FStage3FinalGateOpeningLifetimeTest::RunTest(const FString&)
+{
+    for (bool bUseReveal : {false, true}) for (int32 EndMode = 0; EndMode < 3; ++EndMode)
+    {
+        Stage3FinalGateTest::FRevealRig Rig;
+        Rig.Objectives->FinalReveal->bEnabled = bUseReveal;
+        auto* Observer = Stage3FinalGateTest::ObserveOpening(Rig.Objectives);
+        Observer->DuringOpening = [&]()
+        {
+            // Any native gate write after the callback would overwrite these sentinel poses,
+            // even in the reveal path whose first opening advance has DeltaSeconds == 0.
+            Rig.Left->SetActorLocation(Rig.Start - FVector(11.f, 0.f, 0.f));
+            Rig.Right->SetActorLocation(Rig.Start + FVector(13.f, 0.f, 0.f));
+            if (EndMode == 2) TestTrue(TEXT("Opening callback destroys a leaf"), Rig.Left->Destroy());
+            else
+            {
+                TestTrue(TEXT("Opening callback destroys its owner"), Rig.Objectives->Destroy());
+                if (EndMode == 1) Rig.Objectives->ConditionalBeginDestroy();
+            }
+        };
+        if (bUseReveal)
+        {
+            Rig.Objectives->BeginFinalGate();
+            Rig.Objectives->FinalReveal->TickComponent(ACatrunStage3Objectives::FinalRevealTravel + .01f, LEVELTICK_All, nullptr);
+            Rig.Objectives->Tick(.5f);
+        }
+        else
+        {
+            // Exercise the caller that normally advances the gate again in the same gameplay Tick.
+            // This is a seated-puzzle fixture; no bypass of the objective's admission checks.
+            Rig.Objectives->Devices.SetNum(3);
+            for (auto& Device : Rig.Objectives->Devices) Device.bReleased = true;
+            auto* Puzzle = Rig.World->SpawnActor<ACatrunStatuePuzzle>();
+            Puzzle->InitializePuzzle();
+            auto& Link = Puzzle->Links.AddDefaulted_GetRef();
+            Link.PuzzleId = Rig.Objectives->LockedPuzzleId;
+            Link.bPressed = true;
+            Rig.Objectives->Puzzle = Puzzle;
+            Rig.Cat->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+            TestTrue(TEXT("Gameplay opening fixture has all releases and the seated puzzle"),
+                Rig.Objectives->AllReleased() && Puzzle->IsPuzzleSeated(Rig.Objectives->LockedPuzzleId));
+            Rig.Objectives->Tick(.5f);
+        }
+        TestEqual(TEXT("Destructive opening callback ran exactly once"), Observer->Openings, 1);
+        TestEqual(TEXT("No post-callback gate write changes the surviving right leaf"), Rig.Right->GetActorLocation().X - Rig.Start.X, 13., .01);
+        if (EndMode != 2) TestEqual(TEXT("Ended owner never advances the left leaf"), Rig.LeftOffset(), 11.f, .01f);
+        if (EndMode == 1) TestTrue(TEXT("BeginDestroy was reached inside the opening callback"), Rig.Objectives->HasAnyFlags(RF_BeginDestroyed));
+        Rig.Objectives->BeginFinalGate();
+        Rig.Objectives->Tick(1.f);
+        TestEqual(TEXT("Later stale calls do not announce another opening"), Observer->Openings, 1);
+        TestEqual(TEXT("Later stale calls leave the surviving leaf untouched"), Rig.Right->GetActorLocation().X - Rig.Start.X, 13., .01);
+        Observer->DuringOpening = {};
     }
     return true;
 }

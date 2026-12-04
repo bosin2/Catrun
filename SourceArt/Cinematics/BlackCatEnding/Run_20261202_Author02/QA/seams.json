@@ -1,0 +1,6354 @@
+{
+ "full46_vs_look46": 0.0,
+ "full46_vs_hold1": 0.0,
+ "look46_vs_hold1": 0.0,
+ "full_turn_vs_look_max": 0.0,
+ "full_hold_vs_hold_max": 0.0,
+ "hold_loop_position": 0.0,
+ "hold_loop_velocity": {
+  "pass": true,
+  "incoming_frame": "AN_BlackCat_Ending_HeldGazeTail:46",
+  "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+  "worst": {
+   "linear_cm_per_frame": {
+    "bone": "tail_07",
+    "incoming_frame": "AN_BlackCat_Ending_HeldGazeTail:46",
+    "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+    "pass": true,
+    "finite": true,
+    "jump": 0.0007242728318626857,
+    "tolerance": 0.003477579574247908,
+    "ratio": 0.20826923335588182,
+    "incoming_boundary_velocity": [
+     0.1412455141544342,
+     0.021063536405563354,
+     0.00432133674621582
+    ],
+    "outgoing_boundary_velocity": [
+     0.14177867770195007,
+     0.021117180585861206,
+     0.004808604717254639
+    ],
+    "incoming_local_third_difference": 0.0019516717125155265,
+    "outgoing_local_third_difference": 0.0048034874359802904
+   },
+   "angular_deg_per_frame": {
+    "bone": "tail_06",
+    "incoming_frame": "AN_BlackCat_Ending_HeldGazeTail:46",
+    "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+    "pass": true,
+    "finite": true,
+    "jump": 0.0034007200490077773,
+    "tolerance": 0.01983534134938065,
+    "ratio": 0.17144751830116417,
+    "incoming_boundary_velocity": [
+     0.06944575905799866,
+     -0.4011671841144562,
+     -0.7511569857597351
+    ],
+    "outgoing_boundary_velocity": [
+     0.07062973082065582,
+     -0.3979848325252533,
+     -0.7513460516929626
+    ],
+    "incoming_local_third_difference": 0.020038674031004743,
+    "outgoing_local_third_difference": 0.015632008667756554
+   }
+  },
+  "bones": {
+   "Lid_Lower_L_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "abdomen": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "bell": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_front": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_mid": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_rear": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_rib_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_rib_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "chest": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "collar": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_tip_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_tip_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "forearm_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "forearm_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "head": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "hock_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "hock_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "lumbar": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "neck": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_F_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_F_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_H_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_H_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "pelvis": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "root": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "scapula_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "scapula_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "shin_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "shin_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "spine": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "tail_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 2.2351741790771484e-06,
+     "tolerance": 0.00010074562627720583,
+     "ratio": 0.022186314797696255,
+     "incoming_boundary_velocity": [
+      2.9103830456733704e-09,
+      -1.1175870895385742e-06,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      2.9103830456733704e-09,
+      1.1175870895385742e-06,
+      0.0
+     ],
+     "incoming_local_third_difference": 7.456262772058349e-07,
+     "outgoing_local_third_difference": 7.456262772058349e-07
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 7.450626154966605e-09,
+     "tolerance": 0.007600759577782604,
+     "ratio": 9.802475764060678e-07,
+     "incoming_boundary_velocity": [
+      -1.3027565137768704e-11,
+      0.08802267909049988,
+      -0.28167200088500977
+     ],
+     "outgoing_boundary_velocity": [
+      1.3027565137768704e-11,
+      0.08802268654108047,
+      -0.28167200088500977
+     ],
+     "incoming_local_third_difference": 0.005600761800464824,
+     "outgoing_local_third_difference": 0.0056007573551003845
+    }
+   },
+   "tail_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 6.323295945091569e-06,
+     "tolerance": 0.00042864918287641293,
+     "ratio": 0.01475168085626489,
+     "incoming_boundary_velocity": [
+      0.017267901450395584,
+      -2.2351741790771484e-06,
+      -2.2351741790771484e-06
+     ],
+     "outgoing_boundary_velocity": [
+      0.017268028110265732,
+      2.2351741790771484e-06,
+      2.2351741790771484e-06
+     ],
+     "incoming_local_third_difference": 0.00032874211686526186,
+     "outgoing_local_third_difference": 0.000328556248887564
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.00024487659103597476,
+     "tolerance": 0.013661170766539969,
+     "ratio": 0.01792500768936628,
+     "incoming_boundary_velocity": [
+      0.0024984758347272873,
+      0.2856491506099701,
+      -0.5451253056526184
+     ],
+     "outgoing_boundary_velocity": [
+      0.002495051361620426,
+      0.2857944071292877,
+      -0.5453224182128906
+     ],
+     "incoming_local_third_difference": 0.010837539048415838,
+     "outgoing_local_third_difference": 0.012484802484664098
+    }
+   },
+   "tail_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 2.1165588850177533e-05,
+     "tolerance": 0.0012405706336425372,
+     "ratio": 0.01706117191250254,
+     "incoming_boundary_velocity": [
+      0.059666234999895096,
+      0.0008605420589447021,
+      0.000642240047454834
+     ],
+     "outgoing_boundary_velocity": [
+      0.059683945029973984,
+      0.0008687376976013184,
+      0.0006504356861114502
+     ],
+     "incoming_local_third_difference": 0.0010863355297277596,
+     "outgoing_local_third_difference": 0.0011948057375573147
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0007959433086830706,
+     "tolerance": 0.017395110236355864,
+     "ratio": 0.04575672691165505,
+     "incoming_boundary_velocity": [
+      0.018194973468780518,
+      0.4661976397037506,
+      -0.6645077466964722
+     ],
+     "outgoing_boundary_velocity": [
+      0.018176686018705368,
+      0.466797798871994,
+      -0.6650302410125732
+     ],
+     "incoming_local_third_difference": 0.012942622475664979,
+     "outgoing_local_third_difference": 0.017847597997046747
+    }
+   },
+   "tail_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 8.247485134631716e-05,
+     "tolerance": 0.0023452145804797498,
+     "ratio": 0.035167294299119384,
+     "incoming_boundary_velocity": [
+      0.11661886423826218,
+      0.003618001937866211,
+      0.004155933856964111
+     ],
+     "outgoing_boundary_velocity": [
+      0.11670113354921341,
+      0.003621727228164673,
+      0.004160404205322266
+     ],
+     "incoming_local_third_difference": 0.0020096490130244,
+     "outgoing_local_third_difference": 0.0024807801479350996
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0015366699911120013,
+     "tolerance": 0.01680001627042251,
+     "ratio": 0.09146836326685027,
+     "incoming_boundary_velocity": [
+      0.05028294026851654,
+      0.42499446868896484,
+      -0.6450623273849487
+     ],
+     "outgoing_boundary_velocity": [
+      0.05031540244817734,
+      0.4263044595718384,
+      -0.6458649635314941
+     ],
+     "incoming_local_third_difference": 0.010528059432021673,
+     "outgoing_local_third_difference": 0.019071973108823356
+    }
+   },
+   "tail_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.00020441395328481897,
+     "tolerance": 0.0033174036142687192,
+     "ratio": 0.061618656350888285,
+     "incoming_boundary_velocity": [
+      0.1652430295944214,
+      0.007273256778717041,
+      0.01039952039718628
+     ],
+     "outgoing_boundary_velocity": [
+      0.16544124484062195,
+      0.007288157939910889,
+      0.010447204113006592
+     ],
+     "incoming_local_third_difference": 0.0026139547589366244,
+     "outgoing_local_third_difference": 0.0038208524696008144
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0024086764443903086,
+     "tolerance": 0.015401804825524749,
+     "ratio": 0.15638923305913555,
+     "incoming_boundary_velocity": [
+      0.10557255148887634,
+      0.1650393307209015,
+      -0.6200681328773499
+     ],
+     "outgoing_boundary_velocity": [
+      0.1057833582162857,
+      0.16732722520828247,
+      -0.6207911968231201
+     ],
+     "incoming_local_third_difference": 0.010139933906101543,
+     "outgoing_local_third_difference": 0.016663675744947957
+    }
+   },
+   "tail_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0004243562814924268,
+     "tolerance": 0.0036242659092932702,
+     "ratio": 0.11708751292345876,
+     "incoming_boundary_velocity": [
+      0.18067535758018494,
+      0.010576844215393066,
+      0.013898313045501709
+     ],
+     "outgoing_boundary_velocity": [
+      0.18103234469890594,
+      0.010658055543899536,
+      0.014112889766693115
+     ],
+     "incoming_local_third_difference": 0.0023319665889052275,
+     "outgoing_local_third_difference": 0.004716565229681313
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0034007200490077773,
+     "tolerance": 0.01983534134938065,
+     "ratio": 0.17144751830116417,
+     "incoming_boundary_velocity": [
+      0.06944575905799866,
+      -0.4011671841144562,
+      -0.7511569857597351
+     ],
+     "outgoing_boundary_velocity": [
+      0.07062973082065582,
+      -0.3979848325252533,
+      -0.7513460516929626
+     ],
+     "incoming_local_third_difference": 0.020038674031004743,
+     "outgoing_local_third_difference": 0.015632008667756554
+    }
+   },
+   "tail_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0007242728318626857,
+     "tolerance": 0.003477579574247908,
+     "ratio": 0.20826923335588182,
+     "incoming_boundary_velocity": [
+      0.1412455141544342,
+      0.021063536405563354,
+      0.00432133674621582
+     ],
+     "outgoing_boundary_velocity": [
+      0.14177867770195007,
+      0.021117180585861206,
+      0.004808604717254639
+     ],
+     "incoming_local_third_difference": 0.0019516717125155265,
+     "outgoing_local_third_difference": 0.0048034874359802904
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.004486469655717719,
+     "tolerance": 0.03359393579839133,
+     "ratio": 0.13354998600469303,
+     "incoming_boundary_velocity": [
+      -0.0591752752661705,
+      -1.0248572826385498,
+      -1.2887508869171143
+     ],
+     "outgoing_boundary_velocity": [
+      -0.05778467282652855,
+      -1.020592212677002,
+      -1.288689136505127
+     ],
+     "incoming_local_third_difference": 0.038748081111335216,
+     "outgoing_local_third_difference": 0.024439790485447442
+    }
+   },
+   "thigh_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "thigh_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_F_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_F_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_H_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_H_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "upperarm_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "upperarm_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   }
+  }
+ },
+ "turn_to_hold_velocity": {
+  "pass": true,
+  "incoming_frame": "AN_BlackCat_Ending_EarPerkLookBack:46",
+  "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+  "worst": {
+   "linear_cm_per_frame": {
+    "bone": "tail_07",
+    "incoming_frame": "AN_BlackCat_Ending_EarPerkLookBack:46",
+    "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+    "pass": true,
+    "finite": true,
+    "jump": 0.0007242728318626857,
+    "tolerance": 0.003477579574247908,
+    "ratio": 0.20826923335588182,
+    "incoming_boundary_velocity": [
+     0.1412455141544342,
+     0.021063536405563354,
+     0.00432133674621582
+    ],
+    "outgoing_boundary_velocity": [
+     0.14177867770195007,
+     0.021117180585861206,
+     0.004808604717254639
+    ],
+    "incoming_local_third_difference": 0.0019516717125155265,
+    "outgoing_local_third_difference": 0.0048034874359802904
+   },
+   "angular_deg_per_frame": {
+    "bone": "tail_06",
+    "incoming_frame": "AN_BlackCat_Ending_EarPerkLookBack:46",
+    "outgoing_frame": "AN_BlackCat_Ending_HeldGazeTail:1",
+    "pass": true,
+    "finite": true,
+    "jump": 0.0034007200490077773,
+    "tolerance": 0.01983534134938065,
+    "ratio": 0.17144751830116417,
+    "incoming_boundary_velocity": [
+     0.06944575905799866,
+     -0.4011671841144562,
+     -0.7511569857597351
+    ],
+    "outgoing_boundary_velocity": [
+     0.07062973082065582,
+     -0.3979848325252533,
+     -0.7513460516929626
+    ],
+    "incoming_local_third_difference": 0.020038674031004743,
+    "outgoing_local_third_difference": 0.015632008667756554
+   }
+  },
+  "bones": {
+   "Lid_Lower_L_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_L_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Lower_R_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_L_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_00": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "Lid_Upper_R_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "abdomen": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "bell": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_front": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_mid": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_back_rear": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_rib_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "breath_rib_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "chest": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "collar": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_tip_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "ear_tip_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "forearm_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "forearm_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "head": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "hock_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "hock_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "lumbar": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "neck": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_F_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_F_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_H_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "paw_H_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "pelvis": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "root": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "scapula_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "scapula_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "shin_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "shin_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "spine": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "tail_01": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 2.2351741790771484e-06,
+     "tolerance": 0.00010074562627720583,
+     "ratio": 0.022186314797696255,
+     "incoming_boundary_velocity": [
+      2.9103830456733704e-09,
+      -1.1175870895385742e-06,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      2.9103830456733704e-09,
+      1.1175870895385742e-06,
+      0.0
+     ],
+     "incoming_local_third_difference": 7.456262772058349e-07,
+     "outgoing_local_third_difference": 7.456262772058349e-07
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 7.450626154966605e-09,
+     "tolerance": 0.007600759577782604,
+     "ratio": 9.802475764060678e-07,
+     "incoming_boundary_velocity": [
+      -1.3027565137768704e-11,
+      0.08802267909049988,
+      -0.28167200088500977
+     ],
+     "outgoing_boundary_velocity": [
+      1.3027565137768704e-11,
+      0.08802268654108047,
+      -0.28167200088500977
+     ],
+     "incoming_local_third_difference": 0.005600761800464824,
+     "outgoing_local_third_difference": 0.0056007573551003845
+    }
+   },
+   "tail_02": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 6.323295945091569e-06,
+     "tolerance": 0.00042864918287641293,
+     "ratio": 0.01475168085626489,
+     "incoming_boundary_velocity": [
+      0.017267901450395584,
+      -2.2351741790771484e-06,
+      -2.2351741790771484e-06
+     ],
+     "outgoing_boundary_velocity": [
+      0.017268028110265732,
+      2.2351741790771484e-06,
+      2.2351741790771484e-06
+     ],
+     "incoming_local_third_difference": 0.00032874211686526186,
+     "outgoing_local_third_difference": 0.000328556248887564
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.00024487659103597476,
+     "tolerance": 0.013661170766539969,
+     "ratio": 0.01792500768936628,
+     "incoming_boundary_velocity": [
+      0.0024984758347272873,
+      0.2856491506099701,
+      -0.5451253056526184
+     ],
+     "outgoing_boundary_velocity": [
+      0.002495051361620426,
+      0.2857944071292877,
+      -0.5453224182128906
+     ],
+     "incoming_local_third_difference": 0.010837539048415838,
+     "outgoing_local_third_difference": 0.012484802484664098
+    }
+   },
+   "tail_03": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 2.1165588850177533e-05,
+     "tolerance": 0.0012405706336425372,
+     "ratio": 0.01706117191250254,
+     "incoming_boundary_velocity": [
+      0.059666234999895096,
+      0.0008605420589447021,
+      0.000642240047454834
+     ],
+     "outgoing_boundary_velocity": [
+      0.059683945029973984,
+      0.0008687376976013184,
+      0.0006504356861114502
+     ],
+     "incoming_local_third_difference": 0.0010863355297277596,
+     "outgoing_local_third_difference": 0.0011948057375573147
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0007959433086830706,
+     "tolerance": 0.017395110236355864,
+     "ratio": 0.04575672691165505,
+     "incoming_boundary_velocity": [
+      0.018194973468780518,
+      0.4661976397037506,
+      -0.6645077466964722
+     ],
+     "outgoing_boundary_velocity": [
+      0.018176686018705368,
+      0.466797798871994,
+      -0.6650302410125732
+     ],
+     "incoming_local_third_difference": 0.012942622475664979,
+     "outgoing_local_third_difference": 0.017847597997046747
+    }
+   },
+   "tail_04": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 8.247485134631716e-05,
+     "tolerance": 0.0023452145804797498,
+     "ratio": 0.035167294299119384,
+     "incoming_boundary_velocity": [
+      0.11661886423826218,
+      0.003618001937866211,
+      0.004155933856964111
+     ],
+     "outgoing_boundary_velocity": [
+      0.11670113354921341,
+      0.003621727228164673,
+      0.004160404205322266
+     ],
+     "incoming_local_third_difference": 0.0020096490130244,
+     "outgoing_local_third_difference": 0.0024807801479350996
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0015366699911120013,
+     "tolerance": 0.01680001627042251,
+     "ratio": 0.09146836326685027,
+     "incoming_boundary_velocity": [
+      0.05028294026851654,
+      0.42499446868896484,
+      -0.6450623273849487
+     ],
+     "outgoing_boundary_velocity": [
+      0.05031540244817734,
+      0.4263044595718384,
+      -0.6458649635314941
+     ],
+     "incoming_local_third_difference": 0.010528059432021673,
+     "outgoing_local_third_difference": 0.019071973108823356
+    }
+   },
+   "tail_05": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.00020441395328481897,
+     "tolerance": 0.0033174036142687192,
+     "ratio": 0.061618656350888285,
+     "incoming_boundary_velocity": [
+      0.1652430295944214,
+      0.007273256778717041,
+      0.01039952039718628
+     ],
+     "outgoing_boundary_velocity": [
+      0.16544124484062195,
+      0.007288157939910889,
+      0.010447204113006592
+     ],
+     "incoming_local_third_difference": 0.0026139547589366244,
+     "outgoing_local_third_difference": 0.0038208524696008144
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0024086764443903086,
+     "tolerance": 0.015401804825524749,
+     "ratio": 0.15638923305913555,
+     "incoming_boundary_velocity": [
+      0.10557255148887634,
+      0.1650393307209015,
+      -0.6200681328773499
+     ],
+     "outgoing_boundary_velocity": [
+      0.1057833582162857,
+      0.16732722520828247,
+      -0.6207911968231201
+     ],
+     "incoming_local_third_difference": 0.010139933906101543,
+     "outgoing_local_third_difference": 0.016663675744947957
+    }
+   },
+   "tail_06": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0004243562814924268,
+     "tolerance": 0.0036242659092932702,
+     "ratio": 0.11708751292345876,
+     "incoming_boundary_velocity": [
+      0.18067535758018494,
+      0.010576844215393066,
+      0.013898313045501709
+     ],
+     "outgoing_boundary_velocity": [
+      0.18103234469890594,
+      0.010658055543899536,
+      0.014112889766693115
+     ],
+     "incoming_local_third_difference": 0.0023319665889052275,
+     "outgoing_local_third_difference": 0.004716565229681313
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0034007200490077773,
+     "tolerance": 0.01983534134938065,
+     "ratio": 0.17144751830116417,
+     "incoming_boundary_velocity": [
+      0.06944575905799866,
+      -0.4011671841144562,
+      -0.7511569857597351
+     ],
+     "outgoing_boundary_velocity": [
+      0.07062973082065582,
+      -0.3979848325252533,
+      -0.7513460516929626
+     ],
+     "incoming_local_third_difference": 0.020038674031004743,
+     "outgoing_local_third_difference": 0.015632008667756554
+    }
+   },
+   "tail_07": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0007242728318626857,
+     "tolerance": 0.003477579574247908,
+     "ratio": 0.20826923335588182,
+     "incoming_boundary_velocity": [
+      0.1412455141544342,
+      0.021063536405563354,
+      0.00432133674621582
+     ],
+     "outgoing_boundary_velocity": [
+      0.14177867770195007,
+      0.021117180585861206,
+      0.004808604717254639
+     ],
+     "incoming_local_third_difference": 0.0019516717125155265,
+     "outgoing_local_third_difference": 0.0048034874359802904
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.004486469655717719,
+     "tolerance": 0.03359393579839133,
+     "ratio": 0.13354998600469303,
+     "incoming_boundary_velocity": [
+      -0.0591752752661705,
+      -1.0248572826385498,
+      -1.2887508869171143
+     ],
+     "outgoing_boundary_velocity": [
+      -0.05778467282652855,
+      -1.020592212677002,
+      -1.288689136505127
+     ],
+     "incoming_local_third_difference": 0.038748081111335216,
+     "outgoing_local_third_difference": 0.024439790485447442
+    }
+   },
+   "thigh_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "thigh_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_F_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_F_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_H_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "toes_H_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "upperarm_L": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   },
+   "upperarm_R": {
+    "linear_cm_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.0001,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    },
+    "angular_deg_per_frame": {
+     "pass": true,
+     "finite": true,
+     "jump": 0.0,
+     "tolerance": 0.002,
+     "ratio": 0.0,
+     "incoming_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "outgoing_boundary_velocity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "incoming_local_third_difference": 0.0,
+     "outgoing_local_third_difference": 0.0
+    }
+   }
+  }
+ }
+}

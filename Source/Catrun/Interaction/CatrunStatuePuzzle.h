@@ -13,7 +13,7 @@ enum class ECatrunStatueEvent : uint8 { SnapStarted, Seated, GateOpening, Comple
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FCatrunStatueEvent, FName, PuzzleId, ECatrunStatueEvent, Event, int32, Revision);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FCatrunPuzzleCheckpointRestored, FName, PuzzleId);
 
-/** Shared tuning for the Stage 2 statue puzzles; level links only contain placement references. */
+/** Shared tuning for the Stage 2/3 statue puzzles; level links only contain placement references. */
 UCLASS(BlueprintType)
 class CATRUN_API UCatrunStatuePuzzleSettings : public UDataAsset
 {
@@ -21,6 +21,9 @@ class CATRUN_API UCatrunStatuePuzzleSettings : public UDataAsset
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Push", meta=(ClampMin="1"))
 	float PushSpeed = 100.f;
+	/** Scales the final locomotion-limited speed and acceleration/friction together, retaining their timing. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Push", meta=(ClampMin="0.1", ClampMax="1"))
+	float PushSpeedScale = .65f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Push", meta=(ClampMin="1")) float PushAcceleration = 160.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Push", meta=(ClampMin="1")) float PushDeceleration = 240.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Push", meta=(ClampMin="0"))

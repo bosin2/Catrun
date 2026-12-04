@@ -5,9 +5,25 @@ replacements below (each must match exactly once). Every original check stays; n
 loaf shot, its lights, the ascent dressing, a late cancel and the loaf hand-over into Stage3.
 """
 import unreal as u
+import math
 from pathlib import Path
 ROOT = Path(u.Paths.project_dir()).resolve()
 source = (ROOT/'Scripts/ElevatorTransition/verify_runtime.py').read_text(encoding='utf-8')
+
+def loaf_metrics(rows):
+    """Measure time coverage and motion, independent of Slate callback count.
+
+    Gaps over .75 s are insufficient observation, not a reported game defect.
+    Endpoints and velocity retain the separate original gameplay assertions.
+    """
+    result={'samples':len(rows),'observed':False,'seconds':0,'max_gap_seconds':None,'max_cm_per_s':None}
+    if len(rows)<2 or any(len(r)!=3 or not all(math.isfinite(v) for v in r) for r in rows):return result
+    gaps=[b[0]-a[0] for a,b in zip(rows,rows[1:])]
+    result.update(seconds=rows[-1][0]-rows[0][0],max_gap_seconds=max(gaps))
+    if min(gaps)<=0:return result
+    result['max_cm_per_s']=max(math.dist(a[1:],b[1:])/gap for a,b,gap in zip(rows,rows[1:],gaps))
+    result['observed']=7<result['seconds']<10 and result['max_gap_seconds']<=.75
+    return result
 
 def rep(a, b):
     global source
@@ -67,10 +83,11 @@ rep("            if idx==6:shot(w,'08_DarkAscent')", '''            spine=cat.me
                 S['ride_first']=S.get('ride_first',game);S['ride_last']=game
                 if game-S['ride_first']>.5:shot(w,'08_DarkAscent')''')
 rep("                check('below_face_shot_holds_three_seconds'", '''                rows=S.get('loaf_rows',[])
-                check('loaf_shot_observed',len(rows)>100 and 7<rows[-1][0]-rows[0][0]<10,{'seconds':rows[-1][0]-rows[0][0] if rows else 0})
+                metrics=loaf_metrics(rows)
+                check('loaf_shot_observed',metrics['observed'],metrics)
                 check('cat_starts_at_edge_and_ends_inside_in_frame',rows[0][2]>60 and abs(rows[-1][2])<12 and abs(rows[-1][1])<8,{'first':rows[0],'last':rows[-1]})
-                # one frame is 1/30-1/60 s of walking; a cut or teleport would be far larger
-                check('walk_inside_is_continuous',max(math.dist(a[1:],b[1:])/max(1e-3,b[0]-a[0]) for a,b in zip(rows,rows[1:]))<110,{'max_cm_per_s':max(math.dist(a[1:],b[1:])/max(1e-3,b[0]-a[0]) for a,b in zip(rows,rows[1:]))})
+                # Use real elapsed game time so slow rendering cannot inflate speed.
+                check('walk_inside_is_continuous',metrics['max_cm_per_s']<110,metrics)
                 check('ride_holds_loaf_before_blackout',3.0<S['ride_last']-S['ride_first']<4.4,{'seconds':S['ride_last']-S['ride_first']})
                 check('below_face_shot_holds_three_seconds\'''')
 rep("            row=snap(w,cat,d);S['samples'].append(row)\n            if state(d) in ('ARRIVAL'", '''            row=snap(w,cat,d);S['samples'].append(row)
@@ -82,4 +99,14 @@ rep("            row=snap(w,cat,d);S['samples'].append(row)\n            if stat
             if state(d) in ('ARRIVAL\'''')
 rep("                check('arrival_restores_input',not pc.is_move_input_ignored())", "                check('arrival_restores_input',not pc.is_move_input_ignored())\n                check('arrival_restores_play_cat',worn(cat)==S['worn'],{'before':S['worn'],'after':worn(cat)})")
 rep("            check('skip_travel_and_arrival_restore',not pc.is_move_input_ignored())", "            check('skip_travel_and_arrival_restore',not pc.is_move_input_ignored())\n            check('skip_restores_play_cat',worn(cat)==S['worn'],worn(cat))")
+# Preserve the extra read-only eye diagnostics from the previously used Delivery copy.
+rep("                direction=[v-p for v,p in zip(vec(eye),lens)];distance=math.sqrt(sum(v*v for v in direction))", """                size=pc.get_viewport_size();cam_loc=GS.get_player_camera_manager(w,0).get_camera_location();row={'game':game}
+                for side in ('l','r'):
+                    p=cat.mesh.get_socket_location('lid_upper_%s_00'%side);s=pc.project_world_location_to_screen(p,True)
+                    hit=u.SystemLibrary.line_trace_single(w,cam_loc,p,u.TraceTypeQuery.TRACE_TYPE_QUERY1,True,[cat],u.DrawDebugTrace.NONE,True)
+                    hit=hit.to_dict() if hit else {}
+                    blocker=hit.get('hit_actor') if hit.get('blocking_hit') else None
+                    row[side]={'screen':[s.x/size[0],s.y/size[1]] if s else None,'blocker':blocker.get_actor_label() if blocker else None}
+                S.setdefault('eye_rows',[]).append(row)
+                direction=[v-p for v,p in zip(vec(eye),lens)];distance=math.sqrt(sum(v*v for v in direction))""")
 exec(compile(source, 'verify_runtime.py(redirect)', 'exec'), globals())

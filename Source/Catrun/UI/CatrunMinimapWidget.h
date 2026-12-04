@@ -11,6 +11,7 @@
 class ACatrunMinimapPresenter;
 class FCatrunMinimapTabInput;
 class UCanvasPanel;
+class UBorder;
 class UImage;
 class UMaterialInterface;
 class USceneComponent;
@@ -32,6 +33,9 @@ enum class ECatrunMapLandmark : uint8
 	OpenDoor,
 	FixedOpening,
 	CatHole,
+	Basket,
+	SealRing,
+	ReleasedRing,
 };
 
 USTRUCT()
@@ -102,6 +106,8 @@ private:
 	void AdvanceHoldAnimation(bool bHeld, float DeltaSeconds);
 	double GetHoldBlend() const;
 	void UpdateLayout(const FVector2D& ViewportSize);
+	void BuildLegend();
+	void UpdateLegend(const FVector2D& ViewportSize);
 	static FAnchorData GetFrameLayout(const FAnchorData& CompactLayout, const FVector2D& ViewportSize,
 		double HoldBlend, float InHoldSizeMultiplier);
 	double GetNeighborhoodCoverage(const FVector2D& ViewportSize) const;
@@ -114,6 +120,8 @@ private:
 	void UpdateMarker(UCanvasPanelSlot& MarkerSlot, const FVector2D* DisplayUV);
 
 	TWeakObjectPtr<ACatrunMinimapPresenter> Presenter;
+	UPROPERTY(Transient) TObjectPtr<UBorder> LegendPanel;
+	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> LegendSlot;
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> FrameSlot;
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> PlayerMarker;
 	UPROPERTY(Transient) TArray<TObjectPtr<UCanvasPanelSlot>> ArmorMarkers;

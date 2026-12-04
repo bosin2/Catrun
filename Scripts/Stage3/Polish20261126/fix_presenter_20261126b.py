@@ -18,7 +18,7 @@ P = {
     'sigil_scale': [2.6, 2.15, 2.6],   # lock1 sits next to the outer wall: larger would spill onto OutsideGround
     'sigil_pulse_min': 0.18, 'sigil_pulse_max': 1.15,
     'beam_height': 340.0, 'beam_radius_scale': 0.7, 'beam_intensity': 12.0,
-    'ground_loc': (25.0, -2300.0, -8.0), 'ground_scale': (120.0, 160.0, 1.0),
+    'ground_loc': (25.0, -2300.0, -190.0), 'ground_scale': (120.0, 160.0, 1.0),  # 2026-12-02: z was -8; now below the Stage3 elevator pit (cabin starts at z -120)
     'ground_brightness': 0.22, 'ground_emissive': 0.8,
     'ground_tint': (0.064, 0.058, 0.051),
 }

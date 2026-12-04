@@ -78,6 +78,7 @@ public:
 	bool IsFollowingMark() const { return bFollowingMark; }
 	bool IsCatching() const { return Action == EArmorAction::Catching; }
 	bool IsWaitingForCapture() const { return bWaitingForCapture; }
+    UFUNCTION(BlueprintPure, Category="Armor|Sanctuary") bool IsSanctuarySuppressed() const { return bSanctuarySuppressed; }
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Armor|Capture")
 	TObjectPtr<UCatrunCapturePresentationComponent> CapturePresentation;
@@ -257,6 +258,10 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 private:
+    friend class FCatrunEndingSanctuaryTest;
+    bool RefreshSanctuaryProtection();
+    bool bSanctuarySuppressed = false;
+    bool bSanctuaryMovementTickWasEnabled = false;
 	friend class FCatrunPuzzleSuspensionTest;
 	friend class FCatrunReleasedMarkFollowerTest;
 	friend class FCatrunArmorTravelSafetyTest;

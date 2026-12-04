@@ -13,6 +13,8 @@ class UAnimSequence;
 class UCatrunPuzzleRevealComponent;
 class UCameraShakeBase;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FCatrunFinalGateOpening);
+
 USTRUCT(BlueprintType)
 struct FCatrunReleaseDevice
 {
@@ -51,8 +53,12 @@ public:
 	/** Authored muzzle track in character-local centimetres, sampled at 30Hz. */
 	UPROPERTY(EditInstanceOnly, BlueprintReadWrite) TArray<FVector> MouthOffsets;
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly) int32 ActiveDevice = INDEX_NONE;
-	/** Rises when the leaves start moving (after the reveal camera arrives). BP_S3Polish_Presenter keys on this edge. */
+	/** Rises when the opening procedure starts, including the unlatch hold (not fully open).
+	 *  BP_S3Polish_Presenter keys on this edge after the reveal camera arrives, or on reveal fallback. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly) bool bFinalGateOpen = false;
+	/** Once when the native opening procedure starts. Open=true and Pending=false before notification;
+	 *  the leaves are not fully open yet. Observes the existing reveal/fallback; grants no presentation ownership. */
+	UPROPERTY(BlueprintAssignable, Category="Stage3|Final Gate") FCatrunFinalGateOpening OnFinalGateOpening;
 	/** The final gate is triggered and waits for the reveal camera to reach it. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly) bool bFinalRevealPending = false;
 	/** Same native camera owner as the D1/D2 statue gates (input lock, hostile suspension, bounded timeout). */
@@ -74,6 +80,7 @@ public:
 	/** Starts the final gate: camera reveal first when available, otherwise opens immediately. */
 	void BeginFinalGate();
 private:
+    void DisableGateUnlockGlow() const;
 	bool GameplayAvailable(APawn* Cat) const;
 	void StopGateMotionShake() const;
 	UFUNCTION() void HandlePuzzleEvent(FName PuzzleId, ECatrunStatueEvent Event, int32 Revision);
@@ -96,6 +103,11 @@ private:
 	float FinalOffset = 0.f;
 	float FinalGateTime = 0.f;
 	float FinalHoldTime = 0.f;
+	bool bStartingFinalGate = false;
+	bool bNotifyingFinalGateOpening = false;
+	bool bEndingPlay = false;
+	bool IsFinalGateOwnerActive() const;
+	bool CommitFinalGateOpening();
 	void OpenFinalGate(float DeltaSeconds);
 	bool IsFinalRevealOpening() const;
 	int32 PromptIndex = INDEX_NONE;

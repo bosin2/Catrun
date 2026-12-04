@@ -47,6 +47,11 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 private:
 	friend class FStatueRevealTest;
+	friend class UCatrunCinematicFlowComponent;
+	bool CanHandOffEnding(APlayerController* Controller, int32 ExpectedSession) const;
+	bool TakeEndingOwnership(UObject* NewOwner, APlayerController* Controller, int32 ExpectedSession,
+		TWeakObjectPtr<AActor>& OutPreviousView, TObjectPtr<UInputComponent>& OutInputBlocker);
+	void FinishEndingHandoff();
 	bool SetPhase(ECatrunPuzzleRevealPhase Next);
 	bool ShouldAbort() const;
 	/** Orthographic view origins are corrected by the renderer after the camera cache. */
@@ -73,4 +78,5 @@ private:
 	bool bStarting = false;
 	bool bCleaning = false;
 	bool bEnding = false;
+	bool bHandingOff = false;
 };

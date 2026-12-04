@@ -1,6 +1,7 @@
 #include "CatrunArmor.h"
 #include "CatrunMarkSubsystem.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
+#include "LevelFlow/CatrunEndingDirector.h"
 #include "CatrunCapturePresentationComponent.h"
 #include "CatrunPerceptionPolicy.h"
 #include "Components/CapsuleComponent.h"
@@ -179,6 +180,7 @@ void ACatrunArmor::CatchOwnerChanged(UObject* CaptureOwner)
 
 void ACatrunArmor::OnSoundHeard_Implementation(const FCatrunSoundEvent& Event, float RemainingBudget)
 {
+    if (RefreshSanctuaryProtection() || ACatrunEndingDirector::DoesArmorPathEnterSanctuary(this,Event.Location,Event.Location,0.f))return;
 	if (bIgnoreFootstepSounds && Event.Kind == ECatrunSoundKind::Footstep) return;
 	if (bWaitingForCapture) return;
 	if (UCatrunPuzzleSuspension::IsSuspended(this)) return;
@@ -252,6 +254,7 @@ void ACatrunArmor::OnSoundHeard_Implementation(const FCatrunSoundEvent& Event, f
 
 bool ACatrunArmor::PlanPath(const FVector& NewDestination)
 {
+    if (ACatrunEndingDirector::DoesArmorPathEnterSanctuary(this,NewDestination,NewDestination,GetCapsuleComponent()->GetScaledCapsuleRadius()))return false;
 	const ASoundGridManager* Manager = SoundManager.Get();
 	const UCatrunSoundSettings* Settings = Manager ? Manager->GetSettings() : nullptr;
 	if (!Settings || !Manager->HasGrid())
@@ -278,6 +281,12 @@ bool ACatrunArmor::PlanPath(const FVector& NewDestination)
 		return false;
 	}
 
+    FVector SegmentStart=GetActorLocation();
+    for (const FVector& Corner : Corners)
+    {
+        if (ACatrunEndingDirector::DoesArmorPathEnterSanctuary(this,SegmentStart,Corner,CapsuleRadius))return false;
+        SegmentStart=Corner;
+    }
 	// The first corner is the cell the armor already stands on; walk straight to the next one.
 	if (Corners.Num() > 1)
 	{
@@ -700,8 +709,39 @@ void ACatrunArmor::TickIdle(float DeltaSeconds)
 // Per-frame behaviour
 // ---------------------------------------------------------------------------
 
+bool ACatrunArmor::RefreshSanctuaryProtection()
+{
+    const bool bProtect=ACatrunEndingDirector::IsPlayerInSanctuary(this);
+    auto* Movement=GetCharacterMovement();
+    // The cinematic/reveal guard already owns movement while suspended. Do not
+    // snapshot its temporary disabled state or restore over that owner's lease.
+    if (UCatrunPuzzleSuspension::IsSuspended(this) && (bProtect || bSanctuarySuppressed))return true;
+    if (bProtect && !bSanctuarySuppressed)
+    {
+        bSanctuaryMovementTickWasEnabled=Movement->IsComponentTickEnabled();
+        DiscardActiveTrip();
+        bFollowingMark=bPendingMarkRelease=bSeeingCat=false;
+        AlertMark->SetVisibility(false);
+        SetAction(EArmorAction::Idle);
+        if (auto* AI=GetController())AI->StopMovement();
+        Movement->SetComponentTickEnabled(false);
+        bSanctuarySuppressed=true;
+    }
+    else if (!bProtect && bSanctuarySuppressed)
+    {
+        Movement->ConsumeInputVector();
+        Movement->StopMovementImmediately();
+        Movement->SetComponentTickEnabled(bSanctuaryMovementTickWasEnabled);
+        bSanctuarySuppressed=false;
+        // Resume the ordinary idle/patrol policy, never the discarded pursuit path.
+        MarkRepathTimer=0.f;
+    }
+    return bProtect;
+}
+
 void ACatrunArmor::Tick(float DeltaSeconds)
 {
+    if (RefreshSanctuaryProtection())return;
 	if (bWaitingForCapture) { UpdateActionLabel(); return; }
 	if (UCatrunPuzzleSuspension::IsSuspended(this)) return;
     Super::Tick(DeltaSeconds);
@@ -733,6 +773,7 @@ void ACatrunArmor::Tick(float DeltaSeconds)
 
 void ACatrunArmor::SetFollowingMark(bool bFollow)
 {
+    if (bFollow && RefreshSanctuaryProtection())return;
 	if (bFollow && (UCatrunPuzzleSuspension::IsSuspended(this) || UCatrunMarkSubsystem::IsExcludedFromPerception(CatrunCat::Find(this)))) return;
 	if (bFollowingMark == bFollow)
 	{
@@ -909,6 +950,7 @@ bool ACatrunArmor::HasClearCapturePath(const APawn& Cat) const
 
 void ACatrunArmor::StartCatch(APawn& Cat)
 {
+    if (RefreshSanctuaryProtection() || ACatrunEndingDirector::DoesArmorPathEnterSanctuary(this,Cat.GetActorLocation(),Cat.GetActorLocation(),0.f))return;
 	if (UCatrunPuzzleSuspension::IsSuspended(this)) return;
 	UCatrunRestartSubsystem* Restart = UCatrunRestartSubsystem::Get(this);
 	const UCatrunSoundSettings* S = SoundManager.IsValid() ? SoundManager->GetSettings() : nullptr;
@@ -1019,6 +1061,11 @@ void ACatrunArmor::TickReacting(float DeltaSeconds)
 
 void ACatrunArmor::TickWalking(float DeltaSeconds)
 {
+    if (PathCorners.IsValidIndex(NextCorner)
+        && ACatrunEndingDirector::DoesArmorPathEnterSanctuary(this,GetActorLocation(),PathCorners[NextCorner],GetCapsuleComponent()->GetScaledCapsuleRadius()))
+    {
+        DiscardActiveTrip();SetAction(EArmorAction::Idle);return;
+    }
 	// A closed door on the way? Stop in front of it and open it (the cat cannot do this).
 	if (ACatrunDoor* Door = FindDoorOnPath())
 	{

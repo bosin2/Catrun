@@ -1,0 +1,200 @@
+{
+ "note": "흔들림 본 사슬. UE에서 AnimDynamics/KawaiiPhysics/RigidBody 등 스프링 물리를 사슬 단위로 건다. 값은 출발점.",
+ "groups": {
+  "skirt": {
+   "parent": "J_Bip_C_Hips",
+   "stiffness": "중간(뿌리 0.5 → 끝 0.2)",
+   "damping": 0.35,
+   "collide": "양쪽 허벅지·종아리 캡슐(J_Bip_L/R_UpperLeg, LowerLeg) — 다리가 치마를 밀어내게",
+   "limit": "뿌리 마디 앞뒤 ±35도"
+  },
+  "veil": {
+   "parent": "J_Bip_C_UpperChest",
+   "stiffness": "낮음(0.25 → 0.08)",
+   "damping": 0.45,
+   "collide": "등·엉덩이 캡슐",
+   "limit": "앞으로(몸 쪽으로) 넘어오지 않게 0도, 뒤로 60도"
+  },
+  "hair": {
+   "parent": "J_Bip_C_Head",
+   "stiffness": "낮음(0.3 → 0.1), 길고 무거운 머리이므로 중력 크게",
+   "damping": 0.5,
+   "collide": "등·엉덩이 캡슐",
+   "limit": "뒤로 50도, 옆으로 30도"
+  }
+ },
+ "chains": {
+  "J_Sec_Skirt_A": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_A_1",
+    "J_Sec_Skirt_A_2",
+    "J_Sec_Skirt_A_3",
+    "J_Sec_Skirt_A_4"
+   ]
+  },
+  "J_Sec_Skirt_B": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_B_1",
+    "J_Sec_Skirt_B_2",
+    "J_Sec_Skirt_B_3",
+    "J_Sec_Skirt_B_4"
+   ]
+  },
+  "J_Sec_Skirt_C": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_C_1",
+    "J_Sec_Skirt_C_2",
+    "J_Sec_Skirt_C_3",
+    "J_Sec_Skirt_C_4"
+   ]
+  },
+  "J_Sec_Skirt_D": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_D_1",
+    "J_Sec_Skirt_D_2",
+    "J_Sec_Skirt_D_3",
+    "J_Sec_Skirt_D_4"
+   ]
+  },
+  "J_Sec_Skirt_E": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_E_1",
+    "J_Sec_Skirt_E_2",
+    "J_Sec_Skirt_E_3",
+    "J_Sec_Skirt_E_4"
+   ]
+  },
+  "J_Sec_Skirt_F": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_F_1",
+    "J_Sec_Skirt_F_2",
+    "J_Sec_Skirt_F_3",
+    "J_Sec_Skirt_F_4"
+   ]
+  },
+  "J_Sec_Skirt_G": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_Skirt_G_1",
+    "J_Sec_Skirt_G_2",
+    "J_Sec_Skirt_G_3",
+    "J_Sec_Skirt_G_4"
+   ]
+  },
+  "J_Sec_SkirtFront": {
+   "group": "skirt",
+   "bones": [
+    "J_Sec_SkirtFront_1",
+    "J_Sec_SkirtFront_2",
+    "J_Sec_SkirtFront_3",
+    "J_Sec_SkirtFront_4"
+   ]
+  },
+  "J_Sec_Veil_A": {
+   "group": "veil",
+   "bones": [
+    "J_Sec_Veil_A_1",
+    "J_Sec_Veil_A_2",
+    "J_Sec_Veil_A_3",
+    "J_Sec_Veil_A_4",
+    "J_Sec_Veil_A_5"
+   ]
+  },
+  "J_Sec_Veil_B": {
+   "group": "veil",
+   "bones": [
+    "J_Sec_Veil_B_1",
+    "J_Sec_Veil_B_2",
+    "J_Sec_Veil_B_3",
+    "J_Sec_Veil_B_4",
+    "J_Sec_Veil_B_5"
+   ]
+  },
+  "J_Sec_Veil_C": {
+   "group": "veil",
+   "bones": [
+    "J_Sec_Veil_C_1",
+    "J_Sec_Veil_C_2",
+    "J_Sec_Veil_C_3",
+    "J_Sec_Veil_C_4",
+    "J_Sec_Veil_C_5"
+   ]
+  },
+  "J_Sec_Veil_D": {
+   "group": "veil",
+   "bones": [
+    "J_Sec_Veil_D_1",
+    "J_Sec_Veil_D_2",
+    "J_Sec_Veil_D_3",
+    "J_Sec_Veil_D_4",
+    "J_Sec_Veil_D_5"
+   ]
+  },
+  "J_Sec_Veil_E": {
+   "group": "veil",
+   "bones": [
+    "J_Sec_Veil_E_1",
+    "J_Sec_Veil_E_2",
+    "J_Sec_Veil_E_3",
+    "J_Sec_Veil_E_4",
+    "J_Sec_Veil_E_5"
+   ]
+  },
+  "J_Sec_HairLong_3": {
+   "group": "hair",
+   "bones": [
+    "J_Sec_HairLong_3_1",
+    "J_Sec_HairLong_3_2",
+    "J_Sec_HairLong_3_3",
+    "J_Sec_HairLong_3_4",
+    "J_Sec_HairLong_3_5"
+   ]
+  },
+  "J_Sec_HairLong_4": {
+   "group": "hair",
+   "bones": [
+    "J_Sec_HairLong_4_1",
+    "J_Sec_HairLong_4_2",
+    "J_Sec_HairLong_4_3",
+    "J_Sec_HairLong_4_4",
+    "J_Sec_HairLong_4_5"
+   ]
+  },
+  "J_Sec_HairLong_5": {
+   "group": "hair",
+   "bones": [
+    "J_Sec_HairLong_5_1",
+    "J_Sec_HairLong_5_2",
+    "J_Sec_HairLong_5_3",
+    "J_Sec_HairLong_5_4",
+    "J_Sec_HairLong_5_5"
+   ]
+  },
+  "J_Sec_HairLong_6": {
+   "group": "hair",
+   "bones": [
+    "J_Sec_HairLong_6_1",
+    "J_Sec_HairLong_6_2",
+    "J_Sec_HairLong_6_3",
+    "J_Sec_HairLong_6_4",
+    "J_Sec_HairLong_6_5"
+   ]
+  },
+  "J_Sec_HairLong_7": {
+   "group": "hair",
+   "bones": [
+    "J_Sec_HairLong_7_1",
+    "J_Sec_HairLong_7_2",
+    "J_Sec_HairLong_7_3",
+    "J_Sec_HairLong_7_4",
+    "J_Sec_HairLong_7_5"
+   ]
+  }
+ }
+}

@@ -212,7 +212,10 @@ bool FCatrunBasketComplexSupportTest::RunTest(const FString&)
 	TestTrue(TEXT("Support matches the calibrated saved mesh landing"),FMath::IsNearlyEqual(Landing.Z,24.771014,.05));
 	FVector Entry;
 	TestTrue(TEXT("Common entry query accepts the supported rough-floor point"),F.Actions->TestEntry(F.Basket,Entry));
-	TestTrue(TEXT("Entry approach is checked to the exact grounded center"),Entry.Equals(Landing,.01));
+	FVector CurrentSupport;
+	TestTrue(TEXT("Current position has actual capsule support"),CatrunGround::FindSupport(*F.Cat->GetCapsuleComponent(),
+		F.Cat->GetActorLocation(),2,F.Cat->GetCharacterMovement()->MaxStepHeight+2,Params,Support,CurrentSupport));
+	TestTrue(TEXT("Entry starts at the cat's current supported position without radial staging"),Entry.Equals(CurrentSupport,.01));
 	F.Basket->TryOccupy(F.Cat);
 	F.Actions->EnterBasket(F.Basket,Entry);
 	F.Actions->FinishEnter();
@@ -240,14 +243,13 @@ bool FCatrunBasketComplexSupportTest::RunTest(const FString&)
 		FBasketCollisionFixture Bounds;
 		Bounds.Basket->OpenDirectionLocal=FVector(1,0,0);
 		FVector BoundedEntry;
-		// Hidden reference Z26: the original entry ray accepts surface Z[-24,26].
-		Bounds.Floor->SetActorLocation(FVector(0,0,-44)); // surface -34, outside that window
-		TestFalse(TEXT("Entry cannot extend its former surface window downward by a capsule halfheight"),
+		Bounds.Floor->SetActorLocation(FVector(0,0,-64)); // floor exceeds the normal movement step distance
+		TestFalse(TEXT("Entry still requires supporting floor within normal movement reach"),
 			Bounds.Actions->TestEntry(Bounds.Basket,BoundedEntry));
-		Bounds.Floor->SetActorLocation(FVector(0,0,-33)); // surface -23, inside the original lower bound
-		TestTrue(TEXT("Entry still accepts supported floor inside its original surface range"),
+		Bounds.Floor->SetActorLocation(FVector(0,0,-33)); // surface -23, capsule center 3
+		TestTrue(TEXT("Entry accepts a supported floor within a normal step"),
 			Bounds.Actions->TestEntry(Bounds.Basket,BoundedEntry));
-		TestTrue(TEXT("Entry uses the exact grounded center after preserving its surface range"),BoundedEntry.Equals(FVector(82,0,3),.01));
+		TestTrue(TEXT("Entry keeps current XY while grounding the capsule"),BoundedEntry.Equals(FVector(200,0,3),.01));
 		Bounds.Floor->SetActorLocation(FVector(0,0,-100)); // surface -90, below exit/origin's -74 lower bound
 		Bounds.Basket->TryOccupy(Bounds.Cat);
 		Bounds.Actions->EnterBasket(Bounds.Basket,FVector(82,0,26));
@@ -304,7 +306,7 @@ bool FCatrunBasketEntryTransitProfileTest::RunTest(const FString&)
 	F.Basket->OpenDirectionLocal=FVector(1,0,0);
 	const FVector Start(200,0,26), Approach(82,0,26);
 	FVector Entry;
-	if (!TestTrue(TEXT("Clear entry is available at the exact approach"), F.Actions->TestEntry(F.Basket,Entry) && Entry.Equals(Approach,.01)))
+	if (!TestTrue(TEXT("Clear entry starts where the cat is standing"), F.Actions->TestEntry(F.Basket,Entry) && Entry.Equals(Start,.01)))
 		return false;
 	auto* Wall = F.Box(FVector(140,0,26),FVector(2,30,26));
 	auto* WallShape = CastChecked<UBoxComponent>(Wall->GetRootComponent());
@@ -330,6 +332,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCatrunBasketProximityTest, "Catrun.Basket.Prox
 bool FCatrunBasketProximityTest::RunTest(const FString&)
 {
 	FBasketCollisionFixture F;
+	F.Cat->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	F.Cat->SetActorLocation(FVector(100,0,26));
+	TestTrue(TEXT("A basket without optional HiddenPoint uses its actor location"),F.Actions->CanEnterNearbyBasket());
+	F.Basket->SetActorLocation(FVector::ZeroVector);
+	TestTrue(TEXT("A floor-level basket pivot does not fail a trace into the floor"),F.Actions->CanEnterNearbyBasket());
+	F.Basket->SetActorLocation(FVector(0,0,26));
 	auto* Anchor = NewObject<USceneComponent>(F.Basket,TEXT("HiddenPoint"));
 	Anchor->SetupAttachment(F.Basket->GetRootComponent());
 	Anchor->RegisterComponent();
@@ -351,6 +359,14 @@ bool FCatrunBasketProximityTest::RunTest(const FString&)
 		}
 	}
 	F.Cat->SetActorLocation(FVector(100,0,26));
+	Anchor->SetRelativeLocation(FVector(0,0,74));
+	TestTrue(TEXT("Anchor height does not shrink horizontal interaction reach"),F.Actions->CanEnterNearbyBasket());
+	Anchor->SetRelativeLocation(FVector(0,0,200));
+	TestFalse(TEXT("A basket on another storey is not reachable"),F.Actions->CanEnterNearbyBasket());
+	Anchor->SetRelativeLocation(FVector::ZeroVector);
+	F.Cat->SetActorLocation(F.Basket->GetHiddenLocation());
+	TestTrue(TEXT("Standing at the basket center does not require a nonzero approach angle"),F.Actions->CanEnterNearbyBasket());
+	F.Cat->SetActorLocation(FVector(100,0,26));
 	F.Actions->Busy=true;
 	TestFalse(TEXT("Busy suppresses prompt eligibility"),F.Actions->CanEnterNearbyBasket()); F.Actions->Busy=false;
 	F.Actions->IsHidden=true;
@@ -366,13 +382,24 @@ bool FCatrunBasketProximityTest::RunTest(const FString&)
 	F.Cat->SetActorLocation(FVector(100,0,26));
 	auto* Rear = F.Box(FVector(82,0,26),FVector(2,30,26));
 	F.Basket->ExternalBody=Rear;
-	TestFalse(TEXT("Basket body still blocks the physical approach outside the authored jump"),F.Actions->CanEnterNearbyBasket());
+	TestTrue(TEXT("Nearby F can cross its own shell without moving to a fixed staging point"),F.Actions->CanEnterNearbyBasket());
 	Rear->SetActorLocation(FVector(50,0,26));
-	TestTrue(TEXT("An allowed front jump may cross its own shell only after the clear approach"),F.Actions->CanEnterNearbyBasket());
+	TestTrue(TEXT("The deliberate entry may cross its own shell"),F.Actions->CanEnterNearbyBasket());
 	auto* Wall=F.Box(FVector(25,0,26),FVector(2,30,26));
 	CastChecked<UBoxComponent>(Wall->GetRootComponent())->SetCollisionResponseToChannel(ECC_Visibility,ECR_Ignore);
 	TestFalse(TEXT("Basket body cannot mask a separate physical blocker toward the hidden point"),F.Actions->CanEnterNearbyBasket());
 	Wall->Destroy(); Rear->Destroy();
+	FActorSpawnParameters Spawn;
+	Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	auto* Other=F.World->SpawnActor<ACatrunHideBasket>(FVector::ZeroVector,FRotator::ZeroRotator,Spawn);
+	auto* OtherRoot=NewObject<USceneComponent>(Other,TEXT("ReachableBasketRoot"));
+	Other->SetRootComponent(OtherRoot); OtherRoot->RegisterComponent();
+	Other->SetActorLocation(FVector(100,105,26));
+	Wall=F.Box(FVector(50,0,26),FVector(2,10,26));
+	TestTrue(TEXT("A blocked nearest basket does not hide a slightly farther reachable basket"),F.Actions->CanEnterNearbyBasket());
+	Other->TryOccupy(F.Cat);
+	TestFalse(TEXT("The alternative must also be unoccupied"),F.Actions->CanEnterNearbyBasket());
+	Other->Destroy(); Wall->Destroy();
 	F.Cat->SetActorLocation(FVector(40,0,26));
 	F.Actions->TryInteract();
 	TestEqual(TEXT("F commits the same close eligible basket advertised by the prompt"),F.Actions->BasketPhase,ECatrunBasketPhase::Entering);

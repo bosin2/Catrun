@@ -1,0 +1,267 @@
+{
+ "height_m": 1.7762,
+ "export_tris": 158188,
+ "ue_materials": {
+  "note": "FBX에는 색·광택이 실리지 않는다. UE에서 아래 값으로 재질을 만든다.",
+  "silk_textures": [
+   "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Textures\\T_Maou_Silk_N.png",
+   "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Textures\\T_Maou_Silk_M.png"
+  ],
+  "uv": "옷·베일은 박스 UV(1 UV = 0.16 m), 세로가 실 방향",
+  "materials": {
+   "M_Maou_Cloth": {
+    "base_hex": "#0E1016",
+    "opacity": 1.0
+   },
+   "M_Maou_Cloth2": {
+    "base_hex": "#15151C",
+    "opacity": 1.0
+   },
+   "M_Maou_Gold": {
+    "base_hex": "#B5A17D",
+    "opacity": 1.0
+   },
+   "M_Maou_Horn3": {
+    "base_hex": "#0C0E13",
+    "opacity": 1.0
+   },
+   "M_Maou_Inset": {
+    "base_hex": "#2A2054",
+    "opacity": 1.0
+   },
+   "M_Maou_Leather": {
+    "base_hex": "#0B0C10",
+    "opacity": 1.0
+   },
+   "M_Maou_Veil": {
+    "base_hex": "#111118",
+    "opacity": 0.9
+   },
+   "M_Maou_VeilFront": {
+    "base_hex": "#111118",
+    "opacity": 0.95
+   },
+   "M_Maou_VeilSheer": {
+    "base_hex": "#111118",
+    "opacity": 0.82
+   }
+  },
+  "silk_hint": "M_Maou_Cloth/Cloth2/Veil: Roughness 0.35~0.45, Specular 0.5, Anisotropy 0.4~0.6(세로), 노멀 강도 0.3",
+  "veil_hint": "M_Maou_Veil(1층) 0.90 · M_Maou_VeilSheer(2층) 0.82 · M_Maou_VeilFront(얼굴 가림막) 0.95 — Translucent, Two Sided. 같은 색이라 정렬 순서는 티가 나지 않는다"
+ },
+ "objects": {
+  "Face": {
+   "base_verts": 4231,
+   "final_tris": 7402,
+   "materials": [
+    "N00_000_00_FaceMouth_00_FACE (Instance)",
+    "N00_000_00_EyeIris_00_EYE (Instance)",
+    "N00_000_00_EyeHighlight_00_EYE (Instance)",
+    "N00_000_00_Face_00_SKIN (Instance)",
+    "N00_000_00_EyeWhite_00_EYE (Instance)",
+    "N00_000_00_FaceBrow_00_FACE (Instance)",
+    "N00_000_00_FaceEyeline_00_FACE (Instance)"
+   ],
+   "export_tris": 7402
+  },
+  "Body": {
+   "base_verts": 6280,
+   "final_tris": 10850,
+   "materials": [
+    "N00_000_00_Body_00_SKIN (Instance)",
+    "N00_000_00_HairBack_00_HAIR (Instance)",
+    "N00_001_01_Shoes_01_CLOTH (Instance)"
+   ],
+   "export_tris": 10850
+  },
+  "Hair": {
+   "base_verts": 23445,
+   "final_tris": 29698,
+   "materials": [
+    "N00_000_Hair_00_HAIR (Instance)"
+   ],
+   "export_tris": 29698
+  },
+  "Horn_L": {
+   "base_verts": 3323,
+   "final_tris": 13284,
+   "materials": [
+    "M_Maou_Horn3",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 6642
+  },
+  "Horn_R": {
+   "base_verts": 3323,
+   "final_tris": 13284,
+   "materials": [
+    "M_Maou_Horn3",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 6642
+  },
+  "Dress_Bodice": {
+   "base_verts": 853,
+   "final_tris": 26928,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 13464
+  },
+  "Dress_Collar": {
+   "base_verts": 676,
+   "final_tris": 5392,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Gold",
+    "M_Maou_Inset",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 2696
+  },
+  "Dress_Skirt": {
+   "base_verts": 6705,
+   "final_tris": 53640,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Cloth2",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 26820
+  },
+  "Dress_Trim": {
+   "base_verts": 1396,
+   "final_tris": 5136,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 2568
+  },
+  "Dress_Ornaments": {
+   "base_verts": 48,
+   "final_tris": 168,
+   "materials": [
+    "M_Maou_Gold",
+    "M_Maou_Inset",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 84
+  },
+  "Sleeve_L": {
+   "base_verts": 2728,
+   "final_tris": 21824,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Cloth2",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 10912
+  },
+  "Sleeve_R": {
+   "base_verts": 2728,
+   "final_tris": 21824,
+   "materials": [
+    "M_Maou_Cloth",
+    "M_Maou_Cloth2",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 10912
+  },
+  "Garter_L": {
+   "base_verts": 500,
+   "final_tris": 1760,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 880
+  },
+  "Garter_R": {
+   "base_verts": 500,
+   "final_tris": 1760,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 880
+  },
+  "Shoe_L": {
+   "base_verts": 176,
+   "final_tris": 5664,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 2832
+  },
+  "ShoeParts_L": {
+   "base_verts": 452,
+   "final_tris": 1624,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 812
+  },
+  "Shoe_R": {
+   "base_verts": 176,
+   "final_tris": 5664,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 2832
+  },
+  "ShoeParts_R": {
+   "base_verts": 452,
+   "final_tris": 1624,
+   "materials": [
+    "M_Maou_Leather",
+    "M_Maou_Gold",
+    "M_Maou_Outline3"
+   ],
+   "export_tris": 812
+  },
+  "Veil_Top": {
+   "base_verts": 2505,
+   "final_tris": 4880,
+   "materials": [
+    "M_Maou_Veil"
+   ],
+   "export_tris": 4880
+  },
+  "Veil_Front": {
+   "base_verts": 241,
+   "final_tris": 434,
+   "materials": [
+    "M_Maou_VeilFront",
+    "M_Maou_Gold"
+   ],
+   "export_tris": 434
+  },
+  "Veil_Long": {
+   "base_verts": 6208,
+   "final_tris": 11904,
+   "materials": [
+    "M_Maou_VeilSheer"
+   ],
+   "export_tris": 11904
+  },
+  "Veil_Trim": {
+   "base_verts": 1624,
+   "final_tris": 3232,
+   "materials": [
+    "M_Maou_Gold"
+   ],
+   "export_tris": 3232
+  }
+ }
+}

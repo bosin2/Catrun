@@ -1,4 +1,4 @@
-"""BP_Stage2PortalArrival: move the sequence hand-off to the new slower arrival (edits the current main BP in place).
+"""BP_Stage2PortalArrival: move the sequence hand-off to the current arrival cut (shots_s2.json handoff) (edits the current main BP in place).
 
 Only four pin literals change: hand-off threshold (Sequencer seconds), view blend, finish timer, active-play watchdog.
 Graph wiring (readiness black, fade clearing, lease handling) from the 2026-11-26 delivery is left as is.
@@ -53,7 +53,8 @@ try:
                     'watchdog': pin(watchdog, 'Time').get_pin_value(), 'blend': pin(blend, 'BlendTime').get_pin_value()}
     rep['before'] = read()
     print('PORTALCINE_BP_BEFORE', rep['before'])
-    assert float(rep['before']['handoff_seconds']) in (9.6, H['seconds']), rep['before']
+    # 9.6 = 2026-11-16 delivery, 14.4 = 2026-11-26 slow arrival, H = current shots_s2.json (re-run)
+    assert any(abs(float(rep['before']['handoff_seconds']) - v) < 1e-4 for v in (9.6, 14.4, H['seconds'])), rep['before']
     assert H['watchdog'] > H['seconds'] + H['blend'] + 2. - 1e-6
     bp.modify()
     literal(threshold, 'B', H['seconds'])
@@ -62,6 +63,8 @@ try:
     literal(watchdog, 'Time', H['watchdog'])
     compile_bp(bp)
     rep['after'] = read()
+    assert abs(float(rep['after']['handoff_seconds']) - H['seconds']) < 1e-4 and abs(float(rep['after']['blend']) - H['blend']) < 1e-4, rep['after']
+    assert abs(float(rep['after']['watchdog']) - H['watchdog']) < 1e-4, rep['after']
     rep['nodes'] = len(BP.get_node_infos(BP.find_nodes(graph)))
     assert rep['nodes'] == len(infos)
     assert u.EditorAssetLibrary.save_loaded_asset(bp, False)

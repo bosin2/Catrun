@@ -59,10 +59,39 @@ int32 UCatrunMinimapMarkerWidget::NativePaint(const FPaintArgs& Args, const FGeo
   Fill(Guard, {16,22}, ArmorRed);
   Fill(Bridge, {16,15.5f}, ArmorRed);
  }
- else
+ else if (Glyph == ECatrunMinimapGlyph::Candle)
  {
   static const TArray<FVector2f> Flame = {{17,3},{23,13},{25,20},{22,26},{16,29},{10,26},{7,20},{10,12}};
   Fill(Flame, {16,19}, CandleFlame);
+ }
+ else if (Glyph == ECatrunMinimapGlyph::Basket)
+ {
+  static const TArray<FVector2f> BasketRim = {{4,12},{28,12},{28,16},{4,16}};
+  static const TArray<FVector2f> Body = {{6,18},{26,18},{23,28},{9,28}};
+  Fill(BasketRim, {16,14}, Sage);
+  Fill(Body, {16,23}, Sage);
+ }
+ else
+ {
+  // A hollow ring remains distinct from the filled player/enemy silhouettes.
+  const FLinearColor Color = Glyph == ECatrunMinimapGlyph::ReleasedRing ? Brass.CopyWithNewOpacity(.6f) : CatHighlight;
+  TArray<FVector2f> Ring;
+  for (int32 I=0; I<=24; ++I)
+  {
+   const float Angle=2.f*PI*I/24.f;
+   Ring.Add(FVector2f(16.f+9.f*FMath::Cos(Angle),18.f+9.f*FMath::Sin(Angle))*Scale);
+  }
+  FSlateDrawElement::MakeLines(Elements,++Layer,Geometry.ToPaintGeometry(),Ring,ESlateDrawEffect::None,Color*Tint,true,3.f*Scale);
+  if (Glyph == ECatrunMinimapGlyph::SealRing)
+  {
+   static const TArray<FVector2f> Pin = {{14,2},{18,2},{18,9},{14,9}};
+   Fill(Pin,{16,5.5f},CatHighlight);
+  }
+  else
+  {
+   TArray<FVector2f> Tick = {FVector2f(10,18)*Scale,FVector2f(14,22)*Scale,FVector2f(22,13)*Scale};
+   FSlateDrawElement::MakeLines(Elements,++Layer,Geometry.ToPaintGeometry(),Tick,ESlateDrawEffect::None,Color*Tint,true,2.f*Scale);
+  }
  }
  return Layer;
 }

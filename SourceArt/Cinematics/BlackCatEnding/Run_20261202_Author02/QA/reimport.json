@@ -1,0 +1,89 @@
+{
+ "results": [
+  {
+   "file": "AN_BlackCat_Ending_LookBackGaze.fbx",
+   "hierarchy_equal": true,
+   "bones": 78,
+   "actions": 1,
+   "frame_range": [
+    1.0,
+    91.0
+   ],
+   "expected_range": [
+    1,
+    91
+   ],
+   "fps": 30,
+   "fps_base": 1.0,
+   "armature_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "compared_frames": 91,
+   "compared_bone_samples": 7098,
+   "max_joint_position_error_game_cm": 0.00012272248572738813,
+   "max_rest_joint_error_game_cm": 0.00010794860289260646,
+   "max_skinning_matrix_component_error": 2.282501327499631e-06,
+   "nonfinite": 0,
+   "pass": true
+  },
+  {
+   "file": "AN_BlackCat_Ending_EarPerkLookBack.fbx",
+   "hierarchy_equal": true,
+   "bones": 78,
+   "actions": 1,
+   "frame_range": [
+    1.0,
+    46.0
+   ],
+   "expected_range": [
+    1,
+    46
+   ],
+   "fps": 30,
+   "fps_base": 1.0,
+   "armature_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "compared_frames": 46,
+   "compared_bone_samples": 3588,
+   "max_joint_position_error_game_cm": 0.00012272248572738813,
+   "max_rest_joint_error_game_cm": 0.00010794860289260646,
+   "max_skinning_matrix_component_error": 2.282501327499631e-06,
+   "nonfinite": 0,
+   "pass": true
+  },
+  {
+   "file": "AN_BlackCat_Ending_HeldGazeTail.fbx",
+   "hierarchy_equal": true,
+   "bones": 78,
+   "actions": 1,
+   "frame_range": [
+    1.0,
+    46.0
+   ],
+   "expected_range": [
+    1,
+    46
+   ],
+   "fps": 30,
+   "fps_base": 1.0,
+   "armature_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "compared_frames": 46,
+   "compared_bone_samples": 3588,
+   "max_joint_position_error_game_cm": 0.00011996130306612657,
+   "max_rest_joint_error_game_cm": 0.00010794860289260646,
+   "max_skinning_matrix_component_error": 1.983629374535667e-06,
+   "nonfinite": 0,
+   "pass": true
+  }
+ ],
+ "failed": []
+}

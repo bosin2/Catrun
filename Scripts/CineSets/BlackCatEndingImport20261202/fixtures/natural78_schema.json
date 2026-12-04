@@ -1,0 +1,88 @@
+{
+  "contract": {
+    "id": "BLACKCAT_NATURAL78_CONTRACT_v1",
+    "path": "C:/Users/whghk/Catrun/Saved/AgentCollaboration/20261202/cccc/BLACKCAT_NATURAL78_CONTRACT_v1.md",
+    "sha256": "34a74974c58e0fa70878e112be9fa4286ff65a0f9074a7260dc26d0f74aece8b",
+    "opus_decision": {
+      "path": "D:/CatrunCandidates/BlackCatEnding/Run_20261203_Author04Diag3/QA/opus/opus_contract_decision_diag3_v1.md",
+      "sha256": "addcc713d6382578a543c877aa665a547d52fac4137a065daff57993709c2f69"
+    },
+    "yaw_split_deg": {
+      "lumbar": 0.0,
+      "spine": 2.0,
+      "chest": 4.0,
+      "neck": 22.0,
+      "head": 50.0
+    },
+    "target_heading_deg": 78.0,
+    "turn_side": "left (provisional; Stage3 side/world eyeline is a separate release gate)",
+    "girdle": [
+      "world",
+      1.0
+    ],
+    "pivot": null,
+    "collar_follow": 0.0,
+    "ease_out_back_overshoot_max": 1.15,
+    "limits": {
+      "hold_frames": [
+        46,
+        91
+      ],
+      "turn_frames": [
+        1,
+        46
+      ],
+      "hold_heading_deg": [
+        74.0,
+        82.0
+      ],
+      "hold_heading_variation_deg_max": 2.0,
+      "peak_heading_deg_max": 84.0,
+      "chest_local_yaw_deg_max": 5.0,
+      "neck_armature_yaw_deg_max": 30.0,
+      "head_relative_yaw_deg_max": 54.0,
+      "head_vs_chest_twist_deg_max": 95.0,
+      "hold_drag_over_1cm_each_side_max": 0,
+      "hold_drag_max_cm": 1.0,
+      "hold_new_foreleg_intersections_max": 20,
+      "turn_drag_over_1cm_each_side_max": 3,
+      "turn_drag_max_cm": 1.1
+    },
+    "replaced_heuristic": {
+      "check": "reads_as_looking_back",
+      "where": "qa_export.py (902c08c0...76e8) line 239",
+      "old_rule": "abs(EarPerkLookBack f46 head_heading_deg) >= 100 (agent heuristic, not a user-fixed angle)",
+      "replaced_by": "the heading bounds and source-mesh deformation limits in \"limits\" (contract: Source candidate requirements)",
+      "status": "qa_export.py is NOT edited by the author; Opus implements the revised QA. The old gate fails this candidate by design."
+    }
+  },
+  "definitions": {
+    "head_heading_deg": "atan2(fwd.x, -fwd.y), fwd = delta_rotation(head) @ (0,-1,0); 0 = forward, +90 = cat left (qa_export.py)",
+    "head_vs_chest_twist_deg": "angle between delta_rotation(chest) and delta_rotation(head) (qa_export.py no_excess_neck_twist)",
+    "chest_local_yaw_deg": "+Z twist of D(chest) @ D(spine)^-1, D(b) = armature-space rotation of bone b vs Idle f1",
+    "chest_armature_yaw_deg": "+Z twist of D(chest) (accumulated lumbar+spine+chest); informative, no contract limit",
+    "neck_armature_yaw_deg": "+Z twist of D(neck) (accumulated body + neck)",
+    "head_relative_yaw_deg": "+Z twist of D(head) @ D(neck)^-1 (head pitch/tilt couple in by < 1 deg; commanded_yaw_deg is the authored value)",
+    "leg_drag_cm_L/R": "Diag3 definition: vertices with foreleg-chain weight (upperarm/forearm/paw_F/toes_F) >= 0.5, grouped by the side of their dominant leg bone; distance in game cm between the evaluated position change vs Idle f1 and the rigid change of that dominant leg bone alone. over_1p0 = count > 1.0 cm, max in cm.",
+    "new_intersections_foreleg": "Diag3 definition: self-intersecting face pairs without a shared vertex (BVH overlap, epsilon 0) that are not intersecting in Idle f1 and touch a vertex with shoulder/foreleg weight >= 0.2",
+    "game_cm": "1 native m = 200 game cm (mesh scale 2)"
+  },
+  "baked_config": {
+    "yaw_deg": {
+      "lumbar": 0.0,
+      "spine": 2.0,
+      "chest": 4.0,
+      "neck": 22.0,
+      "head": 50.0
+    },
+    "scapula_counter": 0.0,
+    "girdle": [
+      "world",
+      1.0
+    ],
+    "pivot": null,
+    "collar_follow": 0.0,
+    "ease_out_back_overshoot": 1.15,
+    "side": "left"
+  }
+}

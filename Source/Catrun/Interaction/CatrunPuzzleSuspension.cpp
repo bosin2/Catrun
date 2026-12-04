@@ -51,6 +51,13 @@ void UCatrunPuzzleSuspension::Release(const UObject* Owner)
 {
 	if (bAcquired && RevealOwner.Get() == Owner) Restore();
 }
+bool UCatrunPuzzleSuspension::Transfer(const UObject* CurrentOwner, UObject* NewOwner)
+{
+	if (!bAcquired || !IsValid(CurrentOwner) || RevealOwner.Get() != CurrentOwner
+		|| !IsValid(NewOwner) || NewOwner == CurrentOwner || NewOwner->GetWorld() != GetWorld()) return false;
+	RevealOwner = NewOwner;
+	return true;
+}
 void UCatrunPuzzleSuspension::Restore()
 {
 	bAcquired = false;

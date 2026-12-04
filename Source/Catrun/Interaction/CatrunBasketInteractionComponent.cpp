@@ -184,16 +184,22 @@ bool UCatrunBasketInteractionComponent::FindEntryCandidate(ACatrunHideBasket*& O
 	for (const auto& WeakBasket : NearbyBaskets)
 	{
 		ACatrunHideBasket* Basket = WeakBasket.Get();
-		if (!IsValid(Basket) || Basket->Occupied || !Basket->HasHiddenPoint()) continue;
-		const double DistanceSquared = FVector::DistSquared(CatOwner->GetActorLocation(), Basket->GetHiddenLocation());
-		if (DistanceSquared < NearestSquared)
+		if (!IsValid(Basket) || Basket->Occupied) continue;
+		const FVector Offset = CatOwner->GetActorLocation()-Basket->GetHiddenLocation();
+		const double DistanceSquared = Offset.SizeSquared2D();
+		FVector Entry;
+		// Reach is horizontal: an authored anchor's height must not shorten the
+		// usable radius. Still exclude baskets on a different storey.
+		if (DistanceSquared <= NearestSquared && FMath::Abs(Offset.Z) <= InteractionRange
+			&& TestEntry(Basket, Entry))
 		{
 			OutBasket = Basket;
+			OutLocation = Entry;
 			NearestSquared = DistanceSquared;
 		}
 	}
-	// Broad phase is cached actor positions only; one physical candidate per query.
-	return OutBasket && TestEntry(OutBasket, OutLocation);
+	// An obstructed closest basket must not suppress another reachable one.
+	return OutBasket != nullptr;
 }
 
 void UCatrunBasketInteractionComponent::HideInteractionPrompt()
@@ -220,34 +226,28 @@ bool UCatrunBasketInteractionComponent::TestEntry(ACatrunHideBasket* Basket, FVe
 {
 	const FVector Center = Basket->GetHiddenLocation();
 	const FVector From = CatOwner->GetActorLocation();
-	const FVector Direction = (From-Center).GetSafeNormal2D();
-	if (Direction.IsNearlyZero()) return false;
-	OutLocation = Center + Direction*Basket->GetTraversalDistance(Direction, EntryDistance);
 	const UCapsuleComponent* Capsule = CatOwner->GetCapsuleComponent();
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(BasketEntry), false, CatOwner);
+	// Entry begins where the grounded cat already stands. Requiring an exact
+	// radial staging point made a nearby F press fail beside walls or basket cloth.
+	// Only this basket's presentation may be crossed, never unrelated geometry.
+	Params.AddIgnoredActor(Basket);
+	if (IsValid(Basket->ExternalBody)) Params.AddIgnoredActor(Basket->ExternalBody);
 	FHitResult Hit;
-	FVector Supported;
-	// Ground this exact approach point before testing the complete path to it.
-	const FVector SurfaceReference = OutLocation;
-	if (!CatrunGround::FindSupport(*Capsule, SurfaceReference+FVector(0,0,Capsule->GetScaledCapsuleHalfHeight()),
-		0.f, 50.f, Params, Hit, Supported)
-		|| Hit.ImpactPoint.Z > SurfaceReference.Z+.01f || Hit.ImpactPoint.Z < SurfaceReference.Z-50.f-.01f) return false;
-	OutLocation = Supported;
-	// Preserve approach direction without requiring the cat to face the basket.
+	const float SupportDepth = CatOwner->GetCharacterMovement()->MaxStepHeight + 2.f;
+	if (!CatrunGround::FindSupport(*Capsule, From, 2.f, SupportDepth, Params, Hit, OutLocation)) return false;
 	const FCollisionResponseParams Responses(Capsule->GetCollisionResponseToChannels());
 	if (GetWorld()->SweepSingleByChannel(Hit, From, OutLocation, Capsule->GetComponentQuat(),
 		Capsule->GetCollisionObjectType(), Capsule->GetCollisionShape(), Params, Responses))
 		return false;
 	if (GetWorld()->OverlapBlockingTestByChannel(OutLocation,Capsule->GetComponentQuat(),
 		Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Params,Responses)) return false;
-	// Only the deliberate jump may pass this basket's shell. The
-	// approach and staging capsule above still collide with it normally.
-	Params.AddIgnoredActor(Basket);
-	if (IsValid(Basket->ExternalBody)) Params.AddIgnoredActor(Basket->ExternalBody);
 	const FVector InnerCenter(Center.X,Center.Y,OutLocation.Z);
 	if (GetWorld()->SweepSingleByChannel(Hit,OutLocation,InnerCenter,Capsule->GetComponentQuat(),
 		Capsule->GetCollisionObjectType(),Capsule->GetCollisionShape(),Params,Responses)) return false;
-	if (GetWorld()->LineTraceSingleByChannel(Hit, OutLocation, Center, ObstacleChannel, Params))
+	// An optional HiddenPoint may be authored at floor level. Validate the
+	// horizontal entry corridor instead of tracing down into that floor.
+	if (GetWorld()->LineTraceSingleByChannel(Hit, OutLocation, InnerCenter, ObstacleChannel, Params))
 		return false;
 	return true;
 }

@@ -47,6 +47,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "UObject/UnrealType.h"
 #include "HAL/IConsoleManager.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
@@ -1279,6 +1280,150 @@ bool FCatrunHiddenFanDisplayKeepsSightTest::RunTest(const FString&)
 	TestTrue(TEXT("Showing the display leaves CanSee identical"), SampleSight() == HiddenNear);
 	const float EastNear = ReadEast();
 	TestTrue(TEXT("Shown display redraws the wall moved while hidden"), EastNear >= 45.f && EastNear < 50.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCatrunCinematicFanDisplayTest,"Catrun.PrototypeAI.CinematicFanDefersUploadsAndRestoresOnComponentTick",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FCatrunCinematicFanDisplayTest::RunTest(const FString&)
+{
+	FPrototypeWorld F;
+	auto* DisplayMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Systems/Sound/M_VisionFan.M_VisionFan"));
+	if (!TestNotNull(TEXT("Authored vision material loads"), DisplayMaterial)) return false;
+	const FVector Origin(800,800,90);
+	auto* Owner = F.World->SpawnActor<AActor>();
+	auto* Root = NewObject<USceneComponent>(Owner);
+	Owner->SetRootComponent(Root); Root->RegisterComponent(); Owner->SetActorLocation(Origin);
+	Owner->SetActorTickEnabled(false);
+	auto* Fan = NewObject<UCatrunVisionFanComponent>(Owner, TEXT("CinematicTest"));
+	Owner->AddInstanceComponent(Fan); Fan->RegisterComponent();
+	Fan->SetDisplayMaterialOverride(DisplayMaterial);
+	Fan->Configure(150.f,48,FLinearColor::White);
+	Fan->SetDisplayStyle(.35f,15.f);
+	Fan->Update(0.f,30.f);
+	auto* Plane = FindObject<UStaticMeshComponent>(Owner,TEXT("CinematicTest_VisionPlane"));
+	if (!TestNotNull(TEXT("Fixture created the production display"),Plane)) return false;
+	auto* MID = Cast<UMaterialInstanceDynamic>(Plane->GetMaterial(0));
+	auto* Tex = MID ? Cast<UTexture2D>(MID->K2_GetTextureParameterValue(TEXT("DistTex"))) : nullptr;
+	if (!TestNotNull(TEXT("Fixture has a distance texture"),Tex)) return false;
+	auto ReadMiddle = [&]()
+	{
+		FTexture2DMipMap& Mip = Tex->GetPlatformData()->Mips[0];
+		const auto* Samples = static_cast<const FFloat16Color*>(Mip.BulkData.LockReadOnly());
+		const float Distance = Samples[Tex->GetSizeX()/2].R.GetFloat();
+		Mip.BulkData.Unlock();
+		return Distance;
+	};
+	const uint32 InitialUploads = Fan->GetDisplayUploadCountForTests();
+	TestEqual(TEXT("First computed fan uploads once"),InitialUploads,1u);
+	TestEqual(TEXT("Initial display reaches its padded boundary"),ReadMiddle(),165.f);
+	const FLinearColor InitialCenter = MID->K2_GetVectorParameterValue(TEXT("Center"));
+	const FLinearColor InitialColor = MID->K2_GetVectorParameterValue(TEXT("Color"));
+	const FVector InitialPlaneLocation = Plane->GetComponentLocation();
+	const FVector InitialPlaneScale = Plane->GetComponentScale();
+	TestTrue(TEXT("Unobstructed detection starts active"),Fan->CanSee(Origin+FVector(100,0,0)));
+
+	auto* Camera = F.Spawn<ACameraActor>(FVector(0,0,500));
+	Camera->GetCameraComponent()->ProjectionMode = ECameraProjectionMode::Perspective;
+	F.PC->SetViewTarget(Camera);
+	TestTrue(TEXT("Untagged perspective camera uses existing cinematic policy"),Fan->IsCinematicView(F.World));
+	auto* Wall = F.Box(Origin+FVector(50,0,0),FVector(5,100,100));
+	Fan->Update(0.f,30.f);
+	TestFalse(TEXT("Display update hides the cinematic plane immediately"),Plane->IsVisible());
+	TestFalse(TEXT("Hidden fan still detects the new wall"),Fan->CanSee(Origin+FVector(100,0,0)));
+	TestEqual(TEXT("Cinematic wall update makes zero texture uploads"),Fan->GetDisplayUploadCountForTests(),InitialUploads);
+	TestEqual(TEXT("Hidden texture retains its last actually uploaded distances"),ReadMiddle(),165.f);
+
+	const FVector LatestOrigin = Origin+FVector(0,20,0);
+	const FLinearColor LatestColor(.7f,.2f,.1f,1.f);
+	Fan->SetOriginOverride(LatestOrigin);
+	Fan->SetColor(LatestColor);
+	Fan->SetDisplayStyle(.23f,20.f);
+	Fan->Update(15.f,20.f);
+	Fan->SetDisplayVisible(true); // Owner opt-in cannot override the camera policy.
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+	TestFalse(TEXT("Explicit display opt-in stays hidden during cinematics"),Plane->IsVisible());
+	TestEqual(TEXT("Hidden updates and component tick upload nothing"),Fan->GetDisplayUploadCountForTests(),InitialUploads);
+	TestTrue(TEXT("Hidden display retains its last center"),MID->K2_GetVectorParameterValue(TEXT("Center")).Equals(InitialCenter));
+	TestTrue(TEXT("Hidden color changes are deferred"),MID->K2_GetVectorParameterValue(TEXT("Color")).Equals(InitialColor));
+	TestEqual(TEXT("Hidden angle changes are deferred"),MID->K2_GetScalarParameterValue(TEXT("CenterAngle")),0.f);
+	TestEqual(TEXT("Hidden width changes are deferred"),MID->K2_GetScalarParameterValue(TEXT("HalfAngle")),30.f);
+	TestEqual(TEXT("Hidden style changes are deferred"),MID->K2_GetScalarParameterValue(TEXT("Range")),165.f);
+	TestTrue(TEXT("Hidden plane location stays untouched"),Plane->GetComponentLocation().Equals(InitialPlaneLocation));
+	TestTrue(TEXT("Hidden plane scale stays untouched"),Plane->GetComponentScale().Equals(InitialPlaneScale));
+	const FVector SightTarget = LatestOrigin+FVector(FMath::Cos(FMath::DegreesToRadians(15.f))*100.f,FMath::Sin(FMath::DegreesToRadians(15.f))*100.f,0);
+	TestFalse(TEXT("Latest hidden origin and angle still see wall occlusion"),Fan->CanSee(SightTarget));
+
+	Camera->Tags.Add(TEXT("CatrunGameplayCamera"));
+	TestFalse(TEXT("Gameplay-tagged perspective camera remains exempt"),Fan->IsCinematicView(F.World));
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr); // No owner Tick or new detection Update.
+	TestTrue(TEXT("Component tick alone restores display"),Plane->IsVisible());
+	TestFalse(TEXT("Owner is still not ticking"),Owner->IsActorTickEnabled());
+	TestEqual(TEXT("Return uploads the latest changed fan exactly once"),Fan->GetDisplayUploadCountForTests(),InitialUploads+1u);
+	TestTrue(TEXT("Restored texture contains the hidden-time wall"),ReadMiddle()>45.f && ReadMiddle()<50.f);
+	const FLinearColor RestoredCenter = MID->K2_GetVectorParameterValue(TEXT("Center"));
+	TestTrue(TEXT("Latest center is restored before showing"),RestoredCenter.Equals(FLinearColor(LatestOrigin.X,LatestOrigin.Y,0,0)));
+	TestTrue(TEXT("Latest color is restored"),MID->K2_GetVectorParameterValue(TEXT("Color")).Equals(LatestColor));
+	TestEqual(TEXT("Latest angle is restored"),MID->K2_GetScalarParameterValue(TEXT("CenterAngle")),15.f);
+	TestEqual(TEXT("Latest width is restored"),MID->K2_GetScalarParameterValue(TEXT("HalfAngle")),20.f);
+	TestEqual(TEXT("Latest padded display range is restored"),MID->K2_GetScalarParameterValue(TEXT("Range")),170.f);
+	TestEqual(TEXT("Latest opacity is restored"),MID->K2_GetScalarParameterValue(TEXT("Opacity")),.23f);
+	TestTrue(TEXT("Restored plane follows the last computed origin"),Plane->GetComponentLocation().Equals(FVector(LatestOrigin.X,LatestOrigin.Y,F.Settings->VisualHeight)));
+	TestFalse(TEXT("Restoring display does not change sight"),Fan->CanSee(SightTarget));
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr); Fan->WriteDisplay();
+	TestEqual(TEXT("Unchanged redraw retains the existing texture cache"),Fan->GetDisplayUploadCountForTests(),InitialUploads+1u);
+
+	Camera->Tags.Remove(TEXT("CatrunGameplayCamera"));
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+	Wall->SetActorLocation(Origin+FVector(100,0,0));
+	Fan->Update(15.f,20.f);
+	TestEqual(TEXT("Second hidden wall move makes no upload"),Fan->GetDisplayUploadCountForTests(),InitialUploads+1u);
+	Camera->Tags.Add(TEXT("CatrunElevatorWarehouseCamera"));
+	TestFalse(TEXT("Warehouse-tagged perspective camera remains exempt"),Fan->IsCinematicView(F.World));
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+	TestTrue(TEXT("Warehouse view restores display"),Plane->IsVisible());
+	TestEqual(TEXT("Warehouse return uploads changed distances once"),Fan->GetDisplayUploadCountForTests(),InitialUploads+2u);
+	TestTrue(TEXT("Warehouse return draws the latest wall"),ReadMiddle()>95.f && ReadMiddle()<105.f);
+	Wall->SetActorLocation(Origin+FVector(70,0,0));
+	Fan->Update(15.f,20.f);
+	TestEqual(TEXT("Exempt view keeps updating normally"),Fan->GetDisplayUploadCountForTests(),InitialUploads+3u);
+
+	Fan->SetDisplayVisible(false);
+	Wall->SetActorLocation(Origin+FVector(80,0,0));
+	Fan->Update(15.f,20.f);
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+	TestFalse(TEXT("Camera exemption does not override owner hiding"),Plane->IsVisible());
+	TestEqual(TEXT("Owner-hidden update also uploads nothing"),Fan->GetDisplayUploadCountForTests(),InitialUploads+3u);
+	Fan->SetDisplayVisible(true);
+	TestTrue(TEXT("Explicit owner show restores immediately"),Plane->IsVisible());
+	TestEqual(TEXT("Owner show uploads changed distances once"),Fan->GetDisplayUploadCountForTests(),InitialUploads+4u);
+	Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+	TestEqual(TEXT("Following component tick does not duplicate that upload"),Fan->GetDisplayUploadCountForTests(),InitialUploads+4u);
+
+	Camera->Tags.Remove(TEXT("CatrunElevatorWarehouseCamera"));
+	for (const bool bViaTick : {true,false})
+	{
+		// A presentation can acquire and cancel within one frame. No visibility tick or
+		// display write occurs between these camera switches, so the plane stays visible.
+		const FLinearColor DeferredColor = bViaTick ? FLinearColor(.1f,.5f,.9f,1.f) : FLinearColor(.8f,.6f,.2f,1.f);
+		const float DeferredPadding = bViaTick ? 30.f : 35.f;
+		const float DeferredOpacity = bViaTick ? .18f : .21f;
+		const uint32 BeforeDeferredProperties = Fan->GetDisplayUploadCountForTests();
+		F.PC->SetViewTarget(Camera);
+		Fan->SetColor(DeferredColor); Fan->SetDisplayStyle(DeferredOpacity,DeferredPadding);
+		TestFalse(TEXT("Same-frame hidden setter does not write material"),MID->K2_GetVectorParameterValue(TEXT("Color")).Equals(DeferredColor));
+		F.PC->SetViewTarget(F.Cat);
+		TestTrue(TEXT("Same-frame acquire/cancel has no hidden plane tick"),Plane->IsVisible());
+		if (bViaTick) Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+		else Fan->WriteDisplay();
+		TestTrue(TEXT("Same-frame return flushes deferred color"),MID->K2_GetVectorParameterValue(TEXT("Color")).Equals(DeferredColor));
+		TestEqual(TEXT("Same-frame return flushes deferred style range"),MID->K2_GetScalarParameterValue(TEXT("Range")),150.f+DeferredPadding);
+		TestEqual(TEXT("Same-frame return flushes deferred opacity"),MID->K2_GetScalarParameterValue(TEXT("Opacity")),DeferredOpacity);
+		TestTrue(TEXT("Same-frame return flushes deferred plane scale"),Plane->GetComponentScale().Equals(FVector((150.f+DeferredPadding)*.02f,(150.f+DeferredPadding)*.02f,1.f)));
+		TestTrue(TEXT("Deferred property restoration uploads at most once"),Fan->GetDisplayUploadCountForTests()<=BeforeDeferredProperties+1u);
+		const uint32 AfterDeferredProperties = Fan->GetDisplayUploadCountForTests();
+		Fan->TickComponent(.01f,LEVELTICK_All,nullptr);
+		TestEqual(TEXT("Restored properties do not stay dirty on the next component tick"),Fan->GetDisplayUploadCountForTests(),AfterDeferredProperties);
+	}
 	return true;
 }
 

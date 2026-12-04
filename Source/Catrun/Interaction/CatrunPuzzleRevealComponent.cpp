@@ -96,7 +96,7 @@ bool UCatrunPuzzleRevealComponent::ShouldAbort() const
 }
 bool UCatrunPuzzleRevealComponent::BeginReveal(FName Id, AActor* Gate, const FBox& Bounds, TArrayView<AActor* const> AlsoIgnored)
 {
-	if (!bEnabled || bStarting || bCleaning || bEnding || Phase != ECatrunPuzzleRevealPhase::Inactive || !IsValid(Gate) || ShouldAbort()) return false;
+	if (!bEnabled || bStarting || bCleaning || bEnding || bHandingOff || Phase != ECatrunPuzzleRevealPhase::Inactive || !IsValid(Gate) || ShouldAbort()) return false;
 	auto* PC = UGameplayStatics::GetPlayerController(this, 0);
 	auto* Guard = UCatrunPuzzleSuspension::Get(this);
 	if (PC && PC->GetPawn()) if (const auto* Actions = PC->GetPawn()->FindComponentByClass<UCatrunBasketInteractionComponent>(); Actions && (Actions->Busy || Actions->IsHidden)) return false;
@@ -240,6 +240,38 @@ void UCatrunPuzzleRevealComponent::TickComponent(float DeltaTime, ELevelTick Tic
 	}
 }
 void UCatrunPuzzleRevealComponent::CancelReveal() { Cleanup(); }
+bool UCatrunPuzzleRevealComponent::CanHandOffEnding(APlayerController* Controller, int32 ExpectedSession) const
+{
+	return !bStarting && !bCleaning && !bEnding && !bHandingOff && IsRegistered() && HasBegunPlay()
+		&& ExpectedSession == SessionId && (Phase == ECatrunPuzzleRevealPhase::Opening || Phase == ECatrunPuzzleRevealPhase::Returning)
+		&& IsValid(Controller) && Player.Get() == Controller && Controller->GetWorld() == GetWorld()
+		&& Camera.IsValid() && Controller->GetViewTarget() == Camera.Get() && PreviousView.IsValid()
+		&& bOwnInput && IsValid(InputBlocker) && InputBlocker->IsRegistered()
+		&& Controller->IsMoveInputIgnored() && Controller->IsLookInputIgnored();
+}
+bool UCatrunPuzzleRevealComponent::TakeEndingOwnership(UObject* NewOwner, APlayerController* Controller, int32 ExpectedSession,
+	TWeakObjectPtr<AActor>& OutPreviousView, TObjectPtr<UInputComponent>& OutInputBlocker)
+{
+	if (!CanHandOffEnding(Controller, ExpectedSession)) return false;
+	auto* Guard = UCatrunPuzzleSuspension::Get(this);
+	if (!Guard || !Guard->Transfer(this, NewOwner)) return false;
+	bHandingOff = true;
+	OutPreviousView = PreviousView; OutInputBlocker = InputBlocker;
+	InputBlocker = nullptr; bOwnInput = false;
+	Player.Reset(); PreviousView.Reset(); TargetGate.Reset(); IgnoredGateParts.Reset();
+	Phase = ECatrunPuzzleRevealPhase::Inactive;
+	SetComponentTickEnabled(false);
+	// No external callback until the new owner has installed its camera and movement lock.
+	return true;
+}
+void UCatrunPuzzleRevealComponent::FinishEndingHandoff()
+{
+	if (!bHandingOff) return;
+	if (Camera.IsValid()) Camera->Destroy();
+	Camera.Reset(); bPreserveSessionFraming = false;
+	bHandingOff = false;
+	if (!bEnding) SetPhase(ECatrunPuzzleRevealPhase::Inactive);
+}
 void UCatrunPuzzleRevealComponent::Cleanup()
 {
 	if (bCleaning || Phase == ECatrunPuzzleRevealPhase::Inactive) return;

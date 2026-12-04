@@ -38,10 +38,27 @@ void UCatrunVisionFanComponent::TickComponent(float DeltaTime, ELevelTick TickTy
 	ApplyDisplayVisibility();
 }
 
-void UCatrunVisionFanComponent::ApplyDisplayVisibility()
+bool UCatrunVisionFanComponent::ShouldDisplay() const
 {
-	const bool bShow = bDisplayVisible && !IsCinematicView(GetWorld());
-	if (Plane && Plane->GetVisibleFlag() != bShow) Plane->SetVisibility(bShow);
+	return bDisplayVisible && !IsCinematicView(GetWorld());
+}
+
+void UCatrunVisionFanComponent::ApplyDisplayVisibility(bool bRefreshFan)
+{
+	if (!Plane) return;
+	const bool bShow = ShouldDisplay();
+	const bool bShowingNow = bShow && !Plane->GetVisibleFlag();
+	const bool bRestoreProperties = bShow && (bShowingNow || bDisplayPropertiesDirty);
+	if (bRestoreProperties)
+	{
+		// Include a same-frame camera acquire/cancel where the plane never got a hidden tick.
+		SetColor(Color);
+		WriteDisplayStyle();
+		bDisplayPropertiesDirty = false;
+	}
+	if (bShow && (bRefreshFan || bRestoreProperties)) WriteVisibleDisplay();
+	// Restore the last computed fan before revealing it, even when its owner is frozen.
+	if (Plane->GetVisibleFlag() != bShow) Plane->SetVisibility(bShow);
 }
 
 void UCatrunVisionFanComponent::Configure(float InRange, int32 InRayCount, const FLinearColor& InColor)
@@ -62,11 +79,17 @@ void UCatrunVisionFanComponent::SetDisplayStyle(float InOpacity, float InRadiusP
 {
 	DisplayOpacity = FMath::Clamp(InOpacity, 0.f, 1.f);
 	DisplayRadiusPadding = FMath::Max(0.f, InRadiusPadding);
+	if (ShouldDisplay()) WriteDisplayStyle();
+	else bDisplayPropertiesDirty = true;
+}
+
+void UCatrunVisionFanComponent::WriteDisplayStyle()
+{
 	if (Plane) Plane->SetWorldScale3D(FVector(GetDisplayRange() * .02f, GetDisplayRange() * .02f, 1.f));
 	if (Material)
 	{
 		Material->SetScalarParameterValue(TEXT("Range"), GetDisplayRange());
-		Material->SetScalarParameterValue(TEXT("Opacity"), DisplayOpacity);
+		Material->SetScalarParameterValue(TEXT("Opacity"), DisplayOpacity >= 0.f ? DisplayOpacity : Settings->VisionOpacity);
 	}
 }
 
@@ -113,7 +136,7 @@ bool UCatrunVisionFanComponent::EnsureReady()
 		Plane->SetUsingAbsoluteRotation(true);
 		Plane->SetUsingAbsoluteScale(true);
 		Plane->SetWorldScale3D(FVector(GetDisplayRange() * 2.f / 100.f, GetDisplayRange() * 2.f / 100.f, 1.f)); // engine plane is 100 x 100 cm
-		Plane->SetVisibility(bDisplayVisible && !IsCinematicView(GetWorld()));
+		Plane->SetVisibility(ShouldDisplay());
 
 		Material = UMaterialInstanceDynamic::Create(DisplayMaterial, Owner);
 		Material->SetTextureParameterValue(TEXT("DistTex"), DistanceTexture);
@@ -180,8 +203,14 @@ void UCatrunVisionFanComponent::Update(float CenterAngleDegrees, float HalfAngle
 
 void UCatrunVisionFanComponent::WriteDisplay()
 {
-	// The display is presentation only: hidden by the owner, it is neither traced nor uploaded.
-	if (!bReady || !bHasFan || !bDisplayVisible || !Plane || !Material || !Settings)
+	ApplyDisplayVisibility(true);
+}
+
+void UCatrunVisionFanComponent::WriteVisibleDisplay()
+{
+	// Called only when the same visibility policy used by the plane permits drawing.
+	// Detection Update/CanSee continue independently while presentation is hidden.
+	if (!bReady || !bHasFan || !Plane || !Material || !Settings)
 	{
 		return;
 	}
@@ -233,6 +262,9 @@ void UCatrunVisionFanComponent::WriteTexture()
 	}
 	Mip.BulkData.Unlock();
 	DistanceTexture->UpdateResource();
+#if WITH_DEV_AUTOMATION_TESTS
+	++DisplayUploadCountForTests;
+#endif
 	WrittenRayDistances.SetNum(Num);
 	FMemory::Memcpy(WrittenRayDistances.GetData(), DisplayRayDistances.GetData(), Num * sizeof(float));
 }
@@ -276,6 +308,11 @@ bool UCatrunVisionFanComponent::CanSee(const FVector& WorldPoint, float PointRad
 void UCatrunVisionFanComponent::SetColor(const FLinearColor& NewColor)
 {
 	Color = NewColor;
+	if (!ShouldDisplay())
+	{
+		bDisplayPropertiesDirty = true;
+		return;
+	}
 	if (Material)
 	{
 		Material->SetVectorParameterValue(TEXT("Color"), FLinearColor(Color.R, Color.G, Color.B, 1.f));
@@ -300,12 +337,6 @@ void UCatrunVisionFanComponent::ClearOriginOverride()
 
 void UCatrunVisionFanComponent::SetDisplayVisible(bool bVisible)
 {
-	const bool bWasVisible = bDisplayVisible;
 	bDisplayVisible = bVisible;
-	// While hidden the display was not updated: redraw the last fan before it shows again.
-	if (bVisible && !bWasVisible)
-	{
-		WriteDisplay();
-	}
 	ApplyDisplayVisibility();
 }

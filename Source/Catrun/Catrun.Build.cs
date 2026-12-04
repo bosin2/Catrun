@@ -24,6 +24,11 @@ public class Catrun : ModuleRules
 			"Slate",
 			"SlateCore"
 		});
-		PrivateDependencyModuleNames.AddRange(new[] { "ImageCore", "Json" });
+		PrivateDependencyModuleNames.AddRange(new[] { "ImageCore", "Json", "PhysicsCore", "Chaos", "ChaosCore", "MediaAssets", "LevelSequence", "MovieScene", "MovieSceneTracks", "AnimGraphRuntime" });
+		if (Target.bBuildEditor)
+		{
+			// Opt-in Slate material QA flushes rendering and inspects the active shader platform.
+			PrivateDependencyModuleNames.AddRange(new[] { "RenderCore", "RHI" });
+		}
 	}
 }

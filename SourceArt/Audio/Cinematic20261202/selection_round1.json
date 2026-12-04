@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-02",
+ "page": "SourceArt/Audio/Cinematic20261202/index.html",
+ "pick": {
+  "rain_loop": "rain_loop/rain_loop_b_fs667775.wav",
+  "thunder_distant": "thunder_distant/thunder_distant_b_fs347562.wav",
+  "cat_meow_small": "__none__",
+  "lightning": "lightning/lightning_a_fs475094.wav",
+  "footsteps_grass": "footsteps_grass/footsteps_grass_b_fs740145.wav",
+  "cat_hiss": "cat_hiss/cat_hiss_b_fs485952.wav",
+  "cloak_swish": "cloak_swish/cloak_swish_c_fs320144.wav",
+  "door_creak_open": "door_creak_open/door_creak_open_b_fs456763.wav",
+  "door_close_thud": "__none__",
+  "armor_clank": "__none__",
+  "bell_small": "__none__",
+  "wildcat_meow_distant": "wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav",
+  "wind_gate": "wind_gate/wind_gate_b_fs146932.wav",
+  "footsteps_run_stone": "footsteps_run_stone/footsteps_run_stone_b_fs448856.wav",
+  "panting_female": "panting_female/panting_female_b_fs95567.wav",
+  "cat_purr": "cat_purr/cat_purr_c_fs86756.wav"
+ },
+ "memo": {
+  "cat_meow_small": "엄 너무 애기목소리다 떨림없는게나을듯",
+  "lightning": "소리 좀 더작은게좋겠네",
+  "door_close_thud": "좀더 둔탁했으면좋겠네 a가 그나마마음에들어",
+  "dress_rustle": "좀더갸냘픈소리어야해 누가드레스로서치해서찾니?",
+  "panting_female": "근데 좀더 목소리 높고얇았으면좋겟어보정 ㄱ b 좋네"
+ }
+}

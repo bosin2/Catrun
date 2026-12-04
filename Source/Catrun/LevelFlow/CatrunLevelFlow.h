@@ -37,6 +37,14 @@ struct CATRUN_API FCatrunRestartIntent
 enum class ECatrunArrivalRestart : uint8 { Preserve, Clear, SkipIntro, Continue };
 enum class ECatrunProgressArrival : uint8 { Resume, FailureRefill, ResetStage, NewRun };
 
+UENUM(BlueprintType)
+enum class ECatrunEnding : uint8
+{
+	None = 0 UMETA(Hidden),
+	Leave = 1 UMETA(DisplayName="A: Leave"),
+	Stay = 2 UMETA(DisplayName="B: Stay")
+};
+
 USTRUCT(BlueprintType)
 struct CATRUN_API FCatrunStageClockState
 {
@@ -85,12 +93,31 @@ public:
 	void AdvanceClock(float DeltaSeconds);
 	void FlushTrackedProgress();
 	FName GetContinueStageId();
+	/** Query once when playback starts. First-time presentations cannot be skipped. */
+	UFUNCTION(BlueprintPure, Category="Catrun|Cinematics")
+	bool CanSkipOpening();
+	UFUNCTION(BlueprintPure, Category="Catrun|Cinematics")
+	bool CanSkipEnding(ECatrunEnding Ending);
+	/** Call only after playback completed. True means accepted; checkpoint state reports durable save success. */
+	UFUNCTION(BlueprintCallable, Category="Catrun|Cinematics")
+	bool MarkOpeningSeen();
+	UFUNCTION(BlueprintCallable, Category="Catrun|Cinematics")
+	bool MarkEndingSeen(ECatrunEnding Ending);
+    /** Only the exact dedicated ending-test map can opt in. Latched for this game instance,
+     * including its menu return, so test completions/unlocks never write the real profile. */
+    UFUNCTION(BlueprintCallable, Category="Catrun|Cinematics") bool EnableNonPersistentEndingTestSession();
+    UFUNCTION(BlueprintPure, Category="Catrun|Cinematics") bool IsNonPersistentEndingTestSession() const { return bNonPersistentEndingTestSession; }
 #if WITH_DEV_AUTOMATION_TESTS
 	void SetSaveBackendForTest(ISaveGameSystem* Backend, FSimpleDelegate DrainCallbacks = {}, bool bUseAtomicIO = false);
 #endif
 private:
+    bool bNonPersistentEndingTestSession = false;
+    bool SuppressProgressWrites();
 	bool EnsureProgressLoaded();
+	void EnsureProgressWriter();
 	void MergeSavedProgress(const UCatrunProgressSave& Save);
+	void SaveCinematicProgress();
+	void EnqueueCinematicProgress(uint64 Request, uint64 Revision);
 	uint64 BeginCheckpoint(const FString& Package, bool bRetryOnce, TFunction<void(bool, const FString&)> Completion, bool bQuiet = false);
 	uint64 EnqueueCheckpoint(FName StageId, uint64 Generation, uint64 Request, uint64 Revision, bool bRetryOnce, TFunction<void(bool, const FString&)> Completion);
 	void OnCheckpointQueueIdle();
@@ -105,6 +132,9 @@ private:
 	void ReadStageValues(const UCatrunProgressSave& Save);
 	TArray<FStage1ClockMutation> Mutations;
 	uint64 MutationRevision = 0;
+	uint64 CinematicRevision = 0, SavedCinematicRevision = 0;
+	bool bOpeningSeen = false;
+	int32 EndingsSeen = 0;
 	double Stage1Seconds = -1.;
 	double LocalStage1Seconds = -1.;
 	double Stage2Seconds = -1.;
@@ -116,8 +146,10 @@ private:
 	bool bShowCheckpointNotice = false;
 	TSharedPtr<FCatrunProgressWriter> Writer;
 	uint64 LatestSaveRequest = 0;
+	uint64 LatestCinematicSaveRequest = 0;
 	ECatrunCheckpointState CheckpointState = ECatrunCheckpointState::Idle;
 	ECatrunCheckpointState CompletedCheckpointState = ECatrunCheckpointState::Idle;
+	ECatrunCheckpointState CompletedCinematicState = ECatrunCheckpointState::Idle;
 	bool bProgressLoaded = false;
 	bool bDrawingProgressSnapshot = false;
 	FName HighestUnlockedStageId;
@@ -218,6 +250,9 @@ public:
 	bool ContinueStage(FName StageId);
 	bool CompleteStage();
 	bool ReturnToMenu();
+	/** A reserved presentation retains its camera/input/suspension until travel ends the world.
+	 * Rejection changes no state; asynchronous failure is routed to the same surviving owner. */
+	bool ReturnToMenuForPresentation(UObject* Owner, TFunction<void(const FString&)> Failure);
 	bool RestartStage();
 	/** The owner restores its own presentation after a same-world engine failure. Rejection returns false without invoking Failure. */
 	bool CompleteStageWithFailure(UObject* Owner, TFunction<void(const FString&)> Failure);
@@ -227,7 +262,8 @@ public:
 	bool AbortOwnedTravel(const UObject* Owner);
 	/** A timeout whose restart travel failed may fire again after RetryDelay seconds of advancing gameplay time. */
 	void RearmStageTimeout(float RetryDelay);
-	bool ReserveExitTransition(UObject* Owner);
+	/** Optional exact current suspension owner is only for a subsequent atomic handoff. */
+	bool ReserveExitTransition(UObject* Owner, const UObject* SuspensionOwner = nullptr);
 	void ReleaseExitTransition(const UObject* Owner);
 	bool CompleteStageForExit(UObject* Owner);
 	void AbortExitTravel(const UObject* Owner);

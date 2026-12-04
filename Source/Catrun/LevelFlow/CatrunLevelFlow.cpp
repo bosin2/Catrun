@@ -1,5 +1,6 @@
 #include "CatrunLevelFlow.h"
 #include "CatrunPlayHUD.h"
+#include "CatrunEndingDirector.h"
 #include "CatrunProgressSave.h"
 #include "CatrunProgressWriter.h"
 #include "CatrunExitTransitionComponent.h"
@@ -57,10 +58,21 @@ namespace
 	const UCatrunProgressSave* DecodeProgress(const TArray<uint8>& Data)
 	{
 		const auto* Save = UCatrunProgressSave::Decode(Data);
-		if (!Save || FindStageId(Save->StageId) == INDEX_NONE) return nullptr;
+		if (!Save) return nullptr;
+		if (Save->StageId.IsNone()) return Save->IsCinematicProfileOnly() ? Save : nullptr;
+		if (FindStageId(Save->StageId) == INDEX_NONE) return nullptr;
 		if (Save->SchemaVersion >= 3 && !Save->HighestUnlockedStageId.IsNone()
 			&& FindStageId(Save->HighestUnlockedStageId) == INDEX_NONE) return nullptr;
 		return Save;
+	}
+	int32 EndingBit(ECatrunEnding Ending)
+	{
+		switch (Ending)
+		{
+		case ECatrunEnding::Leave: return 1;
+		case ECatrunEnding::Stay: return 2;
+		default: return 0;
+		}
 	}
 	FString SoundTestPackage(const FCatrunStageRoute& Stage)
 	{
@@ -162,6 +174,7 @@ bool UCatrunFlowSession::Arrive(const FString& Package)
 {
 	CaptureClock();
 	const FString CleanPackage = UWorld::RemovePIEPrefix(Package);
+    if (CleanPackage==TEXT("/Game/Maps/Tests/Stage3_EndingTest_20261204"))bNonPersistentEndingTestSession=true;
 	const bool bAccepted = !AcceptedTravelMap.IsEmpty() && AcceptedTravelMap == CleanPackage;
 	if (bAccepted && bBeginProgressOnArrival) EnsureProgressLoaded();
 	ResolveArrivalRestart(CleanPackage);
@@ -610,6 +623,15 @@ bool UCatrunLevelFlowSubsystem::ReturnToMenu()
     return true;
 }
 
+bool UCatrunLevelFlowSubsystem::ReturnToMenuForPresentation(UObject* Owner, TFunction<void(const FString&)> Failure)
+{
+    if (!IsValid(Owner) || Owner->GetWorld() != GetWorld() || ExitReservation.Get() != Owner) return false;
+    if (!TravelTo(GetDefault<UCatrunLevelFlowSettings>()->MainMenuMap, FString(), false, false,
+        ECatrunArrivalRestart::Preserve, Owner, -1, Owner, MoveTemp(Failure))) return false;
+    if (auto* Session = GetFlowSession(GetWorld())) Session->FlushTrackedProgress();
+    return true;
+}
+
 bool UCatrunLevelFlowSubsystem::RestartStage()
 {
     if (IsTransitioning()) return false;
@@ -713,7 +735,7 @@ FCatrunStageClockState UCatrunLevelFlowSubsystem::GetStageClockState() const
 
 bool UCatrunLevelFlowLibrary::ShouldHideGameplayHUD(const UObject* Context)
 {
-    return ShouldHideGameplayPresentation(Context, false);
+    return ACatrunEndingDirector::IsPlayerInSanctuary(Context) || ShouldHideGameplayPresentation(Context, false);
 }
 bool UCatrunLevelFlowLibrary::ShouldHideRecoveryNotice(const UObject* Context)
 {
@@ -1032,6 +1054,9 @@ void UCatrunFlowSession::MergeSavedProgress(const UCatrunProgressSave& Save)
     if (Index > FindStageId(HighestUnlockedStageId)) HighestUnlockedStageId = GetDefault<UCatrunLevelFlowSettings>()->Stages[Index].StageId;
     // After a new run starts, its own onboarding choice wins over late disk recovery.
     if (!ProgressGeneration) bTutorialOnboardingCompleted = Save.HasCompletedOnboarding();
+    // Cinematic history is permanent profile data, independent of a new run or stage reset.
+    bOpeningSeen |= Save.bOpeningSeen;
+    EndingsSeen |= Save.EndingsSeen;
 }
 
 void UCatrunFlowSession::ReadStageValues(const UCatrunProgressSave& Save)
@@ -1047,6 +1072,110 @@ void UCatrunFlowSession::ReadStageValues(const UCatrunProgressSave& Save)
 FName UCatrunFlowSession::GetContinueStageId()
 {
     return EnsureProgressLoaded() ? LastTrackedStage : NAME_None;
+}
+
+bool UCatrunFlowSession::CanSkipOpening()
+{
+    return EnsureProgressLoaded() && bOpeningSeen;
+}
+
+bool UCatrunFlowSession::CanSkipEnding(ECatrunEnding Ending)
+{
+    const int32 Bit = EndingBit(Ending);
+    return Bit != 0 && EnsureProgressLoaded() && (EndingsSeen & Bit) != 0;
+}
+
+bool UCatrunFlowSession::MarkOpeningSeen()
+{
+    if (bFlushing || !EnsureProgressLoaded()) return false;
+    const bool bChanged = !bOpeningSeen;
+    if (bChanged) { bOpeningSeen = true; ++CinematicRevision; }
+    if (bChanged || (!IsSavePending() && CinematicRevision > SavedCinematicRevision)) SaveCinematicProgress();
+    return true;
+}
+
+bool UCatrunFlowSession::MarkEndingSeen(ECatrunEnding Ending)
+{
+    const int32 Bit = EndingBit(Ending);
+    if (!Bit || bFlushing || !EnsureProgressLoaded()) return false;
+    const bool bChanged = !(EndingsSeen & Bit);
+    if (bChanged) { EndingsSeen |= Bit; ++CinematicRevision; }
+    if (bChanged || (!IsSavePending() && CinematicRevision > SavedCinematicRevision)) SaveCinematicProgress();
+    return true;
+}
+
+void UCatrunFlowSession::EnsureProgressWriter()
+{
+    if (Writer) return;
+    Writer = MakeShared<FCatrunProgressWriter>();
+    Writer->OnIdle.BindUObject(this, &UCatrunFlowSession::OnCheckpointQueueIdle);
+    Writer->OnStarted.BindUObject(this, &UCatrunFlowSession::OnCheckpointStarted);
+}
+
+bool UCatrunFlowSession::EnableNonPersistentEndingTestSession()
+{
+    const UWorld* World=GetWorld();
+    if (!World || UWorld::RemovePIEPrefix(World->GetOutermost()->GetName())!=TEXT("/Game/Maps/Tests/Stage3_EndingTest_20261204"))return false;
+    bNonPersistentEndingTestSession=true;
+    return true;
+}
+bool UCatrunFlowSession::SuppressProgressWrites()
+{
+    EnableNonPersistentEndingTestSession();
+    return bNonPersistentEndingTestSession;
+}
+void UCatrunFlowSession::SaveCinematicProgress()
+{
+    if (SuppressProgressWrites())return;
+    EnsureProgressWriter();
+    CompletedCinematicState = ECatrunCheckpointState::Idle;
+    // A profile write does not replace an arrival checkpoint or cancel its retry.
+    EnqueueCinematicProgress(++LatestCinematicSaveRequest, CinematicRevision);
+}
+
+void UCatrunFlowSession::EnqueueCinematicProgress(uint64 Request, uint64 Revision)
+{
+    if (SuppressProgressWrites())return;
+    const TWeakObjectPtr<UCatrunFlowSession> Weak(this);
+    Writer->Enqueue([Weak](const TArray<uint8>* Previous, TArray<uint8>& Data)
+    {
+        auto* Session = Weak.Get();
+        if (!Session) return false;
+        auto* Save = NewObject<UCatrunProgressSave>();
+        if (Previous)
+        {
+            const auto* Existing = DecodeProgress(*Previous);
+            if (!Existing) return false;
+            Save = DuplicateObject<UCatrunProgressSave>(Existing, GetTransientPackage());
+            // Preserve progress semantics when upgrading a legacy slot whose newer fields were ignored.
+            if (Existing->SchemaVersion < 3) Save->HighestUnlockedStageId = NAME_None;
+            Save->bTutorialOnboardingCompleted = Existing->HasCompletedOnboarding();
+            Session->MergeSavedProgress(*Existing);
+            Session->ReadStageValues(*Existing);
+        }
+        Session->bProgressLoaded = true;
+        Save->SchemaVersion = UCatrunProgressSave::CurrentSchemaVersion;
+        Save->SavedAtUtc = FDateTime::UtcNow();
+        Save->bOpeningSeen = Session->bOpeningSeen;
+        Save->EndingsSeen = Session->EndingsSeen;
+        // No StageId assignment and no clock capture: a first menu watch is a profile-only save.
+        return UGameplayStatics::SaveGameToMemory(Save, Data);
+    }, [Weak, Request, Revision](bool bOK, const FString& Error)
+    {
+        if (auto* Session = Weak.Get())
+        {
+            if (bOK) Session->SavedCinematicRevision = FMath::Max(Session->SavedCinematicRevision, Revision);
+            if (Session->LatestCinematicSaveRequest != Request) return;
+            if (!bOK && Session->bFlushing && !Session->bRetriedDuringShutdown)
+            {
+                Session->bRetriedDuringShutdown = true;
+                Session->EnqueueCinematicProgress(Request, Revision);
+                return;
+            }
+            Session->CompletedCinematicState = bOK ? ECatrunCheckpointState::Saved : ECatrunCheckpointState::Failed;
+            if (!bOK) UE_LOG(LogCatrunFlow, Error, TEXT("%s"), *Error);
+        }
+    });
 }
 
 void UCatrunFlowSession::RefillStage1Clock()
@@ -1089,8 +1218,10 @@ void UCatrunFlowSession::CaptureClock()
 
 void UCatrunFlowSession::FlushTrackedProgress()
 {
+    if (SuppressProgressWrites())return;
     if (bClockDirty || (!IsSavePending() && !Mutations.IsEmpty()))
         BeginCheckpoint(ActiveProgressMap, true, {}, true);
+    if (CinematicRevision > SavedCinematicRevision && !IsSavePending()) SaveCinematicProgress();
 }
 
 int32 UCatrunFlowSession::GetHighestUnlockedStageIndex()
@@ -1122,6 +1253,7 @@ void UCatrunFlowSession::SaveArrivalCheckpoint(UWorld& World, bool bQuiet)
 }
 uint64 UCatrunFlowSession::BeginCheckpoint(const FString& Package, bool bRetryOnce, TFunction<void(bool, const FString&)> Completion, bool bQuiet)
 {
+    if (SuppressProgressWrites())return 0;
     const FString CleanPackage = UWorld::RemovePIEPrefix(Package);
     if (!IsTrackingWorld(CleanPackage)) return 0;
     const auto* Settings = GetDefault<UCatrunLevelFlowSettings>();
@@ -1129,21 +1261,18 @@ uint64 UCatrunFlowSession::BeginCheckpoint(const FString& Package, bool bRetryOn
     if (StageIndex == INDEX_NONE) return 0;
     const FName StageId = Settings->Stages[StageIndex].StageId;
     CaptureClock();
-    if (!Writer)
-    {
-        Writer = MakeShared<FCatrunProgressWriter>();
-        Writer->OnIdle.BindUObject(this, &UCatrunFlowSession::OnCheckpointQueueIdle);
-        Writer->OnStarted.BindUObject(this, &UCatrunFlowSession::OnCheckpointStarted);
-    }
+    EnsureProgressWriter();
     bShowCheckpointNotice |= !bQuiet;
     CompletedCheckpointState = ECatrunCheckpointState::Idle;
     return EnqueueCheckpoint(StageId, ProgressGeneration, ++LatestSaveRequest, MutationRevision, bRetryOnce, MoveTemp(Completion));
 }
 uint64 UCatrunFlowSession::EnqueueCheckpoint(FName StageId, uint64 Generation, uint64 Request, uint64 Revision, bool bRetryOnce, TFunction<void(bool, const FString&)> Completion)
 {
+    if (SuppressProgressWrites())return 0;
     const auto KeepAlive = Writer.ToSharedRef();
     const TWeakObjectPtr<UCatrunFlowSession> Weak(this);
     const bool bOnboarding = bTutorialOnboardingCompleted;
+    const uint64 SeenRevision = CinematicRevision;
     return KeepAlive->Enqueue([Weak, StageId, Revision, bOnboarding](const TArray<uint8>* Previous, TArray<uint8>& Data)
     {
         auto* Session = Weak.Get();
@@ -1163,14 +1292,22 @@ uint64 UCatrunFlowSession::EnqueueCheckpoint(FName StageId, uint64 Generation, u
         Save->HighestUnlockedStageId = Session->HighestUnlockedStageId;
         Save->SavedAtUtc = FDateTime::UtcNow();
         Save->bTutorialOnboardingCompleted = bOnboarding;
+        Save->bOpeningSeen = Session->bOpeningSeen;
+        Save->EndingsSeen = Session->EndingsSeen;
         for (const auto& Mutation : Session->Mutations)
             if (Mutation.Revision <= Revision) Save->Stage1RemainingMs = Mutation.RemainingMs;
         return UGameplayStatics::SaveGameToMemory(Save, Data);
-    }, [Weak, StageId, Generation, Request, Revision, bRetryOnce, Completion = MoveTemp(Completion)](bool bOK, const FString& Error) mutable
+    }, [Weak, StageId, Generation, Request, Revision, SeenRevision, bRetryOnce, Completion = MoveTemp(Completion)](bool bOK, const FString& Error) mutable
     {
         if (auto* Session = Weak.Get())
         {
-            if (bOK) Session->Mutations.RemoveAll([Revision](const FStage1ClockMutation& Mutation) { return Mutation.Revision <= Revision; });
+            if (bOK)
+            {
+                Session->Mutations.RemoveAll([Revision](const FStage1ClockMutation& Mutation) { return Mutation.Revision <= Revision; });
+                Session->SavedCinematicRevision = FMath::Max(Session->SavedCinematicRevision, SeenRevision);
+                if (Session->CinematicRevision > 0 && Session->SavedCinematicRevision >= Session->CinematicRevision)
+                    Session->CompletedCinematicState = ECatrunCheckpointState::Saved;
+            }
             if (Session->ProgressGeneration == Generation && Session->LatestSaveRequest == Request)
             {
                 const bool bCanRetry = Session->bFlushing ? !Session->bRetriedDuringShutdown : bRetryOnce;
@@ -1199,7 +1336,11 @@ void UCatrunFlowSession::OnCheckpointStarted()
 }
 void UCatrunFlowSession::OnCheckpointQueueIdle()
 {
-    CheckpointState = CompletedCheckpointState;
+    // The shared queue may contain both kinds of writes. Saving metadata cannot hide a failed stage checkpoint.
+    CheckpointState = (CompletedCheckpointState == ECatrunCheckpointState::Failed || CompletedCinematicState == ECatrunCheckpointState::Failed)
+        ? ECatrunCheckpointState::Failed
+        : (CompletedCheckpointState == ECatrunCheckpointState::Saved || CompletedCinematicState == ECatrunCheckpointState::Saved)
+            ? ECatrunCheckpointState::Saved : ECatrunCheckpointState::Idle;
     const bool bShowNotice = bShowCheckpointNotice;
     bShowCheckpointNotice = false;
     if (bFlushing) return;
@@ -1242,6 +1383,11 @@ void UCatrunFlowSession::SetSaveBackendForTest(ISaveGameSystem* Backend, FSimple
     HighestUnlockedStageId = NAME_None;
     LastTrackedStage = NAME_None;
     Stage1Seconds = -1.;
+    bOpeningSeen = false;
+    EndingsSeen = 0;
+    CinematicRevision = SavedCinematicRevision = 0;
+    LatestCinematicSaveRequest = 0;
+    CompletedCinematicState = ECatrunCheckpointState::Idle;
     Writer = MakeShared<FCatrunProgressWriter>(Backend, MoveTemp(DrainCallbacks), bUseAtomicIO);
     Writer->OnIdle.BindUObject(this, &UCatrunFlowSession::OnCheckpointQueueIdle);
     Writer->OnStarted.BindUObject(this, &UCatrunFlowSession::OnCheckpointStarted);
@@ -1344,14 +1490,18 @@ bool UCatrunLevelFlowSubsystem::ConsumeStageTitle(FText& OutTitle)
     OutTitle = GetCurrentStageTitle();
     return !OutTitle.IsEmpty();
 }
-bool UCatrunLevelFlowSubsystem::ReserveExitTransition(UObject* Owner)
+bool UCatrunLevelFlowSubsystem::ReserveExitTransition(UObject* Owner, const UObject* SuspensionOwner)
 {
     if (!IsValid(Owner) || Owner->GetWorld() != GetWorld() || IsTransitioning() || bStageComplete || GetWorld()->IsPaused()) return false;
     const FWorldContext* Context = GEngine ? GEngine->GetWorldContextFromWorld(GetWorld()) : nullptr;
     if (!Context || !Context->TravelURL.IsEmpty() || GetWorld()->bIsTearingDown) return false;
     if (const auto* Restart = UCatrunRestartSubsystem::Get(this); Restart && Restart->IsCatching()) return false;
     if (const auto* Settings = UCatrunSettingsSubsystem::Get(this); Settings && Settings->GetCurrentSettingsWidget()) return false;
-    if (UCatrunPuzzleSuspension::IsSuspended(this)) return false;
+	if (UCatrunPuzzleSuspension::IsSuspended(this))
+	{
+		const auto* Guard = UCatrunPuzzleSuspension::Get(this);
+		if (!Guard || !Guard->IsOwnedBy(SuspensionOwner)) return false;
+	}
     ExitReservation = Owner;
     return true;
 }

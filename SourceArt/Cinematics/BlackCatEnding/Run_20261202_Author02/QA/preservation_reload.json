@@ -1,0 +1,195 @@
+{
+ "checks": {
+  "source_sha_expected": true,
+  "original_data_equal": true,
+  "counts": true,
+  "source_has_exactly_the_11": true,
+  "work_actions": true,
+  "ue_files_unchanged": true
+ },
+ "source": {
+  "file": "C:\\Users\\whghk\\Desktop\\CastleKit\\BlackCat\\Final\\SK_BlackCat_Final.blend",
+  "signature": "833820a4ee74d0d4a841c6ea01f3ec857f46b592ad4a74082415189a5d633f3a",
+  "shape_keys": {
+   "absent": true
+  },
+  "modifiers": [
+   {
+    "name": "Skin",
+    "type": "ARMATURE",
+    "settings": {
+     "name": "Skin",
+     "type": "ARMATURE",
+     "show_viewport": true,
+     "show_render": true,
+     "show_in_editmode": false,
+     "show_on_cage": false,
+     "show_expanded": true,
+     "is_active": true,
+     "use_pin_to_last": false,
+     "is_override_data": false,
+     "use_apply_on_spline": false,
+     "persistent_uid": 487566251,
+     "object": "ARM_BlackCat_Final",
+     "use_bone_envelopes": false,
+     "use_vertex_groups": true,
+     "use_deform_preserve_volume": false,
+     "use_multi_modifier": false,
+     "vertex_group": "",
+     "invert_vertex_group": false
+    }
+   }
+  ],
+  "materials_with_links": [
+   [
+    "Cat_Fur",
+    2,
+    []
+   ],
+   [
+    "Cat_Eye",
+    2,
+    []
+   ],
+   [
+    "Cat_Pupil",
+    2,
+    []
+   ],
+   [
+    "Cat_Nose",
+    2,
+    []
+   ],
+   [
+    "Collar_Red",
+    2,
+    []
+   ],
+   [
+    "Bell_Gold",
+    2,
+    []
+   ],
+   [
+    "Bell_Clapper",
+    2,
+    []
+   ]
+  ],
+  "vertices": 7485,
+  "triangles": 14910,
+  "material_slots": 7,
+  "bones": 78,
+  "actions": [
+   "AN_BlackCat_BasketEnter",
+   "AN_BlackCat_BellShake",
+   "AN_BlackCat_CautiousWalk",
+   "AN_BlackCat_Idle",
+   "AN_BlackCat_JumpDown",
+   "AN_BlackCat_Landing",
+   "AN_BlackCat_Run",
+   "AN_BlackCat_Sleep",
+   "AN_BlackCat_StandUp",
+   "AN_BlackCat_WakeUp",
+   "AN_BlackCat_Walk"
+  ]
+ },
+ "work": {
+  "file": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\SK_BlackCat_EndingE1.blend",
+  "signature": "833820a4ee74d0d4a841c6ea01f3ec857f46b592ad4a74082415189a5d633f3a",
+  "shape_keys": {
+   "absent": true
+  },
+  "modifiers": [
+   {
+    "name": "Skin",
+    "type": "ARMATURE",
+    "settings": {
+     "name": "Skin",
+     "type": "ARMATURE",
+     "show_viewport": true,
+     "show_render": true,
+     "show_in_editmode": false,
+     "show_on_cage": false,
+     "show_expanded": true,
+     "is_active": true,
+     "use_pin_to_last": false,
+     "is_override_data": false,
+     "use_apply_on_spline": false,
+     "persistent_uid": 487566251,
+     "object": "ARM_BlackCat_Final",
+     "use_bone_envelopes": false,
+     "use_vertex_groups": true,
+     "use_deform_preserve_volume": false,
+     "use_multi_modifier": false,
+     "vertex_group": "",
+     "invert_vertex_group": false
+    }
+   }
+  ],
+  "materials_with_links": [
+   [
+    "Cat_Fur",
+    2,
+    []
+   ],
+   [
+    "Cat_Eye",
+    2,
+    []
+   ],
+   [
+    "Cat_Pupil",
+    2,
+    []
+   ],
+   [
+    "Cat_Nose",
+    2,
+    []
+   ],
+   [
+    "Collar_Red",
+    2,
+    []
+   ],
+   [
+    "Bell_Gold",
+    2,
+    []
+   ],
+   [
+    "Bell_Clapper",
+    2,
+    []
+   ]
+  ],
+  "vertices": 7485,
+  "triangles": 14910,
+  "material_slots": 7,
+  "bones": 78,
+  "actions": [
+   "AN_BlackCat_BasketEnter",
+   "AN_BlackCat_BellShake",
+   "AN_BlackCat_CautiousWalk",
+   "AN_BlackCat_Ending_EarPerkLookBack",
+   "AN_BlackCat_Ending_HeldGazeTail",
+   "AN_BlackCat_Ending_LookBackGaze",
+   "AN_BlackCat_Idle",
+   "AN_BlackCat_JumpDown",
+   "AN_BlackCat_Landing",
+   "AN_BlackCat_Run",
+   "AN_BlackCat_Sleep",
+   "AN_BlackCat_StandUp",
+   "AN_BlackCat_WakeUp",
+   "AN_BlackCat_Walk"
+  ]
+ },
+ "source_sha256": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+ "ue_hashes": {
+  "ue_mesh": "9b5b3cf9a6e633b3ae040443c8cc956326035a616445d38e76b1d49d7dd98a4e",
+  "ue_skeleton": "d3e475cdc1e408c114c932fa7e6866735e14fae587cc0c6355744a28e59d9b01"
+ },
+ "work_blend_sha256": "7ad5098e265ff4c0b1a370c5cb7458820d8dd3e17e6a878d05962520eabeb5b4"
+}

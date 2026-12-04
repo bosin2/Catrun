@@ -39,8 +39,8 @@ public:
 	// (CanSee); the owner then calls WriteDisplay once it knows the final fan for the frame.
 	void Update(float CenterAngleDegrees, float HalfAngleDegrees, bool bWriteDisplay = true);
 
-	// Draws the fan of the last Update on the floor display. Skipped while the display is hidden
-	// (SetDisplayVisible(true) redraws it). Never changes the sight itself.
+	// Draws the fan of the last Update on the floor display. Skipped while the owner or a cinematic
+	// camera hides it. Showing it again redraws the latest fan before revealing the plane.
 	void WriteDisplay();
 
 	// True if a point is inside the fan and not hidden behind a wall. PointRadius makes the
@@ -77,6 +77,11 @@ public:
 	float GetDisplayRange() const { return Range + DisplayRadiusPadding; }
 	float GetDisplayOpacity() const { return DisplayOpacity; }
 
+#if WITH_DEV_AUTOMATION_TESTS
+	// Counts distance-data uploads, excluding the texture's one-time allocation.
+	uint32 GetDisplayUploadCountForTests() const { return DisplayUploadCountForTests; }
+#endif
+
 private:
 	FVector GetOrigin() const;
 
@@ -91,7 +96,10 @@ private:
 	bool bOriginOverridden = false;
 	FVector OriginOverride = FVector::ZeroVector;
 
-	void ApplyDisplayVisibility();
+	bool ShouldDisplay() const;
+	void ApplyDisplayVisibility(bool bRefreshFan = false);
+	void WriteVisibleDisplay();
+	void WriteDisplayStyle();
 
 	// Keep the native default subobject's material reference available to the cooker.
 	UPROPERTY()
@@ -121,6 +129,8 @@ private:
 	float HalfAngle = 15.f;
 	bool bReady = false;
 	bool bDisplayVisible = true;
+	// A camera can acquire and release within one frame, before the plane ever hides.
+	bool bDisplayPropertiesDirty = false;
 	// Origin and ray start of the last Update, reused by WriteDisplay.
 	bool bHasFan = false;
 	FVector LastOrigin = FVector::ZeroVector;
@@ -131,4 +141,7 @@ private:
 	TArray<float> DisplayRayDistances;
 	// Values last uploaded to DistanceTexture; an unchanged fan skips the texture upload.
 	TArray<float> WrittenRayDistances;
+#if WITH_DEV_AUTOMATION_TESTS
+	uint32 DisplayUploadCountForTests = 0;
+#endif
 };

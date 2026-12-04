@@ -14,7 +14,7 @@ Codex로 진행하던 프로젝트를 Claude가 이어받기 위한 진입 문�
 `AGENTS.md`는 **오디오(Cat Audio Director) 작업 전용** 규칙이다. 일반 작업에 확대 적용하지 않는다.
 
 ## 작업 환경 사실
-- 실제 프로젝트: `C:\Users\whghk\Catrun` (main). `.codex/worktrees/*`, `.codex/workspaces/*` 사본에 적용하지 않는다.
+- 실제 프로젝트: `D:\Catrun` (main, 2026-12-03 이동). `C:\Users\whghk\Catrun`은 옛 경로 호환용(스크립트 60여 개가 이 경로를 씀)이며 D로 연결된다. `.codex/worktrees/*`, `.codex/workspaces/*` 사본에 적용하지 않는다.
 - `.codex/workspaces/ElevatorRevision3_*` 후보 프로젝트는 Content(Maps 제외)·Source·Scripts·Plugins가 **main으로 연결된 junction**이다. 거기서 저장하면 main이 바뀐다.
 - 에디터 조작은 Unreal 내장 MCP(`.mcp.json`: `http://127.0.0.1:8000/mcp`)로 백그라운드 처리한다. 사용자는 화면 직접 조작보다 백그라운드 작업을 선호한다.
 - 검사용 에디터와 작업 에디터를 동시에 띄우지 않는다(메모리).

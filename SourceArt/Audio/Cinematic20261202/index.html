@@ -1,0 +1,511 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>시네마틱 SFX 후보 청음 (2026-12-02)</title>
+<style>
+:root{--bg:#16141a;--fg:#ece8f0;--mut:#9a93a6;--acc:#f0a050;--card:#221f28;--line:#34303c}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Malgun Gothic",system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 4px} code{color:var(--mut);font-size:12px}
+.top{color:var(--mut);font-size:13px} section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.scene{color:var(--acc);margin:0 0 6px;font-size:13px} .note{color:var(--mut);font-size:12.5px;margin:2px 0 6px}
+.cand{display:grid;grid-template-columns:22px 58px 1fr 300px;gap:8px;align-items:center;padding:6px 4px;border-top:1px solid var(--line);cursor:pointer}
+.cand.none{grid-template-columns:22px 58px 1fr} .cand.reuse .tag{background:#3a5a3a} .cand.r2 .tag{background:#6a3fa0} .cand.r3 .tag{background:#1f7a80}
+.r1{font-size:12.5px;margin:0 0 6px;color:#d8c8ff} .star{color:#ffd76a;font-size:12px;margin-left:6px}
+.cand:has(input:checked){background:#2e2836}
+.tag{background:#3b3546;border-radius:5px;text-align:center;font-size:12px;padding:2px 0} audio{width:300px;height:32px}
+small{color:var(--mut)} a{color:#9cc4ff} textarea{width:100%;box-sizing:border-box;background:#1b1920;color:var(--fg);border:1px solid var(--line);border-radius:6px;margin-top:6px;min-height:32px}
+nav a{display:inline-block;margin:2px 8px 2px 0;font-size:12.5px} .bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:2}
+button{background:var(--acc);color:#1a1208;border:0;border-radius:6px;padding:6px 12px;font-weight:bold;cursor:pointer} #out{width:100%;min-height:90px;font-family:monospace;font-size:12px}
+.lic{color:#8fd18f;font-size:12px} ul{padding-left:18px} li{margin:4px 0}
+</style></head><body>
+<h1>《마왕님, 고양이가 도망갑니다》 오프닝·엔딩 효과음 후보</h1>
+<p class="top"><b>3차 청음:</b> 2차까지 고른 항목은 미리 선택되어 있습니다(★). 청록 태그 = 3차 후보(헐떡임 에코 줄임), 보라 = 2차 후보. 방울은 보류 중. 항목마다 하나씩 고르세요(초록 태그 = 기존 프로젝트 소리 재사용). 선택은 이 브라우저에 자동 저장되고, 맨 아래 버튼으로 결과를 복사해 전달하면 됩니다.
+모든 원본은 CC0(출처 링크 참고). 레벨은 임시값. 언리얼에는 아직 넣지 않았습니다.</p>
+<div class="bar"><nav><a href="#rain_loop">빗소리 루프</a><a href="#thunder_distant">천둥(먼)</a><a href="#cat_meow_small">고양이 작고 떨리는 울음</a><a href="#lightning">번개</a><a href="#footsteps_grass">풀 밟는 발소리(사람)</a><a href="#cat_hiss">하악</a><a href="#cloak_swish">망토 스침</a><a href="#door_creak_open">큰 나무문 삐걱 열림</a><a href="#door_close_thud">문 닫힘 쿵</a><a href="#armor_clank">갑옷 철컥</a><a href="#bell_small">방울(소박하게)</a><a href="#wildcat_meow_distant">들고양이 울음(창밖 거리감)</a><a href="#wind_gate">바람(성문 밖 빛)</a><a href="#footsteps_run_stone">홀 돌바닥 달리는 발소리</a><a href="#dress_rustle">드레스 끌림</a><a href="#panting_female">헐떡임(여성, 대사 없음)</a><a href="#cat_purr">고양이 그르릉</a><a href="#bgm">BGM 후보</a></nav>
+<label><input type="checkbox" id="solo" checked> 하나 재생 시 다른 소리 멈춤</label></div>
+<section id="rain_loop"><h2>빗소리 루프 <code>rain_loop</code></h2>
+<p class="scene">장면: 오프닝 0~10초(검정에서 페이드인 → 풀밭 → 성문 홀에서 감소), I6 잠듦의 잔잔한 빗소리</p><p class="r1">2차 결과 — 선택: rain_loop_b_fs667775.wav</p>
+<label class="cand">
+  <input type="radio" name="rain_loop" value="rain_loop/rain_loop_a_fs177479.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>고른 빗소리, 잔잔함. 20초 무봉합 루프</b><span class="star"></span><br><small>20.0초 · 루프 · <a href="https://freesound.org/people/unfa/sounds/177479/" target="_blank">Slowly Raining Loop</a> — unfa (CC0 1.0)</small></span>
+  <audio controls preload="none" loop src="rain_loop/rain_loop_a_fs177479.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="rain_loop" value="rain_loop/rain_loop_b_fs667775.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>숲·잎 위에 떨어지는 밤비(풀밭 장면용). 20초 루프</b><span class="star"> ★2차 선택</span><br><small>20.0초 · 루프 · <a href="https://freesound.org/people/yaya-dc/sounds/667775/" target="_blank">Pluie calme sur feuilles, Nuit, Foret.wav</a> — yaya-dc (CC0 1.0)</small></span>
+  <audio controls preload="none" loop src="rain_loop/rain_loop_b_fs667775.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="rain_loop" value="rain_loop/rain_loop_c_fs704395.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>중간 세기 밤비, 처마 물방울 포함. 20초 루프</b><span class="star"></span><br><small>20.0초 · 루프 · <a href="https://freesound.org/people/jgxxx/sounds/704395/" target="_blank">Rain at night medium.wav</a> — jgxxx (CC0 1.0)</small></span>
+  <audio controls preload="none" loop src="rain_loop/rain_loop_c_fs704395.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="rain_loop" value="rain_loop/rain_loop_d_fs501243.wav">
+  <span class="tag">D</span>
+  <span class="desc"><b>실내에서 듣는 먹먹한 비(문 닫힌 뒤·I6 잠듦용). 20초 루프</b><span class="star"></span><br><small>20.0초 · 루프 · <a href="https://freesound.org/people/shelbyshark/sounds/501243/" target="_blank">Gentle Rain.wav</a> — shelbyshark (CC0 1.0)</small></span>
+  <audio controls preload="none" loop src="rain_loop/rain_loop_d_fs501243.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="rain_loop" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="rain_loop" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="thunder_distant"><h2>천둥(먼) <code>thunder_distant</code></h2>
+<p class="scene">장면: 오프닝 0~2초 검정, 1.2초에 시작</p><p class="r1">2차 결과 — 선택: thunder_distant_b_fs347562.wav</p>
+<label class="cand">
+  <input type="radio" name="thunder_distant" value="thunder_distant/thunder_distant_a_fs581124.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>짧고 낮게 구르는 먼 천둥 8초</b><span class="star"></span><br><small>8.25초 · <a href="https://freesound.org/people/Fission9/sounds/581124/" target="_blank">Distant Thunder 3</a> — Fission9 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="thunder_distant/thunder_distant_a_fs581124.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="thunder_distant" value="thunder_distant/thunder_distant_b_fs347562.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>서서히 커졌다 사라지는 천둥 9초</b><span class="star"> ★2차 선택</span><br><small>9.0초 · <a href="https://freesound.org/people/mikala_oidua/sounds/347562/" target="_blank">Distant Thunder Clap_Gentle.wav</a> — mikala_oidua (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="thunder_distant/thunder_distant_b_fs347562.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="thunder_distant" value="thunder_distant/thunder_distant_c_fs195522.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>아주 멀리서 웅웅 울리는 천둥 8초</b><span class="star"></span><br><small>8.0초 · <a href="https://freesound.org/people/sarson/sounds/195522/" target="_blank">Distant Thunder.wav</a> — sarson (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="thunder_distant/thunder_distant_c_fs195522.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="thunder_distant" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="thunder_distant" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="cat_meow_small"><h2>고양이 작고 떨리는 울음 <code>cat_meow_small</code></h2>
+<p class="scene">장면: 오프닝 2~3초 검정 속</p><p class="r1">2차 결과 — 선택: cat_meow_small_r2f_fs814893.wav</p><p class="note">1차 A~C는 새끼 목소리+비브라토 가공(탈락). 2차 D~G는 성묘 울음, 가공 떨림 없음.</p>
+<label class="cand r2">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_r2d_fs825631.wav">
+  <span class="tag">R2D</span>
+  <span class="desc"><b>부드럽게 낑— 하는 성묘 울음(가공 떨림 없음)</b><span class="star"></span><br><small>2.78초 · <a href="https://freesound.org/people/TBMcQueen/sounds/825631/" target="_blank">Mavis_cat-meow-soft_01</a> — TBMcQueen (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_r2d_fs825631.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_r2e_fs618900.wav">
+  <span class="tag">R2E</span>
+  <span class="desc"><b>작게 우는 성묘 &quot;냐아&quot;</b><span class="star"></span><br><small>2.93초 · <a href="https://freesound.org/people/ZJ-Davis/sounds/618900/" target="_blank">CatMeow_Small.wav</a> — ZJ-Davis (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_r2e_fs618900.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_r2f_fs814893.wav">
+  <span class="tag">R2F</span>
+  <span class="desc"><b>다 큰 암고양이 짧은 울음</b><span class="star"> ★2차 선택</span><br><small>2.19초 · <a href="https://freesound.org/people/Sadiquecat/sounds/814893/" target="_blank">Mature female cat - Pearl Meow</a> — Sadiquecat (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_r2f_fs814893.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_r2g_fs866536.wav">
+  <span class="tag">R2G</span>
+  <span class="desc"><b>조용하고 순한 울음</b><span class="star"></span><br><small>2.63초 · <a href="https://freesound.org/people/sokworks/sounds/866536/" target="_blank">Meow (Gentle)</a> — sokworks (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_r2g_fs866536.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_a_fs448084.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>아기 고양이 짧은 울음 + 약한 떨림</b><span class="star"></span><br><small>2.19초 · <a href="https://freesound.org/people/Breviceps/sounds/448084/" target="_blank">Cute Kitten Meow</a> — Breviceps (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_a_fs448084.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_b_fs479272.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>가늘고 조금 긴 울음, 떨림 강하게</b><span class="star"></span><br><small>2.5초 · <a href="https://freesound.org/people/steffcaffrey/sounds/479272/" target="_blank">New Cat Meow 1</a> — steffcaffrey (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_b_fs479272.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_meow_small" value="cat_meow_small/cat_meow_small_c_fs64015.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>새끼 울음(음 약간 올림) + 떨림</b><span class="star"></span><br><small>2.42초 · <a href="https://freesound.org/people/Department64/sounds/64015/" target="_blank">kitten20.wav</a> — Department64 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_meow_small/cat_meow_small_c_fs64015.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="cat_meow_small" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="cat_meow_small" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="lightning"><h2>번개 <code>lightning</code></h2>
+<p class="scene">장면: 오프닝 4.2초</p><p class="r1">2차 결과 — 선택: lightning_r2a3_fs475094.wav</p>
+<label class="cand r2">
+  <input type="radio" name="lightning" value="lightning/lightning_r2a2_fs475094.wav">
+  <span class="tag">R2A2</span>
+  <span class="desc"><b>[선택한 A를 6dB 작게]</b><span class="star"></span><br><small>3.5초 · <a href="https://freesound.org/people/Josh74000MC/sounds/475094/" target="_blank">thunder3.ogg</a> — Josh74000MC (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="lightning/lightning_r2a2_fs475094.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="lightning" value="lightning/lightning_r2a3_fs475094.wav">
+  <span class="tag">R2A3</span>
+  <span class="desc"><b>[선택한 A를 10dB 작게 + 날카로움 조금 줄임]</b><span class="star"> ★2차 선택</span><br><small>3.5초 · <a href="https://freesound.org/people/Josh74000MC/sounds/475094/" target="_blank">thunder3.ogg</a> — Josh74000MC (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="lightning/lightning_r2a3_fs475094.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="lightning" value="lightning/lightning_a_fs475094.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>짧은 쾅 + 짧은 여운 3.5초</b><span class="star"></span><br><small>3.5초 · <a href="https://freesound.org/people/Josh74000MC/sounds/475094/" target="_blank">thunder3.ogg</a> — Josh74000MC (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="lightning/lightning_a_fs475094.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="lightning" value="lightning/lightning_b_fs188767.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>실제 근거리 낙뢰 녹음, 찢어지는 질감 3초</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/vonz/sounds/188767/" target="_blank">Thunder (Kraków, Poland, 20.05.2013)</a> — vonz (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="lightning/lightning_b_fs188767.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="lightning" value="lightning/lightning_c_fs743447.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>단단한 한 방 + 깔끔한 감쇠 3.5초</b><span class="star"></span><br><small>3.5초 · <a href="https://freesound.org/people/breadmanelex/sounds/743447/" target="_blank">Thunderclap one shot</a> — breadmanelex (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="lightning/lightning_c_fs743447.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="lightning" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="lightning" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="footsteps_grass"><h2>풀 밟는 발소리(사람) <code>footsteps_grass</code></h2>
+<p class="scene">장면: 오프닝 5~6초 마왕 접근(점점 커지게 처리)</p><p class="r1">2차 결과 — 선택: footsteps_grass_b_fs740145.wav</p>
+<label class="cand">
+  <input type="radio" name="footsteps_grass" value="footsteps_grass/footsteps_grass_a_fs521587.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>부츠로 풀 밟는 또렷한 걸음 3보, 다가오며 커짐</b><span class="star"></span><br><small>2.2초 · <a href="https://freesound.org/people/Fission9/sounds/521587/" target="_blank">Hiking Boot Footsteps on Grass</a> — Fission9 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_grass/footsteps_grass_a_fs521587.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="footsteps_grass" value="footsteps_grass/footsteps_grass_b_fs740145.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>밤 풀밭 조심스러운 걸음</b><span class="star"> ★2차 선택</span><br><small>2.2초 · <a href="https://freesound.org/people/FOSSarts/sounds/740145/" target="_blank">walk grass night 1</a> — FOSSarts (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_grass/footsteps_grass_b_fs740145.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="footsteps_grass" value="footsteps_grass/footsteps_grass_c_fs398685.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>수풀·잎 바스락이 많은 걸음</b><span class="star"></span><br><small>2.2초 · <a href="https://freesound.org/people/Dominik_W/sounds/398685/" target="_blank">Footsteps / Walking on foliage in a forest</a> — Dominik_W (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_grass/footsteps_grass_c_fs398685.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="footsteps_grass" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="footsteps_grass" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="cat_hiss"><h2>하악 <code>cat_hiss</code></h2>
+<p class="scene">장면: 오프닝 6~7.5초 손 내밂에 하악질·앞발</p><p class="r1">2차 결과 — 선택: cat_hiss_b_fs485952.wav</p>
+<label class="cand">
+  <input type="radio" name="cat_hiss" value="cat_hiss/cat_hiss_a_fs146963.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>길게 끄는 하악 1.5초</b><span class="star"></span><br><small>1.51초 · <a href="https://freesound.org/people/Zabuhailo/sounds/146963/" target="_blank">catHisses1.wav</a> — Zabuhailo (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_hiss/cat_hiss_a_fs146963.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_hiss" value="cat_hiss/cat_hiss_b_fs485952.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>짧고 날카로운 하악 0.7초</b><span class="star"> ★2차 선택</span><br><small>0.67초 · <a href="https://freesound.org/people/aunrea/sounds/485952/" target="_blank">Cat Hissing</a> — aunrea (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_hiss/cat_hiss_b_fs485952.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_hiss" value="cat_hiss/cat_hiss_c_fs819958.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>확 내뱉는 하악 1.4초</b><span class="star"></span><br><small>1.4초 · <a href="https://freesound.org/people/rickismyname/sounds/819958/" target="_blank">Cat hissing</a> — rickismyname (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_hiss/cat_hiss_c_fs819958.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="cat_hiss" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="cat_hiss" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="cloak_swish"><h2>망토 스침 <code>cloak_swish</code></h2>
+<p class="scene">장면: 오프닝 7.5~9초 망토로 감싸 안고 일어남</p><p class="r1">2차 결과 — 선택: cloak_swish_c_fs320144.wav</p>
+<label class="cand">
+  <input type="radio" name="cloak_swish" value="cloak_swish/cloak_swish_a_fs718668.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>천으로 감싸는 소리 1.5초</b><span class="star"></span><br><small>1.5초 · <a href="https://freesound.org/people/ChuckleNutsDev/sounds/718668/" target="_blank">Wrapping cloth</a> — ChuckleNutsDev (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cloak_swish/cloak_swish_a_fs718668.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cloak_swish" value="cloak_swish/cloak_swish_b_fs163164.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>두꺼운 천 펄럭임 1.7초</b><span class="star"></span><br><small>1.68초 · <a href="https://freesound.org/people/jacobzeier/sounds/163164/" target="_blank">heavy cloth rustle.wav</a> — jacobzeier (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cloak_swish/cloak_swish_b_fs163164.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cloak_swish" value="cloak_swish/cloak_swish_c_fs320144.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>담요 스침을 낮춰 무겁게 1.4초</b><span class="star"> ★2차 선택</span><br><small>1.36초 · <a href="https://freesound.org/people/OwlStorm/sounds/320144/" target="_blank">Blanket Movement 6</a> — OwlStorm (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cloak_swish/cloak_swish_c_fs320144.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="cloak_swish" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="cloak_swish" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="door_creak_open"><h2>큰 나무문 삐걱 열림 <code>door_creak_open</code></h2>
+<p class="scene">장면: 오프닝 9~10초 성문 열림 / 엔딩 E1 0~2초 최종 성문</p><p class="r1">2차 결과 — 선택: door_creak_open_b_fs456763.wav</p><p class="note">게임용 SFX_Door_Open 3차 후보 f1~f3(TeamSFX_20261202/round3, 사용자 판단 보류 중)도 같은 계열. 게임 문과 성문을 통일하려면 그쪽 선택을 따라도 된다.</p>
+<label class="cand">
+  <input type="radio" name="door_creak_open" value="door_creak_open/door_creak_open_a_fs273466.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>큰 문 긴 삐걱 + 홀 잔향</b><span class="star"></span><br><small>5.18초 · <a href="https://freesound.org/people/jemburyturner/sounds/273466/" target="_blank">Big door creak.wav</a> — jemburyturner (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_creak_open/door_creak_open_a_fs273466.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="door_creak_open" value="door_creak_open/door_creak_open_b_fs456763.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>성문(도개교형) 나무 삐걱 열림 + 홀 잔향</b><span class="star"> ★2차 선택</span><br><small>4.98초 · <a href="https://freesound.org/people/WavJunction.com/sounds/456763/" target="_blank">Gate door drawbridge wooden creaky opens closes hinge.wav</a> — WavJunction.com (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_creak_open/door_creak_open_b_fs456763.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="door_creak_open" value="door_creak_open/door_creak_open_c_fs407305.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>오래된 성 나무문 걸쇠 풀림 + 짧은 삐걱</b><span class="star"></span><br><small>4.78초 · <a href="https://freesound.org/people/kyles/sounds/407305/" target="_blank">door wood heavy antique castle dungeon lock unlock turn key open close latch echo +bg voices.wav</a> — kyles (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_creak_open/door_creak_open_c_fs407305.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="door_creak_open" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="door_creak_open" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="door_close_thud"><h2>문 닫힘 쿵 <code>door_close_thud</code></h2>
+<p class="scene">장면: 오프닝 10~11초(수채화 전환과 함께)</p><p class="r1">2차 결과 — 선택: door_close_thud_r2f_fs367221.wav</p>
+<label class="cand r2">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_r2d_fs372877.wav">
+  <span class="tag">R2D</span>
+  <span class="desc"><b>A를 낮추고 고음 깎아 둔탁하게 + 홀 잔향</b><span class="star"></span><br><small>4.07초 · <a href="https://freesound.org/people/Hakren/sounds/372877/" target="_blank">Iron-Wood Slam</a> — Hakren (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_r2d_fs372877.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_r2e_fs372877.wav">
+  <span class="tag">R2E</span>
+  <span class="desc"><b>A + 낮은 나무 쿵을 겹쳐 묵직하게</b><span class="star"></span><br><small>3.85초 · <a href="https://freesound.org/people/Hakren/sounds/372877/" target="_blank">Iron-Wood Slam</a> — Hakren (CC0 1.0); <a href="https://freesound.org/people/Breviceps/sounds/449955/" target="_blank">Wooden Thud (Mono)</a> — Breviceps (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_r2e_fs372877.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_r2f_fs367221.wav">
+  <span class="tag">R2F</span>
+  <span class="desc"><b>저택 무거운 나무문 닫힘(금속감 없음) + 홀 잔향</b><span class="star"> ★2차 선택</span><br><small>4.78초 · <a href="https://freesound.org/people/elliott.klein/sounds/367221/" target="_blank">Heavy_wooden_door_close_mansion.wav</a> — elliott.klein (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_r2f_fs367221.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_a_fs372877.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>쇠 덧댄 나무문 쾅 + 홀 잔향</b><span class="star"></span><br><small>3.85초 · <a href="https://freesound.org/people/Hakren/sounds/372877/" target="_blank">Iron-Wood Slam</a> — Hakren (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_a_fs372877.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_b_fs159553.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>성문 닫힘, 안뜰 메아리가 녹음에 포함</b><span class="star"></span><br><small>1.08초 · <a href="https://freesound.org/people/qubodup/sounds/159553/" target="_blank">Door Gate Open In The Night With Courtyard Echo 96kHz.flac</a> — qubodup (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_b_fs159553.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="door_close_thud" value="door_close_thud/door_close_thud_c_fs216879.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>단단한 나무문 닫힘을 낮춰 무겁게 + 홀 잔향</b><span class="star"></span><br><small>3.01초 · <a href="https://freesound.org/people/CastIronCarousel/sounds/216879/" target="_blank">squeaky wooden door solid close.wav</a> — CastIronCarousel (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="door_close_thud/door_close_thud_c_fs216879.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="door_close_thud" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="door_close_thud" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="armor_clank"><h2>갑옷 철컥 <code>armor_clank</code></h2>
+<p class="scene">장면: 일러스트 I2 목덜미 잡혀 돌아오는 고양이</p><p class="r1">2차 결과 — 선택: armor_clank_reuse1_TeamSFX_C_ArmorMove.wav</p><p class="note">게임 갑옷 발소리(1차 채택 C, Kenney 철판)와 같은 질감을 원하면 reuse1.</p>
+<label class="cand r2">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_r2d_kenney.wav">
+  <span class="tag">R2D</span>
+  <span class="desc"><b>철판 철컥 + 낮춘 쇠미늘 짤랑</b><span class="star"></span><br><small>2.03초 · <a href="https://kenney.nl/assets/impact-sounds" target="_blank">kenney_impact-sounds/impactPlate_medium_001.ogg</a> — Kenney (CC0 1.0); <a href="https://kenney.nl/assets/rpg-audio" target="_blank">kenney_rpg-audio/handleCoins.ogg</a> — Kenney (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_r2d_kenney.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_r2e_fs616492.wav">
+  <span class="tag">R2E</span>
+  <span class="desc"><b>쇳덩이 철컥 + 이음쇠 걸림</b><span class="star"></span><br><small>1.34초 · <a href="https://freesound.org/people/Empiremonkey/sounds/616492/" target="_blank">clank.wav</a> — Empiremonkey (CC0 1.0); <a href="https://kenney.nl/assets/rpg-audio" target="_blank">kenney_rpg-audio/metalLatch.ogg</a> — Kenney (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_r2e_fs616492.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_r2f_kenney.wav">
+  <span class="tag">R2F</span>
+  <span class="desc"><b>철-컥 두 박자 + 은은한 쇠미늘</b><span class="star"></span><br><small>1.43초 · <a href="https://kenney.nl/assets/impact-sounds" target="_blank">kenney_impact-sounds/impactMetal_light_002.ogg</a> — Kenney (CC0 1.0); <a href="https://kenney.nl/assets/impact-sounds" target="_blank">kenney_impact-sounds/impactPlate_light_000.ogg</a> — Kenney (CC0 1.0); <a href="https://kenney.nl/assets/rpg-audio" target="_blank">kenney_rpg-audio/handleCoins2.ogg</a> — Kenney (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_r2f_kenney.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_a_fs443746.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>갑옷 움직임 철컥 두 번</b><span class="star"></span><br><small>2.0초 · <a href="https://freesound.org/people/ScarHand4200/sounds/443746/" target="_blank">59-MovimientoArmadura.wav</a> — ScarHand4200 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_a_fs443746.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_b_fs523745.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>갑옷 한 번 쩔그렁 + 울림</b><span class="star"></span><br><small>1.2초 · <a href="https://freesound.org/people/LilMati/sounds/523745/" target="_blank">Armor 02.wav</a> — LilMati (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_b_fs523745.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_c_fs363173.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>흉갑 집어드는 짧은 철컥</b><span class="star"></span><br><small>0.96초 · <a href="https://freesound.org/people/runningmind/sounds/363173/" target="_blank">Pickups_Armor_Chest.wav</a> — runningmind (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_c_fs363173.wav"></audio>
+</label><label class="cand reuse">
+  <input type="radio" name="armor_clank" value="armor_clank/armor_clank_reuse1_TeamSFX_C_ArmorMove.wav">
+  <span class="tag">REUSE1</span>
+  <span class="desc"><b>[기존 재사용] 1차 청음에서 채택된 갑옷 움직임(C, Kenney 동전 −9반음 + 가죽)</b><span class="star"> ★2차 선택</span><br><small> · <a href="https://kenney.nl/assets/rpg-audio" target="_blank">RPG Audio handleCoins/beltHandle1</a> — Kenney (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="armor_clank/armor_clank_reuse1_TeamSFX_C_ArmorMove.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="armor_clank" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="armor_clank" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="bell_small"><h2>방울(소박하게) <code>bell_small</code></h2>
+<p class="scene">장면: I4b 딸랑 하드컷, E1 2~4초 걸음, E3-A 0~1초 문턱</p><p class="r1">2차 결과 — 보류: 사용자: 방울은 일단 그대로 둠(미선택 보류)</p><p class="note">현재 게임 방울(팀원 A의 SFX_Cat_Bell_Shake, /Game/Audio/Player/BlackCat/S_CatBell_Test)은 1차 청음에서 &quot;너무 화려함&quot;으로 탈락해 후보에서 뺐다. 게임 방울을 3차에서 고르면 시네마틱도 같은 소리로 맞추는 것을 권장.</p>
+<label class="cand r2">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_r2d_fs691327.wav">
+  <span class="tag">R2D</span>
+  <span class="desc"><b>방울 하나를 약하게 흔든 소리(녹음 제목: Weak - Smooth)</b><span class="star"></span><br><small>1.2초 · <a href="https://freesound.org/people/Wastefield/sounds/691327/" target="_blank">Single jingle bells shaking 045 - Weak - Smooth 10</a> — Wastefield (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_r2d_fs691327.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_r2e_fs691327.wav">
+  <span class="tag">R2E</span>
+  <span class="desc"><b>같은 방울, 딸랑 한 번만 짧게</b><span class="star"></span><br><small>0.55초 · <a href="https://freesound.org/people/Wastefield/sounds/691327/" target="_blank">Single jingle bells shaking 045 - Weak - Smooth 10</a> — Wastefield (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_r2e_fs691327.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_r2f_fs629517.wav">
+  <span class="tag">R2F</span>
+  <span class="desc"><b>애완동물 장난감 방울 한 번 흔듦</b><span class="star"></span><br><small>1.1초 · <a href="https://freesound.org/people/Abir19/sounds/629517/" target="_blank">pettoy;jingle.wav</a> — Abir19 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_r2f_fs629517.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_a_fs791511.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>구슬방울(그렐로) 하나 — 고양이 목방울과 가장 가까운 형태</b><span class="star"></span><br><small>0.85초 · <a href="https://freesound.org/people/Sadiquecat/sounds/791511/" target="_blank">Bell 13.5 OS (Grelots)</a> — Sadiquecat (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_a_fs791511.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_b_fs360948.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>작은 종 한 번 딸랑</b><span class="star"></span><br><small>1.2초 · <a href="https://freesound.org/people/marcusgar/sounds/360948/" target="_blank">Little bell</a> — marcusgar (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_b_fs360948.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_c_fs531031.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>맑은 작은 방울 짧게</b><span class="star"></span><br><small>1.0초 · <a href="https://freesound.org/people/creeeeak/sounds/531031/" target="_blank">bell8.wav</a> — creeeeak (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_c_fs531031.wav"></audio>
+</label><label class="cand reuse">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_reuse1_round3f4_fs452379.wav">
+  <span class="tag">REUSE1</span>
+  <span class="desc"><b>[기존 재사용] 팀 SFX 3차 후보 f4 &quot;작은 종 한 번 띵(가장 소박)&quot;</b><span class="star"></span><br><small> · <a href="https://freesound.org/people/steffcaffrey/sounds/452379/" target="_blank">Small Bell #2</a> — steffcaffrey (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_reuse1_round3f4_fs452379.wav"></audio>
+</label><label class="cand reuse">
+  <input type="radio" name="bell_small" value="bell_small/bell_small_reuse2_round3f3_fs255102.wav">
+  <span class="tag">REUSE2</span>
+  <span class="desc"><b>[기존 재사용] 팀 SFX 3차 후보 f3 &quot;작은 징글벨 한 번&quot;</b><span class="star"></span><br><small> · <a href="https://freesound.org/s/255102/" target="_blank">jingle3</a> — soneproject (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="bell_small/bell_small_reuse2_round3f3_fs255102.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="bell_small" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="bell_small" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="wildcat_meow_distant"><h2>들고양이 울음(창밖 거리감) <code>wildcat_meow_distant</code></h2>
+<p class="scene">장면: I5 달밤 창가, LS_Tutorial 3초 창밖, 에필로그 A</p><p class="r1">2차 결과 — 선택: wildcat_meow_distant_a_fs406613.wav</p>
+<label class="cand">
+  <input type="radio" name="wildcat_meow_distant" value="wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>멀리서 길게 우는 들고양이(원래도 먼 녹음) + 거리 처리</b><span class="star"> ★2차 선택</span><br><small>3.52초 · <a href="https://freesound.org/people/_stubb/sounds/406613/" target="_blank">Cat Meowing_Yowl_far_mono.wav</a> — _stubb (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="wildcat_meow_distant" value="wildcat_meow_distant/wildcat_meow_distant_b_fs682083.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>먼 고양이 울부짖음 짧게</b><span class="star"></span><br><small>2.74초 · <a href="https://freesound.org/people/HenKonen/sounds/682083/" target="_blank">Cat Yowl Distant.wav</a> — HenKonen (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wildcat_meow_distant/wildcat_meow_distant_b_fs682083.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="wildcat_meow_distant" value="wildcat_meow_distant/wildcat_meow_distant_c_fs220019.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>또렷한 울음을 창밖 거리로 밀어냄</b><span class="star"></span><br><small>2.97초 · <a href="https://freesound.org/people/Chocktaw/sounds/220019/" target="_blank">Fiji-meow-01.wav</a> — Chocktaw (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wildcat_meow_distant/wildcat_meow_distant_c_fs220019.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="wildcat_meow_distant" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="wildcat_meow_distant" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="wind_gate"><h2>바람(성문 밖 빛) <code>wind_gate</code></h2>
+<p class="scene">장면: 엔딩 E1 0~2초 문 열리며, E2 대기 중 지속 가능</p><p class="r1">2차 결과 — 선택: wind_gate_b_fs146932.wav</p>
+<label class="cand">
+  <input type="radio" name="wind_gate" value="wind_gate/wind_gate_a_fs734663.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>부드러운 산들바람, 서서히 들어옴 8.5초</b><span class="star"></span><br><small>8.5초 · <a href="https://freesound.org/people/Vrymaa/sounds/734663/" target="_blank">Wind - Soft breeze</a> — Vrymaa (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wind_gate/wind_gate_a_fs734663.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="wind_gate" value="wind_gate/wind_gate_b_fs146932.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>문 열리며 훅 들어오는 돌풍 7.7초</b><span class="star"> ★2차 선택</span><br><small>7.7초 · <a href="https://freesound.org/people/crashoverride6/sounds/146932/" target="_blank">Wind Gust</a> — crashoverride6 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wind_gate/wind_gate_b_fs146932.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="wind_gate" value="wind_gate/wind_gate_c_fs459977.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>잔잔한 지속 바람 8초(E2 대기 중에도 가능)</b><span class="star"></span><br><small>8.0초 · <a href="https://freesound.org/people/florianreichelt/sounds/459977/" target="_blank">Soft Wind</a> — florianreichelt (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="wind_gate/wind_gate_c_fs459977.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="wind_gate" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="wind_gate" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="footsteps_run_stone"><h2>홀 돌바닥 달리는 발소리 <code>footsteps_run_stone</code></h2>
+<p class="scene">장면: 엔딩 E1 4~5.5초 뒤에서 들림, 5.5~8.5초 달려와 멈춤</p><p class="r1">2차 결과 — 선택: footsteps_run_stone_b_fs448856.wav</p><p class="note">&quot;달려와 미끄러지듯 멈춤&quot;의 미끄러짐 끝음은 별도 후보 없음(달리기만). 필요하면 신발 끌림 하나 추가.</p>
+<label class="cand">
+  <input type="radio" name="footsteps_run_stone" value="footsteps_run_stone/footsteps_run_stone_a_fs118984.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>여성 대리석 바닥 달리기 + 홀 잔향</b><span class="star"></span><br><small>5.18초 · <a href="https://freesound.org/people/ragamuffin/sounds/118984/" target="_blank">female-foot-run-walk-marble.wav</a> — ragamuffin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_run_stone/footsteps_run_stone_a_fs118984.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="footsteps_run_stone" value="footsteps_run_stone/footsteps_run_stone_b_fs448856.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>굽 신발 다다닥(또각 성향) + 홀 잔향</b><span class="star"> ★2차 선택</span><br><small>5.18초 · <a href="https://freesound.org/people/ThyNguyen92/sounds/448856/" target="_blank">MUS152 High heels running hard floor_1 Thy Nguyen.wav</a> — ThyNguyen92 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_run_stone/footsteps_run_stone_b_fs448856.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="footsteps_run_stone" value="footsteps_run_stone/footsteps_run_stone_c_fs397333.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>맨발에 가까운 부드러운 홀 달리기</b><span class="star"></span><br><small>5.18초 · <a href="https://freesound.org/people/Splushionsindasky/sounds/397333/" target="_blank">barefoot hall running</a> — Splushionsindasky (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="footsteps_run_stone/footsteps_run_stone_c_fs397333.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="footsteps_run_stone" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="footsteps_run_stone" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="dress_rustle"><h2>드레스 끌림 <code>dress_rustle</code></h2>
+<p class="scene">장면: 엔딩 E1 5.5~8.5초</p><p class="r1">2차 결과 — 선택: dress_rustle_r2f_fs556711.wav</p><p class="note">2차는 실크·얇은 천·리본 스침으로 다시 찾아 고음 위주로 가볍게 만들었다. CC0 실크 녹음 자체가 적어 부족하면 직접 녹음(얇은 천 흔들기) 권장.</p>
+<label class="cand r2">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_r2d_fs761018.wav">
+  <span class="tag">R2D</span>
+  <span class="desc"><b>가벼운 천이 사락사락 3초</b><span class="star"></span><br><small>2.91초 · <a href="https://freesound.org/people/aufnlk1/sounds/761018/" target="_blank">Light fabric piece falling on table</a> — aufnlk1 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_r2d_fs761018.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_r2e_fs841508.wav">
+  <span class="tag">R2E</span>
+  <span class="desc"><b>리본·얇은 천 스침을 달리는 박자로(약 0.43초 간격)</b><span class="star"></span><br><small>3.05초 · <a href="https://freesound.org/people/hanasmusic/sounds/841508/" target="_blank">Ribbon_Untie_1_Texture</a> — hanasmusic (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_r2e_fs841508.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_r2f_fs556711.wav">
+  <span class="tag">R2F</span>
+  <span class="desc"><b>1차 A를 고음만 남겨 얇게, 더 작게</b><span class="star"> ★2차 선택</span><br><small>3.0초 · <a href="https://freesound.org/people/NachtmahrTV/sounds/556711/" target="_blank">Rustling fabric</a> — NachtmahrTV (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_r2f_fs556711.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_a_fs556711.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>천 바스락 연속 3초</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/NachtmahrTV/sounds/556711/" target="_blank">Rustling fabric</a> — NachtmahrTV (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_a_fs556711.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_b_fs864644.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>부드러운 천 쓸림 3초</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/nugsano/sounds/864644/" target="_blank">Moving on bedsheets</a> — nugsano (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_b_fs864644.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="dress_rustle" value="dress_rustle/dress_rustle_c_fs389417.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>두꺼운 천이 쓸고 지나감 3초</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/RossBell/sounds/389417/" target="_blank">Comforter Cloth Pass.wav</a> — RossBell (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="dress_rustle/dress_rustle_c_fs389417.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="dress_rustle" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="dress_rustle" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="panting_female"><h2>헐떡임(여성, 대사 없음) <code>panting_female</code></h2>
+<p class="scene">장면: 엔딩 E1 8.5~11.5초 무릎 짚고 숨 고르기</p><p class="r1">2차 결과 — 선택: panting_female_r3b2t_fs95567.wav · 메모 “3차: T(잔향 제거 + 숨 사이 울림 약하게 누름)가 제일 좋음” → <b>3차 후보 추가(청록 태그)</b></p><p class="note">성우 연기만큼 캐릭터성(애니풍 귀여움)은 없다. 최종은 성우/직접 녹음 대체 가능.</p>
+<label class="cand r3">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r3b2s_fs95567.wav">
+  <span class="tag">R3B2S</span>
+  <span class="desc"><b>[선택한 B2] 추가했던 방 잔향만 제거</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r3b2s_fs95567.wav"></audio>
+</label><label class="cand r3">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r3b2t_fs95567.wav">
+  <span class="tag">R3B2T</span>
+  <span class="desc"><b>[선택한 B2] 잔향 제거 + 숨 사이 울림 약하게 누름</b><span class="star"> ★2차 선택</span><br><small>3.0초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r3b2t_fs95567.wav"></audio>
+</label><label class="cand r3">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r3b2u_fs95567.wav">
+  <span class="tag">R3B2U</span>
+  <span class="desc"><b>[선택한 B2] 잔향 제거 + 숨 사이 울림 강하게 누름(가장 건조)</b><span class="star"></span><br><small>3.0초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r3b2u_fs95567.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r2b2_fs95567.wav">
+  <span class="tag">R2B2</span>
+  <span class="desc"><b>[선택한 B] 약 +2반음, 얇게</b><span class="star"></span><br><small>3.73초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r2b2_fs95567.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r2b3_fs95567.wav">
+  <span class="tag">R2B3</span>
+  <span class="desc"><b>[선택한 B] 약 +3반음, 더 얇게</b><span class="star"></span><br><small>3.73초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r2b3_fs95567.wav"></audio>
+</label><label class="cand r2">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_r2b4_fs95567.wav">
+  <span class="tag">R2B4</span>
+  <span class="desc"><b>[선택한 B] 약 +4반음, 가장 가늘게</b><span class="star"></span><br><small>3.73초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_r2b4_fs95567.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_a_fs151215.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>여성 숨 몰아쉼 4회</b><span class="star"></span><br><small>4.03초 · <a href="https://freesound.org/people/OwlStorm/sounds/151215/" target="_blank">Female Breathing Heavily (2)</a> — OwlStorm (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_a_fs151215.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_b_fs95567.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>빠르고 얕은 헐떡임</b><span class="star"></span><br><small>3.73초 · <a href="https://freesound.org/people/Kuroseishin/sounds/95567/" target="_blank">breathing_female.wav</a> — Kuroseishin (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_b_fs95567.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="panting_female" value="panting_female/panting_female_c_fs346213.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>숨 크게 들이켜고 내쉬기(간격 넓음)</b><span class="star"></span><br><small>3.73초 · <a href="https://freesound.org/people/FloydP/sounds/346213/" target="_blank">Women gasping.wav</a> — FloydP (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="panting_female/panting_female_c_fs346213.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="panting_female" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="panting_female" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section><section id="cat_purr"><h2>고양이 그르릉 <code>cat_purr</code></h2>
+<p class="scene">장면: 엔딩 E3-B 4~7초 볼 비비기</p><p class="r1">2차 결과 — 선택: cat_purr_c_fs86756.wav</p><p class="note">프로젝트에 기존 그르릉 소리 없음.</p>
+<label class="cand">
+  <input type="radio" name="cat_purr" value="cat_purr/cat_purr_a_fs130968.wav">
+  <span class="tag">A</span>
+  <span class="desc"><b>낮고 고른 그르릉 6초</b><span class="star"></span><br><small>6.0초 · <a href="https://freesound.org/people/cubilon/sounds/130968/" target="_blank">Cat purring</a> — cubilon (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_purr/cat_purr_a_fs130968.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_purr" value="cat_purr/cat_purr_b_fs508688.wav">
+  <span class="tag">B</span>
+  <span class="desc"><b>가깝고 또렷한 그르릉 6초</b><span class="star"></span><br><small>6.0초 · <a href="https://freesound.org/people/megrez7274/sounds/508688/" target="_blank">SND_CatPurring_Loop_01.wav</a> — megrez7274 (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_purr/cat_purr_b_fs508688.wav"></audio>
+</label><label class="cand">
+  <input type="radio" name="cat_purr" value="cat_purr/cat_purr_c_fs86756.wav">
+  <span class="tag">C</span>
+  <span class="desc"><b>숨소리 섞인 따뜻한 그르릉 6초</b><span class="star"> ★2차 선택</span><br><small>6.0초 · <a href="https://freesound.org/people/skyn%20production/sounds/86756/" target="_blank">purring cat.wav</a> — skyn production (CC0 1.0)</small></span>
+  <audio controls preload="none"  src="cat_purr/cat_purr_c_fs86756.wav"></audio>
+</label>
+<label class="cand none"><input type="radio" name="cat_purr" value="__none__"><span class="tag">X</span><span class="desc">전부 별로 — 다시 찾기</span></label>
+<textarea data-item="cat_purr" placeholder="메모 (예: 더 작게, 더 멀리)"></textarea></section>
+<section id="bgm"><h2>BGM 후보 출처 (내려받지 않음)</h2><p class="note">다운로드하지 않았다. 후보 출처 목록만. 라이선스는 2026-12-02 각 페이지에서 확인.</p>
+<h3>오프닝</h3><p class="scene">비 오는 밤 → 발견 → 따뜻한 성 안. 오르골/피아노/하프 소편성, 약 26초(일러스트 구간 11~24초 위주)</p><ul><li><a href="https://opengameart.org/content/moonlit-lullaby-for-the-lost" target="_blank">Moonlit Lullaby for the Lost</a> — Tsorthan Grove <span class="lic">CC0</span><br><small>달밤·랜턴 설명의 자장가. I5 창가·I6 잠듦과 맞음</small></li><li><a href="https://opengameart.org/content/4-music-box-tracks" target="_blank">4 Music Box Tracks</a> — Aureolus_Omicron <span class="lic">CC0</span><br><small>분위기별 오르골 4곡 — 방울/고양이 테마와 잘 어울림</small></li><li><a href="https://opengameart.org/content/goodbye-lullaby-day-4" target="_blank">Goodbye Lullaby - Day 4</a> — Zane Little Music <span class="lic">CC0</span><br><small>잠드는 자장가</small></li><li><a href="https://opengameart.org/content/prologue-theme" target="_blank">Prologue Theme</a> — CleytonKauffman <span class="lic">CC0</span><br><small>RPG 컷신 도입부용</small></li><li><a href="https://freesound.org/s/163644/" target="_blank">Music Box Lullaby Clip (Freesound #163644)</a> — AudioBitsAndBytes <span class="lic">CC0</span><br><small>45초 오르골 클립</small></li><li><a href="https://freesound.org/s/416384/" target="_blank">Field recording Brahms lullaby music box (Freesound #416384)</a> — Garuda1982 <span class="lic">CC0 (곡 자체도 퍼블릭 도메인)</span><br><small>실제 오르골 녹음, 소박함</small></li></ul>
+<h3>엔딩</h3><p class="scene">E1 18초부터 시작, E2 선택 대기 루프 → 에필로그·크레딧. 쓸쓸하지만 따뜻한 피아노/현악. 루프 가능해야 함</p><ul><li><a href="https://opengameart.org/content/snowfall" target="_blank">Snowfall</a> — Kistol <span class="lic">CC0</span><br><small>무봉합 루프 버전 제공 — E2 대기에 바로 사용 가능</small></li><li><a href="https://opengameart.org/content/small-things" target="_blank">Small Things</a> — 3xBlast <span class="lic">CC0</span><br><small>쓸쓸한 순간용 배경</small></li><li><a href="https://opengameart.org/content/goodbye-to-friends" target="_blank">Goodbye to Friends</a> — Écrivain <span class="lic">CC0</span><br><small>게임 후일담(afterward) 의도로 작곡 — 에필로그 A</small></li><li><a href="https://opengameart.org/content/end-credits-theme" target="_blank">End Credits Theme (&quot;Farewell&quot;)</a> — CleytonKauffman <span class="lic">CC0</span><br><small>크레딧용</small></li><li><a href="https://opengameart.org/content/meadow-thoughts" target="_blank">Meadow Thoughts</a> — Écrivain <span class="lic">CC0</span><br><small>낮 풀밭(E3-A 풀밭 샷) 분위기</small></li><li><a href="https://opengameart.org/content/emotional-piano-loop" target="_blank">Emotional piano loop</a> — extenz <span class="lic">CC0</span><br><small>짧은 피아노 루프</small></li><li><a href="https://opengameart.org/content/sad-orchestral-theme" target="_blank">Sad orchestral theme</a> — obscure music <span class="lic">CC0</span><br><small>무손실 WAV 제공</small></li></ul>
+<h3>그 밖의 출처</h3><ul><li><a href="https://opengameart.org/art-search-advanced" target="_blank">OpenGameArt (CC0 필터)</a> <span class="lic">CC0 필터 가능, 곡마다 확인</span></li><li><a href="https://freepd.com/" target="_blank">FreePD</a> <span class="lic">퍼블릭 도메인(CC0) 표기, 곡마다 확인</span></li><li><a href="https://incompetech.com/music/royalty-free/" target="_blank">incompetech (Kevin MacLeod)</a> <span class="lic">CC BY 4.0 — 크레딧 표기 필수</span></li><li><a href="https://api.suno.com/mcp" target="_blank">Suno (프로젝트 Cat Audio Director 파이프라인)</a> <span class="lic">유료 생성 — 로그인·크레딧 사용 전 구체 배치에 대한 사용자 승인 필요(AGENTS.md). 현재 연결 안 됨</span></li></ul></section>
+<section><h2>선택 결과</h2><button id="dump">선택 결과 JSON 만들기 + 복사</button> <span id="cnt" class="top"></span>
+<textarea id="out" readonly></textarea></section>
+<script>
+const KEY='catrun_cine_sfx_20261202_r3';
+const R1={"rain_loop": "rain_loop/rain_loop_b_fs667775.wav", "thunder_distant": "thunder_distant/thunder_distant_b_fs347562.wav", "lightning": "lightning/lightning_r2a3_fs475094.wav", "footsteps_grass": "footsteps_grass/footsteps_grass_b_fs740145.wav", "cat_hiss": "cat_hiss/cat_hiss_b_fs485952.wav", "cloak_swish": "cloak_swish/cloak_swish_c_fs320144.wav", "door_creak_open": "door_creak_open/door_creak_open_b_fs456763.wav", "wildcat_meow_distant": "wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav", "wind_gate": "wind_gate/wind_gate_b_fs146932.wav", "footsteps_run_stone": "footsteps_run_stone/footsteps_run_stone_b_fs448856.wav", "panting_female": "panting_female/panting_female_r3b2t_fs95567.wav", "cat_purr": "cat_purr/cat_purr_c_fs86756.wav", "cat_meow_small": "cat_meow_small/cat_meow_small_r2f_fs814893.wav", "door_close_thud": "door_close_thud/door_close_thud_r2f_fs367221.wav", "armor_clank": "armor_clank/armor_clank_reuse1_TeamSFX_C_ArmorMove.wav", "dress_rustle": "dress_rustle/dress_rustle_r2f_fs556711.wav"};
+const st=JSON.parse(localStorage.getItem(KEY)||JSON.stringify({pick:R1,memo:{}}));
+document.querySelectorAll('input[type=radio]').forEach(r=>{ if(st.pick[r.name]===r.value) r.checked=true;
+  r.addEventListener('change',()=>{st.pick[r.name]=r.value;save();}); });
+document.querySelectorAll('textarea[data-item]').forEach(t=>{ t.value=st.memo[t.dataset.item]||'';
+  t.addEventListener('input',()=>{st.memo[t.dataset.item]=t.value;save();}); });
+function save(){localStorage.setItem(KEY,JSON.stringify(st));count();}
+function count(){const n=document.querySelectorAll('section[id] input[type=radio]:checked').length;
+  document.getElementById('cnt').textContent=n+' / 17 항목 선택됨';}
+count();
+document.addEventListener('play',e=>{ if(!document.getElementById('solo').checked) return;
+  document.querySelectorAll('audio').forEach(a=>{ if(a!==e.target) a.pause(); }); },true);
+document.getElementById('dump').onclick=()=>{
+  const res={round:3,date:'2026-12-02',page:'SourceArt/Audio/Cinematic20261202/index.html',pick:st.pick,memo:st.memo};
+  const s=JSON.stringify(res,null,1); const o=document.getElementById('out'); o.value=s;
+  navigator.clipboard&&navigator.clipboard.writeText(s).catch(()=>{}); o.select(); };
+</script></body></html>

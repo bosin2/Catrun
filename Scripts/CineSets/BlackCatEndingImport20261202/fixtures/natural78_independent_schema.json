@@ -1,0 +1,43 @@
+{
+  "producer": "qa_export.py + contract_qa.py (independent QA recomputation on the saved work blend)",
+  "definitions": "Independent QA recomputation of BLACKCAT_NATURAL78_CONTRACT_v1 (2026-12-03, Claude Opus 5.5). Imported by qa_export.py.\n\nDoes NOT import author.py (it has top-level author side effects). The definitions below are re-implemented from the\nrecorded Diag3 / Author04 definitions (author.py make_measure / frame_angles, sha 3866a956...73ad) and evaluated on the\nSAVED work blend's baked actions via scene.frame_set, never on the author's in-memory pose objects. All values are\nkept unrounded; limits are compared against raw floats. No limit may be widened here.\n\nDefinitions (game cm = native m * 200):\n  D(b)                      armature-space rotation of pose bone b relative to Idle f1 (pb[b].matrix quat @ idle quat^-1)\n  yaw_z(q)                  +Z twist (swing-twist) of q in degrees, wrapped to [-180, 180); + = toward the cat's left\n  head_heading_deg          atan2(fwd.x, -fwd.y), fwd = delta_rotation(head) @ (0,-1,0)   (qa_export.py definition)\n  chest_local_yaw_deg       yaw_z(D(chest) @ D(spine)^-1)\n  neck_armature_yaw_deg     yaw_z(D(neck))\n  head_relative_yaw_deg     yaw_z(D(head) @ D(neck)^-1)\n  leg_drag_cm_L/R           vertices with raw foreleg-chain weight (upperarm_/forearm_/paw_F_/toes_F_) >= 0.5, grouped by\n                            the side of their dominant leg bone (weights rounded to 4 dp, > 1e-4, as Diag3); per vertex the\n                            distance between its evaluated world position change vs Idle f1 and the rigid change of that\n                            dominant bone alone. over_1p0 = count > 1.0 cm; max unrounded.\n  new_intersections_foreleg BVH self-overlap (epsilon 0) face pairs without a shared vertex, not present in Idle f1, where\n                            either face touches a vertex with raw shoulder/foreleg weight (scapula_/upperarm_/forearm_/\n                            paw_F_/toes_F_) >= 0.2.\n",
+  "limits": {
+    "hold_frames": [
+      46,
+      91
+    ],
+    "turn_frames": [
+      1,
+      46
+    ],
+    "hold_heading_deg": [
+      74.0,
+      82.0
+    ],
+    "target_heading_deg": 78.0,
+    "hold_heading_variation_deg_max": 2.0,
+    "peak_heading_deg_max": 84.0,
+    "chest_local_yaw_deg_max": 5.0,
+    "neck_armature_yaw_deg_max": 30.0,
+    "head_relative_yaw_deg_max": 54.0,
+    "head_vs_chest_twist_deg_max": 95.0,
+    "hold_drag_over_1cm_each_side_max": 0,
+    "hold_drag_max_cm": 1.0,
+    "hold_new_foreleg_intersections_max": 20,
+    "turn_drag_over_1cm_each_side_max": 3,
+    "turn_drag_max_cm": 1.1,
+    "yaw_split_deg": {
+      "lumbar": 0.0,
+      "spine": 2.0,
+      "chest": 4.0,
+      "neck": 22.0,
+      "head": 50.0
+    },
+    "girdle": [
+      "world",
+      1.0
+    ],
+    "ease_out_back_overshoot_max": 1.15,
+    "turn_side": "left"
+  }
+}

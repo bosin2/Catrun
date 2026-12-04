@@ -17,3 +17,4 @@ SourceArt/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 SourceArt/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 SourceArt/**/*.gif filter=lfs diff=lfs merge=lfs -text
 SourceArt/**/*.blend1 filter=lfs diff=lfs merge=lfs -text
+Content/Movies/**/*.mp4 filter=lfs diff=lfs merge=lfs -text

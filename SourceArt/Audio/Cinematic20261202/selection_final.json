@@ -1,0 +1,35 @@
+{
+ "round": "final",
+ "date": "2026-12-02",
+ "page": "SourceArt/Audio/Cinematic20261202/index.html",
+ "pick": {
+  "rain_loop": "rain_loop/rain_loop_b_fs667775.wav",
+  "thunder_distant": "thunder_distant/thunder_distant_b_fs347562.wav",
+  "lightning": "lightning/lightning_r2a3_fs475094.wav",
+  "footsteps_grass": "footsteps_grass/footsteps_grass_b_fs740145.wav",
+  "cat_hiss": "cat_hiss/cat_hiss_b_fs485952.wav",
+  "cloak_swish": "cloak_swish/cloak_swish_c_fs320144.wav",
+  "door_creak_open": "door_creak_open/door_creak_open_b_fs456763.wav",
+  "wildcat_meow_distant": "wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav",
+  "wind_gate": "wind_gate/wind_gate_b_fs146932.wav",
+  "footsteps_run_stone": "footsteps_run_stone/footsteps_run_stone_b_fs448856.wav",
+  "panting_female": "panting_female/panting_female_r3b2t_fs95567.wav",
+  "cat_purr": "cat_purr/cat_purr_c_fs86756.wav",
+  "cat_meow_small": "cat_meow_small/cat_meow_small_r2f_fs814893.wav",
+  "door_close_thud": "door_close_thud/door_close_thud_r2f_fs367221.wav",
+  "armor_clank": "armor_clank/armor_clank_reuse1_TeamSFX_C_ArmorMove.wav",
+  "dress_rustle": "dress_rustle/dress_rustle_r2f_fs556711.wav"
+ },
+ "memo": {
+  "panting_female": "3차: T(잔향 제거 + 숨 사이 울림 약하게 누름)가 제일 좋음"
+ },
+ "deferred": {
+  "bell_small": "사용자: 방울은 일단 그대로 둠(미선택 보류)",
+  "armor_clank": "사용자: 갑옷은 일단 그대로 둠(reuse1 선택 상태 유지)"
+ },
+ "history": [
+  "selection_round1.json",
+  "selection_round2.json",
+  "3차 헐떡임 T 선택"
+ ]
+}

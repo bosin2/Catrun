@@ -1,0 +1,144 @@
+{
+ "fps": 30,
+ "skeleton": "SK_Maou_v3.fbx (203본)",
+ "in_place": true,
+ "note": "전부 제자리 모션. 이동은 시퀀서/BP에서. 치마·베일·뒷머리 흔들림 사슬(J_Sec_*)까지 구워져 있다. UE에서 물리를 따로 걸 경우 그 사슬의 구운 키는 무시하면 된다. 표정(모프)은 들어 있지 않다.",
+ "motions": [
+  {
+   "name": "A_Maou_Idle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "use": "기본 서 있기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_Idle.fbx"
+  },
+  {
+   "name": "A_Maou_LanternWalk",
+   "frames": 33,
+   "seconds": 1.1,
+   "loop": true,
+   "use": "오프닝 5~6초: 랜턴 들고 걷기(왼손)",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_LanternWalk.fbx"
+  },
+  {
+   "name": "A_Maou_KneelReach",
+   "frames": 78,
+   "seconds": 2.6,
+   "loop": false,
+   "use": "오프닝 6.0~7.5초 / 엔딩 E1 11.5~14.5초: 무릎 꿇고 손 내밀기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_KneelReach.fbx"
+  },
+  {
+   "name": "A_Maou_WrapStand",
+   "frames": 66,
+   "seconds": 2.2,
+   "loop": false,
+   "use": "오프닝 7.5~9.0초: 감싸 안고 일어서기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_WrapStand.fbx"
+  },
+  {
+   "name": "A_Maou_CarryWalk",
+   "frames": 38,
+   "seconds": 1.267,
+   "loop": true,
+   "use": "오프닝 9~10초: 안고 걷기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_CarryWalk.fbx"
+  },
+  {
+   "name": "A_Maou_Run",
+   "frames": 18,
+   "seconds": 0.6,
+   "loop": true,
+   "use": "엔딩 E1 5.5~8.5초: 달리기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_Run.fbx"
+  },
+  {
+   "name": "A_Maou_SuddenStop",
+   "frames": 42,
+   "seconds": 1.4,
+   "loop": false,
+   "use": "엔딩 E1: 급정지(휘청)",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_SuddenStop.fbx"
+  },
+  {
+   "name": "A_Maou_CatchBreath",
+   "frames": 72,
+   "seconds": 2.4,
+   "loop": true,
+   "use": "엔딩 E1 8.5~11.5초: 숨 고르기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_CatchBreath.fbx"
+  },
+  {
+   "name": "A_Maou_ReachIdle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "use": "엔딩 E2: 손 내민 대기 루프(기본)",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_ReachIdle.fbx"
+  },
+  {
+   "name": "A_Maou_ReachIdle_Lean",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "use": "엔딩 E2: 고양이가 다가올 때 앞으로 기울기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_ReachIdle_Lean.fbx"
+  },
+  {
+   "name": "A_Maou_ReachIdle_Tremble",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "use": "엔딩 E2: 고양이가 멀어질 때 손 떨림",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_ReachIdle_Tremble.fbx"
+  },
+  {
+   "name": "A_Maou_WithdrawNod",
+   "frames": 96,
+   "seconds": 3.2,
+   "loop": false,
+   "use": "엔딩 A 1~4초: 손 거두고 끄덕",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_WithdrawNod.fbx"
+  },
+  {
+   "name": "A_Maou_LiftHug",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": false,
+   "use": "엔딩 B 1~4초: 번쩍 안아 올리기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_LiftHug.fbx"
+  },
+  {
+   "name": "A_Maou_HugNuzzle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "use": "엔딩 B 4~7초: 껴안고 볼 비비기",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_HugNuzzle.fbx"
+  },
+  {
+   "name": "A_Maou_Sleep_Loop",
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "use": "메인메뉴·튜토리얼 인트로: 침대에서 자는 루프(원점 = 골반 아래 매트리스 면, 머리 +Y)",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_Sleep_Loop.fbx"
+  },
+  {
+   "name": "A_Maou_TossTurn",
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": false,
+   "use": "각성도 연출: 뒤척임(끝나면 자는 자세로 돌아옴)",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_TossTurn.fbx"
+  },
+  {
+   "name": "A_Maou_Wake_Start",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": false,
+   "use": "기상: 일어나 앉아 왼쪽을 돌아봄",
+   "fbx": "C:\\Users\\whghk\\Catrun\\SourceArt\\Maou\\Export\\Anim\\A_Maou_Wake_Start.fbx"
+  }
+ ]
+}

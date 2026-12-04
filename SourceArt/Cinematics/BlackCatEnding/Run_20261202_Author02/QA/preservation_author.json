@@ -1,0 +1,36 @@
+{
+ "source": "C:\\Users\\whghk\\Desktop\\CastleKit\\BlackCat\\Final\\SK_BlackCat_Final.blend",
+ "source_sha256_before": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+ "source_sha256_after": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+ "signature_before": "833820a4ee74d0d4a841c6ea01f3ec857f46b592ad4a74082415189a5d633f3a",
+ "signature_after": "833820a4ee74d0d4a841c6ea01f3ec857f46b592ad4a74082415189a5d633f3a",
+ "bones": 78,
+ "original_actions": [
+  "AN_BlackCat_BasketEnter",
+  "AN_BlackCat_BellShake",
+  "AN_BlackCat_CautiousWalk",
+  "AN_BlackCat_Idle",
+  "AN_BlackCat_JumpDown",
+  "AN_BlackCat_Landing",
+  "AN_BlackCat_Run",
+  "AN_BlackCat_Sleep",
+  "AN_BlackCat_StandUp",
+  "AN_BlackCat_WakeUp",
+  "AN_BlackCat_Walk"
+ ],
+ "new_actions": [
+  "AN_BlackCat_Ending_LookBackGaze",
+  "AN_BlackCat_Ending_EarPerkLookBack",
+  "AN_BlackCat_Ending_HeldGazeTail"
+ ],
+ "geometry_or_rig_changed": false,
+ "ue_hashes_before": {
+  "ue_mesh": "9b5b3cf9a6e633b3ae040443c8cc956326035a616445d38e76b1d49d7dd98a4e",
+  "ue_skeleton": "d3e475cdc1e408c114c932fa7e6866735e14fae587cc0c6355744a28e59d9b01"
+ },
+ "ue_hashes_after": {
+  "ue_mesh": "9b5b3cf9a6e633b3ae040443c8cc956326035a616445d38e76b1d49d7dd98a4e",
+  "ue_skeleton": "d3e475cdc1e408c114c932fa7e6866735e14fae587cc0c6355744a28e59d9b01"
+ },
+ "work_blend_sha256": "7ad5098e265ff4c0b1a370c5cb7458820d8dd3e17e6a878d05962520eabeb5b4"
+}

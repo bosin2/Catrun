@@ -1,10 +1,13 @@
-"""Stage2 portal arrival, slow 5-shot re-direction (2026-11-26).
+"""Stage2 portal arrival, cork-pop 5-shot re-direction (2026-12-02, ~10 s).
 
-Rebuilds LS_Stage2_PortalArrival from the pre-Compact base (Saved/PortalCinematic/Base, copied by run_author.ps1).
-A1 room wide + portal opens | A2 cat bursts out and lands | A3 medium shake-off, then walks to the start spot |
-A4 cat-eye pan statue -> plate -> gate | A5 crane to the orthographic 1170 gameplay view (BP hand-off 14.4 s).
-The Refine cat performs A2..A3 (cinematic-only); the gameplay-model CosmeticCat appears only from A5, so the model
+Rebuilds LS_Stage2_PortalArrival from the pre-Compact base (Saved/PortalCinematic/Base, copied by run_editor.ps1).
+A1 wide: black -> portal crackles open -> the cat pops out like a cork (fast parabola) and lands with a roll |
+A2 medium: shake-off (+ spark ring) | A3 over the cat's shoulder: the portal pops shut with a flash, the cat startles
+and looks back | A4 cat-eye pan statue -> plate -> gate | A5 crane to the orthographic 1170 gameplay view.
+The Refine cat performs A1..A3 (cinematic-only); the gameplay-model CosmeticCat appears only from A5, so the model
 change happens during the point-of-view shot when no cat is on screen.
+Clips AN_PortalCine_RollLand / ShakeOff / StartleLookBack are used when they exist (same skeleton); otherwise the
+fallback path runs (AirReach + Landing slide, Idle + transform shake, Idle + transform hop/turn). Re-run when they land.
 """
 import importlib
 import json
@@ -29,23 +32,24 @@ import stage2_arrival_revision as rev
 SEQ = '/Game/Cinematics/Stage2/Arrival/LS_Stage2_PortalArrival'
 SEQ_FILE = pc.pristine('Content/Cinematics/Stage2/Arrival/LS_Stage2_PortalArrival.uasset')
 CFG = json.loads((HERE / 'shots_s2.json').read_text(encoding='utf-8'))
-TRUTH = json.loads(Path(pc.SRC['truth']).read_text())
 OLD_END = rev.END
 OLD_PORTAL_END = rev.PORTAL_END
+OLD_RETURN = dict((n, a) for n, a, _ in rev.CUTS)['FaceReturn']
 HANDOFF, CRANE_END, END = (CFG['handoff'][k] for k in ('frame', 'crane_end', 'end'))
 assert abs(CFG['handoff']['seconds'] - HANDOFF / 30.) < 1e-6 and HANDOFF <= CRANE_END < END
-OWNED = ('CompactArrivalCat', 'ArrivalExitRipple')
+assert HANDOFF + CFG['handoff']['blend'] * 30. <= CRANE_END + 6
+SPARKS = 'ArrivalShakeSparkles'
+OWNED = ('CompactArrivalCat', 'ArrivalExitRipple', SPARKS)
 T = CFG['timing']
 SPANS = {k: tuple(T[k]) for k in ('a1', 'a2', 'a3', 'a4', 'a5')}
-assert SPANS['a5'][1] == END
-REVEAL, TOUCH, LAND_END = T['reveal'], T['touchdown'], T['land_end']
+assert SPANS['a5'][1] == END and all(SPANS[a][1] == SPANS[b][0] for a, b in zip('a1 a2 a3 a4'.split(), 'a2 a3 a4 a5'.split()))
+REVEAL, TOUCH = T['reveal'], T['touchdown']
 POV, RETURN = SPANS['a4'][0], SPANS['a5'][0]
 PLANE_Y, X, FOOT = 3980.75, 1375., 26.2 - 24. + CFG['ground_offset']
 SCALE = 2.
-RATE = CFG['walk_rate']
-SPEED = .32685 * SCALE * RATE
-END_Y = 3700.
-EPS = 1. / 800
+YAW = -180.
+END_Y = CFG['end_y']
+FPS = 30.
 
 
 def smoother(t):
@@ -53,51 +57,90 @@ def smoother(t):
     return t * t * t * (t * (6. * t - 15.) + 10.)
 
 
-def landing_shift(src):
-    rows = TRUTH['AN_BlackCat_Landing']
-    i = min(int(src), len(rows) - 2)
-    a, b = rows[i]['paw_F_L'][1], rows[i + 1]['paw_F_L'][1]
-    return 100. * SCALE * ((a + (b - a) * (src - i)) - rows[0]['paw_F_L'][1])
+def new_clip(key, skeleton):
+    """The Blender clip if it is imported with the cinematic cat skeleton, else None (fallback path)."""
+    c = CFG['clips']
+    path = f"{c['folder']}/{c[key]}"
+    if not u.EditorAssetLibrary.does_asset_exist(path):
+        return None, 'missing'
+    a = u.load_asset(path)
+    if not isinstance(a, u.AnimSequence):
+        return None, 'not AnimSequence'
+    if a.get_editor_property('skeleton') != skeleton:
+        return None, 'skeleton mismatch: ' + a.get_editor_property('skeleton').get_path_name()
+    return a, 'used'
 
 
-def cat_rows():
-    rows = []
+def fit(clip, first, last):
+    """Play rate that fits the clip into [first, last] within the allowed range; returns (rate, real end frame)."""
+    frames = clip.get_play_length() * FPS
+    lo, hi = CFG['clips']['rate_range']
+    rate = min(hi, max(lo, frames / float(last - first)))
+    return rate, int(round(first + frames / rate))
+
+
+def cat_rows(have):
+    """[(frame, transform 9-tuple)] for the cinematic cat. have: {'roll','shake','startle'} -> bool."""
+    L = CFG['landing']
+    slide = L['roll_slide_cm'] if have['roll'] else L['fallback_slide_cm']
+    y_td = END_Y + slide
+    f = CFG['flight']
     n = TOUCH - REVEAL
-    f0, lr = CFG['flight'], CFG['landing_rate']
-    g2 = f0['height'] / (n * n)
-    y0 = PLANE_Y + f0['behind']
-    v0, v1 = f0['speed'], f0['speed_end']
-    rows.append((0, y0, FOOT + f0['height'], 0.))
+    y0 = PLANE_Y + f['behind']
+    dist = y0 - y_td
+    v0 = 2. * dist / (n * (1. + f['speed_drop']))
+    v1 = f['speed_drop'] * v0
+    h0, rise = f['start_height'], f['apex_rise']
+    s = (math.sqrt(rise) + math.sqrt(rise + h0)) / n
+    c, b = s * s, 2. * math.sqrt(rise) * s
+    rows = [(0, y0, FOOT + h0, 0., 0., YAW)]
     for k in range(n + 1):
         y = y0 - (v0 * k + .5 * (v1 - v0) * k * k / n)
-        rows.append((REVEAL + k, y, FOOT + f0['height'] - g2 * k * k, 0.))
-    land_y = rows[-1][1]
-    for f in range(TOUCH + 1, LAND_END + 1):
-        rows.append((f, land_y - landing_shift(min(36., (f - TOUCH) * lr)), FOOT, 0.))
-    landed = rows[-1][1]
-    a3 = SPANS['a3'][0]
-    rows.append((a3 - EPS, landed, FOOT, 0.))
-    # A3: shake on the spot, then walk (eased start) to the gameplay start spot exactly at the POV cut.
-    w0, w1 = T['walk']
-    ramp = 8.
-    steps = [SPEED * min(1., (f - w0 - .5) / ramp) for f in range(w0 + 1, w1 + 1)]
-    shake_y = END_Y + sum(steps)
-    rows.append((a3, shake_y, FOOT, 0.))
-    s = CFG['shake']
-    a, z = T['shake']
-    for f in range(a, z + 1):
-        t = (f - a) / (z - a)
-        env = math.sin(math.pi * t) ** .7 * (1. - .45 * t)
-        w = math.sin(2. * math.pi * (f - a) / s['period_frames'])
-        rows.append((f, shake_y, FOOT + s['bob_cm'] * abs(w) * env, s['pitch_deg'] * w * env))
-    rows.append((w0, shake_y, FOOT, 0.))
-    y = shake_y
-    for f, d in zip(range(w0 + 1, w1 + 1), steps):
-        y -= d
-        rows.append((f, y, FOOT, 0.))
+        rows.append((REVEAL + k, y, max(FOOT, FOOT + h0 + b * k - c * k * k), 0., 0., YAW))
+    assert abs(rows[-1][1] - y_td) < 1e-6 and abs(rows[-1][2] - FOOT) < 1e-6
+    r0, r1 = T['roll']
+    r0 = TOUCH
+    for fr in range(r0 + 1, r1 + 1):
+        t = (fr - r0) / (r1 - r0)
+        rows.append((fr, y_td - slide * (1. - (1. - t) ** 2), FOOT, 0., 0., YAW))
     assert abs(rows[-1][1] - END_Y) < 1e-6
-    rows.append((END, END_Y, FOOT, 0.))
-    return [(f, (X, y, z, 0., p, -180., SCALE, SCALE, SCALE)) for f, y, z, p in rows], land_y, landed, shake_y
+    a, z = T['shake']
+    rows.append((a, END_Y, FOOT, 0., 0., YAW))
+    if not have['shake']:
+        sh = CFG['shake']
+        for fr in range(a, z + 1):
+            t = (fr - a) / (z - a)
+            env = math.sin(math.pi * t) ** .7 * (1. - .45 * t)
+            w = math.sin(2. * math.pi * (fr - a) / sh['period_frames'])
+            rows.append((fr, END_Y, FOOT + sh['bob_cm'] * abs(w) * env, 0., sh['pitch_deg'] * w * env, YAW))
+    rows.append((z, END_Y, FOOT, 0., 0., YAW))
+    st = CFG['startle_fallback']
+    if have['startle']:
+        yaw = YAW + CFG['startle_clip_yaw']
+        # the startle crouch puts the hind paws ~3 cm under the idle paw height: lift the actor while it holds
+        lift = CFG.get('startle_clip_lift', {'cm': 0., 'frames': [T['startle'][0], T['startle'][0] + 4]})
+        l0, l1 = lift['frames']
+        rows += [(T['startle'][0], END_Y, FOOT, 0., 0., YAW), (T['startle'][0] + 4, END_Y, FOOT, 0., 0., yaw),
+                 (l0, END_Y, FOOT, 0., 0., yaw), (l1, END_Y, FOOT + lift['cm'], 0., 0., yaw)]
+        foot_end = FOOT + lift['cm']
+    else:
+        h0_, hp, h1 = st['hop_frames']
+        t0, t1 = st['turn_frames']
+        yaw = st['yaw_to']
+        foot_end = FOOT
+        for fr in range(min(h0_, t0), max(h1, t1) + 1):
+            hop = st['hop_cm'] * (math.sin(math.pi * (fr - h0_) / (hp - h0_) / 2.) if h0_ <= fr <= hp else
+                                  math.cos(math.pi * (fr - hp) / (h1 - hp) / 2.) if hp < fr <= h1 else 0.)
+            # fast whip: smoothstep with most of the turn in the first half
+            tt = min(1., max(0., (fr - t0) / (t1 - t0))) ** .6
+            rows.append((fr, END_Y, FOOT + max(0., hop), 0., 0., st['yaw_from'] + (yaw - st['yaw_from']) * smoother(tt)))
+    rows.append((END, END_Y, foot_end, 0., 0., yaw))
+    rows.sort(key=lambda r: r[0])
+    dedup = {}
+    for r in rows:
+        dedup[r[0]] = r
+    rows = [dedup[k] for k in sorted(dedup)]
+    return [(fr, (X, y, z_, ro, p, yw, SCALE, SCALE, SCALE)) for fr, y, z_, ro, p, yw in rows], y_td
 
 
 def eased(poses, step=2):
@@ -163,6 +206,85 @@ def return_curve(gameplay):
     return rows
 
 
+def sparkles(seq):
+    """Reuse the portal's orbit-spark ring as a small burst around the cat while it shakes."""
+    sp = CFG['sparkles']
+    a, z = sp['frames']
+    actors = u.get_editor_subsystem(u.EditorActorSubsystem)
+    tmp = actors.spawn_actor_from_class(u.StaticMeshActor.static_class(), u.Vector(), u.Rotator(), transient=True)
+    mesh = tmp.get_editor_property('static_mesh_component')
+    mesh.set_static_mesh(u.load_asset(sp['mesh']))
+    mesh.set_editor_property('cast_shadow', False)
+    mesh.set_editor_property('mobility', u.ComponentMobility.MOVABLE)
+    pc.no_collision(tmp, mesh)
+    b = seq.add_spawnable_from_instance(tmp)
+    b.set_name(SPARKS)
+    b.get_object_template().set_actor_enable_collision(False)
+    assert actors.destroy_actor(tmp)
+    pc.spawn_range(b, a, z)
+    s0, s1 = sp['scale']
+    rows = []
+    for f in range(a, z + 1):
+        t = (f - a) / (z - a)
+        k = s0 + (s1 - s0) * smoother(min(1., t / .45)) * (1. - smoother(max(0., (t - .7) / .3)))
+        rows.append((f, (*sp['center'], 0., sp['spin_deg'] * t, 0., max(k, .001), max(k, .001), max(k, .001))))
+    pc.transform(b, rows, END)
+    return b
+
+
+def cat_animation(track, mesh, have_clips):
+    """Section list for the cinematic cat; returns a report of what played where."""
+    air, land = pc.clip('AN_CompactPortal_AirReach'), pc.clip('AN_BlackCat_Landing')
+    idle = u.load_asset('/Game/Characters/BlackCat/Refine_20261125/AN_BlackCat_Idle')
+    for c in (air, land, idle):
+        assert c.get_editor_property('skeleton') == mesh.get_editor_property('skeleton'), c.get_name()
+    wb = T['blend']
+    out = []
+
+    def add(clip, a, z, rate, src, ei, eo):
+        pc.animation(track, clip, a, z, rate, src, ei, eo)
+        out.append([clip.get_name(), a, z, round(rate, 3), src])
+
+    actions = []
+    roll = have_clips['roll']
+    if roll:
+        # RollLand starts on AirReach source f19 and touches down on its own f6 (root-relative pose; the transform
+        # brings the actor to the floor by TOUCH). Air plays straight into that pose, so no blend at the join.
+        cf, src = CFG['clips']['roll_contact_frame'], CFG['clips']['air_handoff_src']
+        a = TOUCH - cf
+        a0 = REVEAL - 2
+        add(air, 0, REVEAL, 1., -float(src - (a - a0)), 0, 0)
+        add(air, a0, a, 1., float(src - (a - a0)), 2, 0)
+        z = int(round(a + roll.get_play_length() * FPS))
+        add(roll, a, z, 1., 0., 0, wb)
+        land_end = z
+    else:
+        add(air, 0, REVEAL, 1., -4., 0, 0)
+        add(air, REVEAL - 2, TOUCH + 2, 1., 4., 2, 2)
+        lr = CFG['landing']['fallback_landing_rate']
+        z = int(TOUCH + min(36., land.get_play_length() * FPS) / lr)
+        add(land, TOUCH, z, lr, 0., 2, wb)
+        land_end = z
+    for key in ('shake', 'startle'):
+        clip = have_clips[key]
+        if clip:
+            a, z = T[key]
+            rate, z2 = fit(clip, a, z)
+            actions.append((clip, a, min(z2, POV), rate))
+    gaps, cur = [], land_end
+    for clip, a, z, rate in actions:
+        if a > cur:
+            gaps.append((cur, a))
+        cur = max(cur, z)
+    if cur < POV:
+        gaps.append((cur, POV))
+    for a, z in gaps:
+        add(idle, max(0, a - wb), min(POV, z + wb), 1., 0., wb, wb if z < POV else 0)
+    for clip, a, z, rate in actions:
+        add(clip, a, z, rate, 0., wb, wb if z < POV else 0)
+    return out
+
+
 def main():
     rep = {'success': False, 'mode': pc.mode(), 'preexisting': pc.dirty()}
     assert pc.mode() == 'dry' or not pc.dirty(), pc.dirty()
@@ -186,7 +308,8 @@ def main():
         seq.set_playback_end(END)
         extended = []
         cosmetic_anim = pc.only(bs['CosmeticCat'].find_tracks_by_type(u.MovieSceneSkeletalAnimationTrack))
-        shift = CFG['cosmetic_anim_shift']
+        shift = RETURN - OLD_RETURN
+        hold_end = CFG['portal_hold_end']
         for b in seq.get_bindings():
             for t in b.get_tracks():
                 for sec in list(t.get_sections()):
@@ -201,21 +324,23 @@ def main():
                     elif z == OLD_END:
                         sec.set_end_frame(END)
                     elif z == OLD_PORTAL_END:
-                        sec.set_end_frame(CFG['portal_hold_end'])
+                        sec.set_end_frame(hold_end)
                         # keys that switched the portal off at the old end move to the new end
                         for ch in sec.get_all_channels():
                             for key in list(ch.get_keys()):
                                 kf = key.get_time(u.MovieSceneTimeUnit.DISPLAY_RATE).frame_number.value
                                 if OLD_PORTAL_END - 3 <= kf <= OLD_PORTAL_END:
-                                    key.set_time(u.FrameNumber(kf - OLD_PORTAL_END + CFG['portal_hold_end']), 0., u.MovieSceneTimeUnit.DISPLAY_RATE)
-                                    extended.append([b.get_name(), 'key', kf, kf - OLD_PORTAL_END + CFG['portal_hold_end'], str(key.get_value())])
+                                    key.set_time(u.FrameNumber(kf - OLD_PORTAL_END + hold_end), 0., u.MovieSceneTimeUnit.DISPLAY_RATE)
+                                    extended.append([b.get_name(), 'key', kf, kf - OLD_PORTAL_END + hold_end, str(key.get_value())])
                         extended.append([b.get_name(), t.get_class().get_name(), a, z, sec.get_start_frame(), sec.get_end_frame()])
+                    elif z > END and a < END:
+                        sec.set_end_frame(END)
         for t in seq.get_tracks():
             for sec in t.get_sections():
-                if sec.get_end_frame() == OLD_END:
+                if sec.get_end_frame() > END and sec.get_start_frame() < END:
                     sec.set_end_frame(END)
-        # the portal used to switch off at 87 (planes hidden) / 91 (actor despawn): keep it until it has closed
-        shift_keys = CFG['portal_hold_end'] - OLD_PORTAL_END
+        # the portal used to switch off at 87 (planes hidden) / 91 (actor despawn): keep it until it has popped shut
+        shift_keys = hold_end - OLD_PORTAL_END
         for b in seq.get_bindings():
             if b.get_name() not in ('ArrivalPortal', 'Surface', 'PortalDepthCore', 'PortalAetherHalo', 'PortalOrbitSparks'):
                 continue
@@ -230,7 +355,7 @@ def main():
                                 key.set_time(u.FrameNumber(kf + shift_keys), 0., u.MovieSceneTimeUnit.DISPLAY_RATE)
                                 extended.append([b.get_name(), 'key', kf, kf + shift_keys, str(key.get_value())])
         rep['retimed_sections'] = extended
-        # ---- black start (director holds black from BeginPlay), slow fade-in on the portal
+        # ---- black start (director holds black from BeginPlay), quick fade-in on the crackling portal
         for t in [t for t in seq.get_tracks() if isinstance(t, u.MovieSceneFadeTrack)]:
             seq.remove_track(t)
         fade = seq.add_track(u.MovieSceneFadeTrack).add_section()
@@ -239,27 +364,18 @@ def main():
         pc.keys(pc.only(fade.get_all_channels()), CFG['fade'], pc.LINEAR, 1.)
         # ---- cinematic cat
         cat = pc.cat_spawnable(seq, 'CompactArrivalCat', END)
-        rows, land_y, landed_y, shake_y = cat_rows()
+        mesh = cat.get_object_template().get_editor_property('skeletal_mesh_component').get_skeletal_mesh_asset()
+        skeleton = mesh.get_editor_property('skeleton')
+        have_clips, rep['clips'] = {}, {}
+        for key in ('roll', 'shake', 'startle'):
+            have_clips[key], rep['clips'][key] = new_clip(key, skeleton)
+        rows, y_td = cat_rows({k: bool(c) for k, c in have_clips.items()})
         pc.transform(cat, rows, END)
         pc.visible_track(cat, [(0, False), (REVEAL, True), (POV, False)], END)
         track = cat.add_track(u.MovieSceneSkeletalAnimationTrack)
-        mesh = cat.get_object_template().get_editor_property('skeletal_mesh_component').get_skeletal_mesh_asset()
-        air, jump, land = pc.clip('AN_CompactPortal_AirReach'), pc.clip('AN_BlackCat_JumpDown'), pc.clip('AN_BlackCat_Landing')
-        walk = pc.clip('AN_CompactPortal_WalkReview')
-        idle = u.load_asset('/Game/Characters/BlackCat/Refine_20261125/AN_BlackCat_Idle')
-        for c in (air, jump, land, walk, idle):
-            assert c.get_editor_property('skeleton') == mesh.get_editor_property('skeleton'), c.get_name()
-        wb = T['blend']
-        n = TOUCH - REVEAL
-        pc.animation(track, air, 0, REVEAL, 0., -4.)
-        pc.animation(track, air, REVEAL - 2, REVEAL + 12, 1., 4., 2, 6)
-        pc.animation(track, jump, REVEAL + 6, TOUCH, 15. / (n - 6), 24., 6, 0)
-        pc.animation(track, land, TOUCH, LAND_END + wb, CFG['landing_rate'], 0., 0, wb)
-        w0, w1 = T['walk']
-        pc.animation(track, idle, LAND_END, w0 + wb, 1., 0., wb, wb)
-        pc.animation(track, walk, w0, w1, RATE, 0., wb, 0)
-        assert RATE * (w1 - w0) <= 119.5
+        rep['cat_anim'] = cat_animation(track, mesh, have_clips)
         pc.visible_track(bs['CosmeticCat'], [(0, False), (RETURN, True)], END)
+        sparkles(seq)
         # ---- cuts
         master = pc.only(t for t in seq.get_tracks() if isinstance(t, u.MovieSceneCameraCutTrack))
         cuts = sorted(master.get_sections(), key=lambda p: p.get_start_frame())
@@ -292,7 +408,7 @@ def main():
             if name in CFG['cams']:
                 a, z = span_of[name]
                 mid = min(curve, key=lambda r: abs(r[0] - (a + z) / 2.))
-                cy = next(r[1][1] for r in sorted(rows, key=lambda r: abs(r[0] - mid[0]))[:1])
+                cy = min(rows, key=lambda r: abs(r[0] - mid[0]))[1][1]
                 rep['distance_cm'][name] = round(math.dist(mid[1][:3], (X, cy, FOOT + 12.)), 1)
         rep['lens_bindings'] = sorted(n_ for n_ in bs if n_.endswith('Lens'))
         # ---- lights
@@ -308,10 +424,30 @@ def main():
             old.section(bs[name + 'Bulb'], u.MovieSceneFloatTrack).set_range(0, END)
             pc.keys(ch, [(f, float(v_)) for f, v_ in L['keys']], pc.LINEAR, float(L['keys'][0][1]))
         bl = old.section(bs['BlueLight'], u.MovieSceneFloatTrack)
+        # afterglow: the portal actor (and its BlueLight) outlives the closed planes until the POV cut
+        glow_end = CFG.get('portal_glow_end', hold_end)
+        assert glow_end >= hold_end and CFG['portal_light'][-1][0] <= glow_end
+        if glow_end > hold_end:
+            bl.set_end_frame(glow_end)
+            spawn = old.section(bs['ArrivalPortal'], u.MovieSceneSpawnTrack)
+            for ch_ in spawn.get_all_channels():
+                for key in list(ch_.get_keys()):
+                    if key.get_time(u.MovieSceneTimeUnit.DISPLAY_RATE).frame_number.value == hold_end and not key.get_value():
+                        key.set_time(u.FrameNumber(glow_end), 0., u.MovieSceneTimeUnit.DISPLAY_RATE)
+                        rep.setdefault('glow', []).append(['ArrivalPortal despawn', hold_end, glow_end])
+            # every portal section that ended with the despawn must keep its closed state (hidden / tiny) until then,
+            # otherwise RESTORE_STATE would pop the full portal back for the glow frames
+            for n_ in ('ArrivalPortal', 'Surface', 'PortalDepthCore', 'PortalAetherHalo', 'PortalOrbitSparks', 'Stone'):
+                for t_ in bs[n_].get_tracks():
+                    for sec_ in t_.get_sections():
+                        if sec_.get_end_frame() == hold_end:
+                            sec_.set_end_frame(glow_end)
+                            rep.setdefault('glow', []).append([n_, t_.get_class().get_name(), hold_end, glow_end])
         ch, = bl.get_channels_by_type(u.MovieSceneScriptingFloatChannel)
         pc.keys(ch, [(f, float(v_)) for f, v_ in CFG['portal_light']], pc.LINEAR, float(CFG['portal_light'][0][1]))
-        # portal opens in A1, holds, closes behind the cat during A3
+        # portal crackles open in A1, holds, pops shut (swell -> 0) in A3
         C = CFG['portal_scale']
+        assert C[-1][0] <= hold_end - 4, 'portal must be shut before its planes are hidden'
         for name in (*old.PLANES, old.STYLE_COMPONENT):
             sec = old.section(bs[name], u.MovieScene3DTransformTrack)
             tr = pc.doubles(sec)
@@ -322,18 +458,22 @@ def main():
                 depth = name == old.STYLE_COMPONENT and c is tr[7]
                 pc.keys(c, [(f, b if (flat or depth) else b * s) for f, s in C], pc.LINEAR, b)
             rep.setdefault('portal_ranges', {})[name] = [sec.get_start_frame(), sec.get_end_frame()]
+        # nothing in this sequence may move or show the Gate11 bars (map fix keeps them at Y 3210)
+        rep['bindings'] = sorted(b.get_name() for b in seq.get_bindings())
+        rep['gate_bindings'] = [n_ for n_ in rep['bindings'] if 'gate' in n_.lower() and 'key' not in n_.lower() or 'bars' in n_.lower()]
+        assert not rep['gate_bindings'], rep['gate_bindings']
         after = {n_: old.guid(b) for n_, b in old.bindings(seq).items()}
         assert all(after[n_] == g for n_, g in guids.items()), 'An existing binding GUID changed'
         pc.finish(seq, (), rep)
-        rep.update(success=True, end=END, seconds=END / 30., spans=span_of, land_y=land_y, landed_y=landed_y, shake_y=shake_y,
-                   cut_skip_cm=round(landed_y - shake_y, 1), rows=[(f, r[1], r[2], r[4]) for f, r in rows], timing=T,
+        rep.update(success=True, end=END, seconds=END / 30., spans=span_of, touchdown_y=y_td, cosmetic_shift=shift,
+                   rows=[(f, r[1], r[2], r[3], r[4], r[5]) for f, r in rows], timing=T,
                    foot_z=FOOT, handoff=CFG['handoff'], sequence_sha256=pc.sha(SEQ_FILE))
     except Exception:
         rep['error'] = traceback.format_exc()
         raise
     finally:
         (pc.OUT / ('author_stage2_dry.json' if pc.mode() == 'dry' else 'author_stage2.json')).write_text(json.dumps(rep, indent=1, default=str), encoding='utf-8')
-        print('PORTALCINE_S2', rep['success'], rep.get('end'), rep.get('cut_skip_cm'), str(rep.get('error'))[-1200:])
+        print('PORTALCINE_S2', rep['success'], rep.get('end'), rep.get('clips'), str(rep.get('error'))[-1200:])
 
 
 main()

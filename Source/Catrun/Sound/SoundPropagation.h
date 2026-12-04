@@ -29,4 +29,17 @@ namespace CatrunSoundPropagation
 	 */
 	CATRUN_API int32 Run(const FCatrunGridData& Grid, const TArray<uint8>& ClosedGateCells,
 		int32 SourceCell, float Budget, TArray<float>& OutDistance);
+
+	/**
+	 * Compute the same two fields as Run(HearingBudget) followed by Run(PictureBudget).
+	 * For the baked-grid domain (CellSize >= 5 cm), reuse the larger monotone field
+	 * and copy only its hearing-budget prefix. Unusual/invalid budgets, extreme cell
+	 * arithmetic and output/output or output/grid-input aliasing retain the original
+	 * two-run behavior.
+	 * No state is reused across emissions; gate/obstacle snapshots remain per call.
+	 * @return The hearing field's reached-cell count, excluding Unreached even at MAX_flt budget.
+	 */
+	CATRUN_API int32 RunHearingAndPicture(const FCatrunGridData& Grid, const TArray<uint8>& ClosedGateCells,
+		int32 SourceCell, float HearingBudget, float PictureBudget,
+		TArray<float>& OutHearingDistance, TArray<float>& OutPictureDistance);
 }

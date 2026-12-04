@@ -1,0 +1,5 @@
+AvatarSample_D_Darkness.vrm
+Source: https://opengameart.org/content/vroid-studio-cc0-models (mirror of VRoid official sample)
+Official license page: https://vroid.pixiv.help/hc/en-us/articles/4402614652569
+License: CC0 (AvatarSample_D)
+Downloaded: 2026-11-30

@@ -16,6 +16,9 @@ public:
 	UFUNCTION(BlueprintPure, Category="Puzzle|Reveal", meta=(WorldContext="Context"))
 	static bool IsSuspended(const UObject* Context);
 	bool Acquire(UObject* Owner);
+	/** Change the exact owner without restoring or re-freezing actors. */
+	bool Transfer(const UObject* CurrentOwner, UObject* NewOwner);
+	bool IsOwnedBy(const UObject* Owner) const { return bAcquired && IsValid(Owner) && RevealOwner.Get() == Owner; }
 	void Release(const UObject* Owner);
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Tick(float DeltaTime) override;

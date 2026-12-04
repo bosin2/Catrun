@@ -34,6 +34,11 @@ public:
 			|| Seen.Contains(GET_MEMBER_NAME_CHECKED(UCatrunProgressSave, Stage2RemainingMs))
 			|| Seen.Contains(GET_MEMBER_NAME_CHECKED(UCatrunProgressSave, Stage2SolvedMask));
 	}
+	bool HasCinematicFields() const
+	{
+		return Seen.Contains(GET_MEMBER_NAME_CHECKED(UCatrunProgressSave, bOpeningSeen))
+			|| Seen.Contains(GET_MEMBER_NAME_CHECKED(UCatrunProgressSave, EndingsSeen));
+	}
 
 	FArchive& operator<<(FName& Name) override
 	{
@@ -94,7 +99,7 @@ private:
 
 const UCatrunProgressSave* UCatrunProgressSave::Decode(const TArray<uint8>& Data)
 {
-	// Catrun schemas 1-4 all use the UE5 GVAS v3 envelope. The generic loader
+	// Catrun schemas 1-5 all use the UE5 GVAS v3 envelope. The generic loader
 	// can return a partially deserialized object and accepts arbitrary class paths.
 	FCatrunSaveReader Reader(Data);
 	uint32 Tag = 0;
@@ -123,14 +128,23 @@ const UCatrunProgressSave* UCatrunProgressSave::Decode(const TArray<uint8>& Data
 	auto* Save = NewObject<UCatrunProgressSave>();
 	FCatrunProgressArchive Archive(Reader, Data);
 	Save->Serialize(Archive);
-	if (Save->SchemaVersion < CurrentSchemaVersion && Archive.HasStageFields()) return nullptr;
+	if (Save->SchemaVersion < StageClockSchemaVersion && Archive.HasStageFields()) return nullptr;
+	if (Save->SchemaVersion < CinematicSchemaVersion && Archive.HasCinematicFields()) return nullptr;
 	return !Reader.IsError() && !Archive.IsError() && Reader.AtEnd() && Save->IsSupported() ? Save : nullptr;
 }
 
 bool UCatrunProgressSave::IsSupported() const
 {
 	if (SchemaVersion < 1 || SchemaVersion > CurrentSchemaVersion) return false;
+	if ((EndingsSeen & ~AllEndingBits) != 0 || (SchemaVersion < CinematicSchemaVersion && (bOpeningSeen || EndingsSeen != 0))) return false;
 	return Stage1RemainingMs >= -1 && Stage1RemainingMs <= MaxRemainingMs
 		&& Stage2RemainingMs >= -1 && Stage2RemainingMs <= MaxRemainingMs
 		&& (Stage2SolvedMask & ~AllPuzzleBits) == 0;
+}
+
+bool UCatrunProgressSave::IsCinematicProfileOnly() const
+{
+	return SchemaVersion >= CinematicSchemaVersion && IsSupported() && StageId.IsNone() && HighestUnlockedStageId.IsNone()
+		&& !bTutorialOnboardingCompleted && Stage1RemainingMs == -1 && Stage2RemainingMs == -1 && Stage2SolvedMask == 0
+		&& (bOpeningSeen || EndingsSeen != 0);
 }

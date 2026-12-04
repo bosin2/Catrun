@@ -178,3 +178,45 @@ int32 CatrunSoundPropagation::Run(const FCatrunGridData& Grid, const TArray<uint
 	}
 	return NumReached;
 }
+
+
+int32 CatrunSoundPropagation::RunHearingAndPicture(const FCatrunGridData& Grid,
+	const TArray<uint8>& ClosedGateCells, int32 SourceCell, float HearingBudget, float PictureBudget,
+	TArray<float>& OutHearingDistance, TArray<float>& OutPictureDistance)
+{
+	// The baker clamps CellSize to >= 5. Keep exceptional arithmetic on the old path:
+	// finite nonzero step lengths ensure every finite accepted candidate is causal,
+	// even when an authored cost is invalid (Run skips it) or its sum overflows.
+	// Run initializes its output before reading Grid, so any output/input alias must
+	// also preserve the old mutation order, including the two float grid arrays.
+	const bool bCanReuse = &OutHearingDistance != &OutPictureDistance
+		&& &OutHearingDistance != &Grid.CostMultiplier
+		&& &OutPictureDistance != &Grid.CostMultiplier
+		&& &OutHearingDistance != &Grid.PuzzleClearance
+		&& &OutPictureDistance != &Grid.PuzzleClearance
+		&& FMath::IsFinite(HearingBudget) && HearingBudget >= 0.f
+		&& FMath::IsFinite(PictureBudget) && PictureBudget >= HearingBudget
+		&& Grid.CellSize >= 5.f && FMath::IsFinite(Grid.CellSize * UE_SQRT_2);
+	if (!bCanReuse)
+	{
+		const int32 Reached = Run(Grid, ClosedGateCells, SourceCell, HearingBudget, OutHearingDistance);
+		Run(Grid, ClosedGateCells, SourceCell, PictureBudget, OutPictureDistance);
+		return Reached;
+	}
+
+	// Run accepts the smallest pending distance first. Every candidate is no earlier
+	// than its accepted neighbor(s), so nodes beyond HearingBudget cannot improve its
+	// prefix. Equal-distance acceptance order cannot lower another node at that same
+	// distance. Copying the prefix therefore preserves each original float bit pattern.
+	Run(Grid, ClosedGateCells, SourceCell, PictureBudget, OutPictureDistance);
+	OutHearingDistance.SetNumUninitialized(OutPictureDistance.Num());
+	int32 Reached = 0;
+	for (int32 Cell = 0; Cell < OutPictureDistance.Num(); ++Cell)
+	{
+		const float Distance = OutPictureDistance[Cell];
+		const bool bHeard = Distance != Unreached && Distance <= HearingBudget;
+		OutHearingDistance[Cell] = bHeard ? Distance : Unreached;
+		Reached += bHeard;
+	}
+	return Reached;
+}

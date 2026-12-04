@@ -18,6 +18,8 @@
 #include "HAL/FileManager.h"
 #include "ImageUtils.h"
 #include "Interaction/CatrunStatuePuzzle.h"
+#include "Interaction/CatrunHideBasket.h"
+#include "Interaction/CatrunStage3Objectives.h"
 #include "LevelFlow/CatrunLevelFlow.h"
 #include "Layout/Geometry.h"
 #include "Math/InverseRotationMatrix.h"
@@ -375,6 +377,11 @@ bool FCatrunMinimapNavigationTest::RunTest(const FString&)
 		Link.Plate = Box(FVector(300 * Index, 250, 5));
 		Link.Gate = Box(FVector(300 * Index, 350, 180));
 	}
+    auto* Basket=World->SpawnActor<ACatrunHideBasket>();
+    Basket->SetActorLocation(FVector(-320,180,30));
+    auto* Objectives=World->SpawnActor<ACatrunStage3Objectives>();
+    auto& Device=Objectives->Devices.AddDefaulted_GetRef();
+    Device.Ring=Box(FVector(-420,260,70));
 	Puzzle->InitializePuzzle();
 	Map->SampleLandmarks();
 	const auto Count = [Map](ECatrunMapLandmark Kind)
@@ -389,6 +396,16 @@ bool FCatrunMinimapNavigationTest::RunTest(const FString&)
 		return Found && CatrunMinimap::Project(FVector2D(Expected), Map->MapCenter, Map->MapSize, Map->CaptureYawDegrees, UV)
 			&& Found->ContainsByPredicate([&](const FVector2D& Value) { return Value.Equals(UV, 1.e-6); });
 	};
+    TestEqual(TEXT("A live hide basket appears once"),Count(ECatrunMapLandmark::Basket),1);
+    TestTrue(TEXT("Basket uses the actual hiding anchor"),At(ECatrunMapLandmark::Basket,Basket->GetHiddenLocation()));
+    TestEqual(TEXT("Unreleased device has an active seal ring"),Count(ECatrunMapLandmark::SealRing),1);
+    TestTrue(TEXT("Seal uses its ring rather than objective owner origin"),At(ECatrunMapLandmark::SealRing,Device.Ring->GetActorLocation()));
+    Device.bReleased=true;Map->SampleLandmarks();
+    TestEqual(TEXT("Released device leaves the active seal bucket"),Count(ECatrunMapLandmark::SealRing),0);
+    TestEqual(TEXT("Released ring remains identifiable"),Count(ECatrunMapLandmark::ReleasedRing),1);
+    World->DestroyActor(Device.Ring);World->DestroyActor(Basket);Map->SampleLandmarks();
+    TestEqual(TEXT("Destroyed ring has no stale marker"),Count(ECatrunMapLandmark::ReleasedRing),0);
+    TestEqual(TEXT("Destroyed basket has no stale marker"),Count(ECatrunMapLandmark::Basket),0);
 	TestEqual(TEXT("Only an authored cat hole appears"), Count(ECatrunMapLandmark::CatHole), 1);
 	TestTrue(TEXT("Hole uses the volume center"), At(ECatrunMapLandmark::CatHole, Hole->Box->GetComponentLocation()));
 	TestTrue(TEXT("Exit uses the travel trigger"), At(ECatrunMapLandmark::Exit, Exit->Trigger->GetComponentLocation()));
@@ -445,6 +462,11 @@ bool FCatrunMinimapOffscreenPreviewTest::RunTest(const FString&)
 		|| !TestNotNull(TEXT("Saved minimap frame slot"), Widget->FrameSlot.Get()))
 		return false;
 
+    TestNotNull(TEXT("Saved map gets the native held legend without reauthoring"),Widget->LegendPanel.Get());
+    Widget->HoldProgress=1.f;Widget->UpdateLegend(FVector2D(1280,720));
+    TestEqual(TEXT("Held map displays icon legend"),Widget->LegendPanel->GetVisibility(),ESlateVisibility::HitTestInvisible);
+    Widget->HoldProgress=0.f;Widget->UpdateLegend(FVector2D(1280,720));
+    TestEqual(TEXT("Compact map removes legend"),Widget->LegendPanel->GetVisibility(),ESlateVisibility::Collapsed);
 	const FVector2D DrawSize(1280., 720.);
 	const FIntRect ViewRect(0, 0, 1280, 720);
 	const FVector2D CatUV(.65, .40);

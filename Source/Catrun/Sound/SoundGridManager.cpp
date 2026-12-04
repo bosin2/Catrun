@@ -323,7 +323,9 @@ bool ASoundGridManager::EmitSound(const FCatrunSoundEvent& Event)
 	LastBudget = bPlayerBell && FMath::IsFinite(PlayerBellBudgetOverride) && PlayerBellBudgetOverride > 0.f
 		? PlayerBellBudgetOverride : Settings->GetBudget(Event.Size);
 	if (FMath::IsFinite(Event.BudgetOverride) && Event.BudgetOverride > 0.f) LastBudget = Event.BudgetOverride;
-	const int32 NumReached = CatrunSoundPropagation::Run(Grid, ClosedGateCells, SourceCell, LastBudget, LastDistance);
+	const float PictureBudget = LastBudget + Grid.CellSize * 2.f;
+	const int32 NumReached = CatrunSoundPropagation::RunHearingAndPicture(Grid, ClosedGateCells,
+		SourceCell, LastBudget, PictureBudget, LastDistance, PictureDistance);
 	static const TCHAR* const KindNames[] = { TEXT("bell"), TEXT("footstep"), TEXT("device") };
 	const int32 KindIndex = static_cast<int32>(Event.Kind);
 	UE_LOG(LogCatrunSound, Log, TEXT("EmitSound: %s from %s at (%.0f, %.0f), size=%d budget=%.0f reached %d cells."),
@@ -334,8 +336,7 @@ bool ASoundGridManager::EmitSound(const FCatrunSoundEvent& Event)
 	// 3) The wave is drawn by the ripple blueprints. They copy this picture of the spread in
 	// OnSoundEmitted. It needs distances a little beyond the budget, so the end of the wave fades
 	// out smoothly instead of being cut along the 25 cm cells.
-	const float PictureBudget = LastBudget + Grid.CellSize * 2.f;
-	CatrunSoundPropagation::Run(Grid, ClosedGateCells, SourceCell, PictureBudget, PictureDistance);
+	// Both fields above use this emission's same gate/obstacle snapshot.
 	const double Now = ListenerClock;
 
 	// 4) Schedule the moment each listener hears it: when the wave reaches them.

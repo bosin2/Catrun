@@ -1,0 +1,1363 @@
+{
+ "rain_loop": [
+  {
+   "file": "rain_loop/rain_loop_a_fs177479.wav",
+   "variant": "a",
+   "note_ko": "고른 빗소리, 잔잔함. 20초 무봉합 루프",
+   "duration_s": 20.0,
+   "channels": 2,
+   "loop": true,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "177479",
+     "title": "Slowly Raining Loop",
+     "author": "unfa",
+     "url": "https://freesound.org/people/unfa/sounds/177479/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/177479.mp3",
+     "raw_sha256": "2b274c57fdfce1d8b22b4687dcb04385f46f02de66ea8389ec2d22a2cd9ff559"
+    }
+   ],
+   "processing": [
+    "구간 5s~27s",
+    "20초 무봉합 루프(끝 2초 등전력 크로스페이드)",
+    "루프라 페이드 없음",
+    "레벨 -28 dBFS(전체 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "rain_loop/rain_loop_b_fs667775.wav",
+   "variant": "b",
+   "note_ko": "숲·잎 위에 떨어지는 밤비(풀밭 장면용). 20초 루프",
+   "duration_s": 20.0,
+   "channels": 2,
+   "loop": true,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "667775",
+     "title": "Pluie calme sur feuilles, Nuit, Foret.wav",
+     "author": "yaya-dc",
+     "url": "https://freesound.org/people/yaya-dc/sounds/667775/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/667775.mp3",
+     "raw_sha256": "6a8b1cebcfd4a86b60d0fd4a25f5a382aeecb93dfbb2284c08edb892a9851121"
+    }
+   ],
+   "processing": [
+    "구간 5s~27s",
+    "20초 무봉합 루프(끝 2초 등전력 크로스페이드)",
+    "루프라 페이드 없음",
+    "레벨 -28 dBFS(전체 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "rain_loop/rain_loop_c_fs704395.wav",
+   "variant": "c",
+   "note_ko": "중간 세기 밤비, 처마 물방울 포함. 20초 루프",
+   "duration_s": 20.0,
+   "channels": 2,
+   "loop": true,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "704395",
+     "title": "Rain at night medium.wav",
+     "author": "jgxxx",
+     "url": "https://freesound.org/people/jgxxx/sounds/704395/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/704395.mp3",
+     "raw_sha256": "e717039312464a3639dc74112b7a074a2d972efc2df634ac93f2808a78ba7973"
+    }
+   ],
+   "processing": [
+    "구간 10s~32s",
+    "20초 무봉합 루프(끝 2초 등전력 크로스페이드)",
+    "루프라 페이드 없음",
+    "레벨 -28 dBFS(전체 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "rain_loop/rain_loop_d_fs501243.wav",
+   "variant": "d",
+   "note_ko": "실내에서 듣는 먹먹한 비(문 닫힌 뒤·I6 잠듦용). 20초 루프",
+   "duration_s": 20.0,
+   "channels": 2,
+   "loop": true,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "501243",
+     "title": "Gentle Rain.wav",
+     "author": "shelbyshark",
+     "url": "https://freesound.org/people/shelbyshark/sounds/501243/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/501243.mp3",
+     "raw_sha256": "5fffe1bb4acdd51270b0fa84614be3fa354155b08f60881f4fe12fd0ff53f423"
+    }
+   ],
+   "processing": [
+    "구간 5s~27s",
+    "ffmpeg 필터 lowpass=f=1100",
+    "20초 무봉합 루프(끝 2초 등전력 크로스페이드)",
+    "루프라 페이드 없음",
+    "레벨 -30 dBFS(전체 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "thunder_distant": [
+  {
+   "file": "thunder_distant/thunder_distant_a_fs581124.wav",
+   "variant": "a",
+   "note_ko": "짧고 낮게 구르는 먼 천둥 8초",
+   "duration_s": 8.25,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "581124",
+     "title": "Distant Thunder 3",
+     "author": "Fission9",
+     "url": "https://freesound.org/people/Fission9/sounds/581124/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/581124.mp3",
+     "raw_sha256": "8036733e48a347e0a36d249f4b783dafaf09d7a69ab3962f43e51ac8c0af796c"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 lowpass=f=2500",
+    "페이드 in 0.05s / out 0.8s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "thunder_distant/thunder_distant_b_fs347562.wav",
+   "variant": "b",
+   "note_ko": "서서히 커졌다 사라지는 천둥 9초",
+   "duration_s": 9.0,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "347562",
+     "title": "Distant Thunder Clap_Gentle.wav",
+     "author": "mikala_oidua",
+     "url": "https://freesound.org/people/mikala_oidua/sounds/347562/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/347562.mp3",
+     "raw_sha256": "4812353aae8d844e6b72a721acac7839d0c754e24db0765d31f18458efe60902"
+    }
+   ],
+   "processing": [
+    "구간 0s~9s",
+    "ffmpeg 필터 lowpass=f=2200",
+    "페이드 in 0.05s / out 2.0s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "thunder_distant/thunder_distant_c_fs195522.wav",
+   "variant": "c",
+   "note_ko": "아주 멀리서 웅웅 울리는 천둥 8초",
+   "duration_s": 8.0,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "195522",
+     "title": "Distant Thunder.wav",
+     "author": "sarson",
+     "url": "https://freesound.org/people/sarson/sounds/195522/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/195522.mp3",
+     "raw_sha256": "8ed08374445e220b14f32b671cc4fa7814bdc261d1ba2ec7991016c78116d179"
+    }
+   ],
+   "processing": [
+    "구간 0s~8s",
+    "ffmpeg 필터 lowpass=f=1800",
+    "페이드 in 0.3s / out 2.0s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "lightning": [
+  {
+   "file": "lightning/lightning_a_fs475094.wav",
+   "variant": "a",
+   "note_ko": "짧은 쾅 + 짧은 여운 3.5초",
+   "duration_s": 3.5,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "475094",
+     "title": "thunder3.ogg",
+     "author": "Josh74000MC",
+     "url": "https://freesound.org/people/Josh74000MC/sounds/475094/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/475094.mp3",
+     "raw_sha256": "12ce262a4c1f23f33d14dd847262d6782915233edfa9d392c82f55c6aa07139f"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.5s",
+    "페이드 in 0.003s / out 0.8s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "lightning/lightning_b_fs188767.wav",
+   "variant": "b",
+   "note_ko": "실제 근거리 낙뢰 녹음, 찢어지는 질감 3초",
+   "duration_s": 3.0,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "188767",
+     "title": "Thunder (Kraków, Poland, 20.05.2013)",
+     "author": "vonz",
+     "url": "https://freesound.org/people/vonz/sounds/188767/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/188767.mp3",
+     "raw_sha256": "2c587249fc5e5995315de2bd409e5d8b3c3be8dd7f73e88674907308447e5c39"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.0s",
+    "페이드 in 0.003s / out 0.6s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "lightning/lightning_c_fs743447.wav",
+   "variant": "c",
+   "note_ko": "단단한 한 방 + 깔끔한 감쇠 3.5초",
+   "duration_s": 3.5,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "743447",
+     "title": "Thunderclap one shot",
+     "author": "breadmanelex",
+     "url": "https://freesound.org/people/breadmanelex/sounds/743447/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/743447.mp3",
+     "raw_sha256": "711a60185d23d8bf60ffa336daffc914ba3db0a25f80f1e46caac3747a339c66"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.5s",
+    "페이드 in 0.003s / out 1.2s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "cat_meow_small": [
+  {
+   "file": "cat_meow_small/cat_meow_small_a_fs448084.wav",
+   "variant": "a",
+   "note_ko": "아기 고양이 짧은 울음 + 약한 떨림",
+   "duration_s": 2.19,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "448084",
+     "title": "Cute Kitten Meow",
+     "author": "Breviceps",
+     "url": "https://freesound.org/people/Breviceps/sounds/448084/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/448084.mp3",
+     "raw_sha256": "78eaf5b601a30543905418c53a61df5e53dd93c3dfee5f7c06ae1db11876e844"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 vibrato=f=7:d=0.25",
+    "합성 IR 잔향 far(wet 0.08)",
+    "페이드 in 0.005s / out 0.05s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_meow_small/cat_meow_small_b_fs479272.wav",
+   "variant": "b",
+   "note_ko": "가늘고 조금 긴 울음, 떨림 강하게",
+   "duration_s": 2.5,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "479272",
+     "title": "New Cat Meow 1",
+     "author": "steffcaffrey",
+     "url": "https://freesound.org/people/steffcaffrey/sounds/479272/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/479272.mp3",
+     "raw_sha256": "ecedb14a6cf0f5c02c8bfa77da01371dec0cc4894bde118fc9453054b00524fc"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 vibrato=f=6:d=0.35,lowpass=f=6000",
+    "합성 IR 잔향 far(wet 0.08)",
+    "페이드 in 0.005s / out 0.08s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_meow_small/cat_meow_small_c_fs64015.wav",
+   "variant": "c",
+   "note_ko": "새끼 울음(음 약간 올림) + 떨림",
+   "duration_s": 2.42,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "64015",
+     "title": "kitten20.wav",
+     "author": "Department64",
+     "url": "https://freesound.org/people/Department64/sounds/64015/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/64015.mp3",
+     "raw_sha256": "254408cf4a3906a9f878c605d864698f2f04222f54f67659bd2c01179cae93b6"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 asetrate=48000*1.06,aresample=48000,vibrato=f=6.5:d=0.3",
+    "합성 IR 잔향 far(wet 0.08)",
+    "페이드 in 0.005s / out 0.06s",
+    "레벨 -23 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "cat_hiss": [
+  {
+   "file": "cat_hiss/cat_hiss_a_fs146963.wav",
+   "variant": "a",
+   "note_ko": "길게 끄는 하악 1.5초",
+   "duration_s": 1.51,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "146963",
+     "title": "catHisses1.wav",
+     "author": "Zabuhailo",
+     "url": "https://freesound.org/people/Zabuhailo/sounds/146963/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/146963.mp3",
+     "raw_sha256": "ccdeed8f1e35ef68c108f42eded3300743d5544e3102ce6941cbebf45537ee78"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.01s / out 0.1s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_hiss/cat_hiss_b_fs485952.wav",
+   "variant": "b",
+   "note_ko": "짧고 날카로운 하악 0.7초",
+   "duration_s": 0.67,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "485952",
+     "title": "Cat Hissing",
+     "author": "aunrea",
+     "url": "https://freesound.org/people/aunrea/sounds/485952/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/485952.mp3",
+     "raw_sha256": "04ffab5b55be2da568cf3e0449326410bd06120110ac7ea61f291b4d9f051f55"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.005s / out 0.08s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_hiss/cat_hiss_c_fs819958.wav",
+   "variant": "c",
+   "note_ko": "확 내뱉는 하악 1.4초",
+   "duration_s": 1.4,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "819958",
+     "title": "Cat hissing",
+     "author": "rickismyname",
+     "url": "https://freesound.org/people/rickismyname/sounds/819958/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/819958.mp3",
+     "raw_sha256": "e165b572fd1a4f8d01e177600d236c29481512afb6e23ee7561b27629b4edc28"
+    }
+   ],
+   "processing": [
+    "구간 1.4s~2.8s",
+    "페이드 in 0.01s / out 0.15s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "footsteps_grass": [
+  {
+   "file": "footsteps_grass/footsteps_grass_a_fs521587.wav",
+   "variant": "a",
+   "note_ko": "부츠로 풀 밟는 또렷한 걸음 3보, 다가오며 커짐",
+   "duration_s": 2.2,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "521587",
+     "title": "Hiking Boot Footsteps on Grass",
+     "author": "Fission9",
+     "url": "https://freesound.org/people/Fission9/sounds/521587/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/521587.mp3",
+     "raw_sha256": "13657d6ebcce7616163ff2aae46c8f55bf337ea92e7ce8f1d710a5b2c4a96f36"
+    }
+   ],
+   "processing": [
+    "구간 0s~2.2s",
+    "접근감 음량 램프 0.45→1.0",
+    "페이드 in 0.01s / out 0.2s",
+    "레벨 -20 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "footsteps_grass/footsteps_grass_b_fs740145.wav",
+   "variant": "b",
+   "note_ko": "밤 풀밭 조심스러운 걸음",
+   "duration_s": 2.2,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "740145",
+     "title": "walk grass night 1",
+     "author": "FOSSarts",
+     "url": "https://freesound.org/people/FOSSarts/sounds/740145/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/740145.mp3",
+     "raw_sha256": "1bdfe2fbd7b5aeaede6f516ca3fccabf1e54fa4d15ed72f3ffaa3c383b5bc03b"
+    }
+   ],
+   "processing": [
+    "구간 0s~2.2s",
+    "접근감 음량 램프 0.5→1.0",
+    "페이드 in 0.01s / out 0.2s",
+    "레벨 -20 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "footsteps_grass/footsteps_grass_c_fs398685.wav",
+   "variant": "c",
+   "note_ko": "수풀·잎 바스락이 많은 걸음",
+   "duration_s": 2.2,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "398685",
+     "title": "Footsteps / Walking on foliage in a forest",
+     "author": "Dominik_W",
+     "url": "https://freesound.org/people/Dominik_W/sounds/398685/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/398685.mp3",
+     "raw_sha256": "4501f692abb5d711bb310879819ccec1e5da519edc85f1032c2494330f7403a4"
+    }
+   ],
+   "processing": [
+    "구간 1.5s~3.7s",
+    "접근감 음량 램프 0.5→1.0",
+    "페이드 in 0.05s / out 0.2s",
+    "레벨 -20 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "cloak_swish": [
+  {
+   "file": "cloak_swish/cloak_swish_a_fs718668.wav",
+   "variant": "a",
+   "note_ko": "천으로 감싸는 소리 1.5초",
+   "duration_s": 1.5,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "718668",
+     "title": "Wrapping cloth",
+     "author": "ChuckleNutsDev",
+     "url": "https://freesound.org/people/ChuckleNutsDev/sounds/718668/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/718668.mp3",
+     "raw_sha256": "800919056e01bbab621d96d1f899c66a61a2bf34193fb4dc1c44483fda587ea1"
+    }
+   ],
+   "processing": [
+    "구간 1.6s~3.1s",
+    "페이드 in 0.02s / out 0.2s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cloak_swish/cloak_swish_b_fs163164.wav",
+   "variant": "b",
+   "note_ko": "두꺼운 천 펄럭임 1.7초",
+   "duration_s": 1.68,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "163164",
+     "title": "heavy cloth rustle.wav",
+     "author": "jacobzeier",
+     "url": "https://freesound.org/people/jacobzeier/sounds/163164/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/163164.mp3",
+     "raw_sha256": "cff57ce92253d93350c0ddd0c0c9e23c0b073bd552a28e53c3ee1d2c9c527dfc"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.005s / out 0.2s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cloak_swish/cloak_swish_c_fs320144.wav",
+   "variant": "c",
+   "note_ko": "담요 스침을 낮춰 무겁게 1.4초",
+   "duration_s": 1.36,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "320144",
+     "title": "Blanket Movement 6",
+     "author": "OwlStorm",
+     "url": "https://freesound.org/people/OwlStorm/sounds/320144/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/320144.mp3",
+     "raw_sha256": "20db3405814deef45e33cb5a6c491a07728c6dca87c739e3db519209cb3ac8a5"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 asetrate=48000*0.85,aresample=48000",
+    "페이드 in 0.01s / out 0.15s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "door_creak_open": [
+  {
+   "file": "door_creak_open/door_creak_open_a_fs273466.wav",
+   "variant": "a",
+   "note_ko": "큰 문 긴 삐걱 + 홀 잔향",
+   "duration_s": 5.18,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "273466",
+     "title": "Big door creak.wav",
+     "author": "jemburyturner",
+     "url": "https://freesound.org/people/jemburyturner/sounds/273466/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/273466.mp3",
+     "raw_sha256": "c4c0aeb0f8a1d88bbb1baf725803439e93a9790c42b1fc5e3f3061073bda4160"
+    }
+   ],
+   "processing": [
+    "구간 0.8s~3.8s",
+    "합성 IR 잔향 hall(wet 0.25)",
+    "페이드 in 0.02s / out 0.6s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "door_creak_open/door_creak_open_b_fs456763.wav",
+   "variant": "b",
+   "note_ko": "성문(도개교형) 나무 삐걱 열림 + 홀 잔향",
+   "duration_s": 4.98,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "456763",
+     "title": "Gate door drawbridge wooden creaky opens closes hinge.wav",
+     "author": "WavJunction.com",
+     "url": "https://freesound.org/people/WavJunction.com/sounds/456763/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/456763.mp3",
+     "raw_sha256": "416fad3acebd9a426a0b945fff7a77a96d2bf91c18a790f1aee4d47312afebd7"
+    }
+   ],
+   "processing": [
+    "구간 2.7s~5.5s",
+    "합성 IR 잔향 hall(wet 0.2)",
+    "페이드 in 0.05s / out 0.5s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "door_creak_open/door_creak_open_c_fs407305.wav",
+   "variant": "c",
+   "note_ko": "오래된 성 나무문 걸쇠 풀림 + 짧은 삐걱",
+   "duration_s": 4.78,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "407305",
+     "title": "door wood heavy antique castle dungeon lock unlock turn key open close latch echo +bg voices.wav",
+     "author": "kyles",
+     "url": "https://freesound.org/people/kyles/sounds/407305/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/407305.mp3",
+     "raw_sha256": "1f8c69f190800a7816382e9d39f93c8401acdf79683ad018c148a5112937ef68"
+    }
+   ],
+   "processing": [
+    "구간 0s~2.6s",
+    "합성 IR 잔향 hall(wet 0.2)",
+    "페이드 in 0.01s / out 0.5s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "door_close_thud": [
+  {
+   "file": "door_close_thud/door_close_thud_a_fs372877.wav",
+   "variant": "a",
+   "note_ko": "쇠 덧댄 나무문 쾅 + 홀 잔향",
+   "duration_s": 3.85,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "372877",
+     "title": "Iron-Wood Slam",
+     "author": "Hakren",
+     "url": "https://freesound.org/people/Hakren/sounds/372877/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/372877.mp3",
+     "raw_sha256": "8c7336f53a41fb65f1198e3972806df8505a686ca89350f3b6118bfe830026ee"
+    }
+   ],
+   "processing": [
+    "합성 IR 잔향 hall(wet 0.35)",
+    "페이드 in 0.002s / out 0.3s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "door_close_thud/door_close_thud_b_fs159553.wav",
+   "variant": "b",
+   "note_ko": "성문 닫힘, 안뜰 메아리가 녹음에 포함",
+   "duration_s": 1.08,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "159553",
+     "title": "Door Gate Open In The Night With Courtyard Echo 96kHz.flac",
+     "author": "qubodup",
+     "url": "https://freesound.org/people/qubodup/sounds/159553/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/159553.mp3",
+     "raw_sha256": "4773bfe71fae65f538c7df8b3f4b1f5b067bed22e2056606af2ec848e5d28e7b"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.002s / out 0.2s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "door_close_thud/door_close_thud_c_fs216879.wav",
+   "variant": "c",
+   "note_ko": "단단한 나무문 닫힘을 낮춰 무겁게 + 홀 잔향",
+   "duration_s": 3.01,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "216879",
+     "title": "squeaky wooden door solid close.wav",
+     "author": "CastIronCarousel",
+     "url": "https://freesound.org/people/CastIronCarousel/sounds/216879/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/216879.mp3",
+     "raw_sha256": "d5cf79bda636404790a8f061e988c4b9d06fcd244f527c249b30846fecd97982"
+    }
+   ],
+   "processing": [
+    "구간 0.6s~1.22s",
+    "ffmpeg 필터 asetrate=48000*0.75,aresample=48000,lowpass=f=5000",
+    "합성 IR 잔향 hall(wet 0.4)",
+    "페이드 in 0.002s / out 0.1s",
+    "레벨 -14 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "armor_clank": [
+  {
+   "file": "armor_clank/armor_clank_a_fs443746.wav",
+   "variant": "a",
+   "note_ko": "갑옷 움직임 철컥 두 번",
+   "duration_s": 2.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "443746",
+     "title": "59-MovimientoArmadura.wav",
+     "author": "ScarHand4200",
+     "url": "https://freesound.org/people/ScarHand4200/sounds/443746/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/443746.mp3",
+     "raw_sha256": "2e93f57a28f353ee52074dcf523628db44ce151cc800eb5198f3292502b5faeb"
+    }
+   ],
+   "processing": [
+    "구간 0s~2.0s",
+    "페이드 in 0.005s / out 0.15s",
+    "레벨 -17 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "armor_clank/armor_clank_b_fs523745.wav",
+   "variant": "b",
+   "note_ko": "갑옷 한 번 쩔그렁 + 울림",
+   "duration_s": 1.2,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "523745",
+     "title": "Armor 02.wav",
+     "author": "LilMati",
+     "url": "https://freesound.org/people/LilMati/sounds/523745/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/523745.mp3",
+     "raw_sha256": "f3d2782b1006e8c7eb0f5214e338f8d908227d5a1f91cffc7e1183f3a06b80e1"
+    }
+   ],
+   "processing": [
+    "구간 0s~1.2s",
+    "페이드 in 0.002s / out 0.3s",
+    "레벨 -17 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "armor_clank/armor_clank_c_fs363173.wav",
+   "variant": "c",
+   "note_ko": "흉갑 집어드는 짧은 철컥",
+   "duration_s": 0.96,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "363173",
+     "title": "Pickups_Armor_Chest.wav",
+     "author": "runningmind",
+     "url": "https://freesound.org/people/runningmind/sounds/363173/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/363173.mp3",
+     "raw_sha256": "195400e27ca424a42053ed8a24ba18e2fc212d5256ac4448269dedb253d6a75e"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.002s / out 0.15s",
+    "레벨 -17 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "bell_small": [
+  {
+   "file": "bell_small/bell_small_a_fs791511.wav",
+   "variant": "a",
+   "note_ko": "구슬방울(그렐로) 하나 — 고양이 목방울과 가장 가까운 형태",
+   "duration_s": 0.85,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "791511",
+     "title": "Bell 13.5 OS (Grelots)",
+     "author": "Sadiquecat",
+     "url": "https://freesound.org/people/Sadiquecat/sounds/791511/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/791511.mp3",
+     "raw_sha256": "d125d77ee206a980cbad2e237dfeff7209f331f88c3f8c4f5095e2f5535206bd"
+    }
+   ],
+   "processing": [
+    "페이드 in 0.001s / out 0.1s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "bell_small/bell_small_b_fs360948.wav",
+   "variant": "b",
+   "note_ko": "작은 종 한 번 딸랑",
+   "duration_s": 1.2,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "360948",
+     "title": "Little bell",
+     "author": "marcusgar",
+     "url": "https://freesound.org/people/marcusgar/sounds/360948/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/360948.mp3",
+     "raw_sha256": "e360d4a0c92cb426b9cb4d9342e901bfd46bc3b66e18a56b05de60d4c62c789a"
+    }
+   ],
+   "processing": [
+    "구간 0s~1.2s",
+    "페이드 in 0.001s / out 0.3s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "bell_small/bell_small_c_fs531031.wav",
+   "variant": "c",
+   "note_ko": "맑은 작은 방울 짧게",
+   "duration_s": 1.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "531031",
+     "title": "bell8.wav",
+     "author": "creeeeak",
+     "url": "https://freesound.org/people/creeeeak/sounds/531031/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/531031.mp3",
+     "raw_sha256": "a955cfc018570efba4709c91e62c22bba1489c1f5e6ad400cf6a3d399ced742a"
+    }
+   ],
+   "processing": [
+    "구간 0s~1.0s",
+    "ffmpeg 필터 highpass=f=500",
+    "페이드 in 0.001s / out 0.3s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "wildcat_meow_distant": [
+  {
+   "file": "wildcat_meow_distant/wildcat_meow_distant_a_fs406613.wav",
+   "variant": "a",
+   "note_ko": "멀리서 길게 우는 들고양이(원래도 먼 녹음) + 거리 처리",
+   "duration_s": 3.52,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "406613",
+     "title": "Cat Meowing_Yowl_far_mono.wav",
+     "author": "_stubb",
+     "url": "https://freesound.org/people/_stubb/sounds/406613/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/406613.mp3",
+     "raw_sha256": "5ee728e5764d50aa7facf18f4b7da2f0b6c9486b47f7f58e10e91a5ec5f67464"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 highpass=f=350,lowpass=f=2800",
+    "합성 IR 잔향 far(wet 0.55)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -28 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "wildcat_meow_distant/wildcat_meow_distant_b_fs682083.wav",
+   "variant": "b",
+   "note_ko": "먼 고양이 울부짖음 짧게",
+   "duration_s": 2.74,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "682083",
+     "title": "Cat Yowl Distant.wav",
+     "author": "HenKonen",
+     "url": "https://freesound.org/people/HenKonen/sounds/682083/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/682083.mp3",
+     "raw_sha256": "ef72b08b35f072e14305b15fbbc32f837a050c0d412aeff9d23b8475e7f15091"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 highpass=f=350,lowpass=f=2800",
+    "합성 IR 잔향 far(wet 0.5)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -28 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "wildcat_meow_distant/wildcat_meow_distant_c_fs220019.wav",
+   "variant": "c",
+   "note_ko": "또렷한 울음을 창밖 거리로 밀어냄",
+   "duration_s": 2.97,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "220019",
+     "title": "Fiji-meow-01.wav",
+     "author": "Chocktaw",
+     "url": "https://freesound.org/people/Chocktaw/sounds/220019/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/220019.mp3",
+     "raw_sha256": "6c326382701e0f395284655d5a8a73119937b822a6a22e1c7b52729b799895fa"
+    }
+   ],
+   "processing": [
+    "ffmpeg 필터 highpass=f=350,lowpass=f=2800",
+    "합성 IR 잔향 far(wet 0.6)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -28 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "footsteps_run_stone": [
+  {
+   "file": "footsteps_run_stone/footsteps_run_stone_a_fs118984.wav",
+   "variant": "a",
+   "note_ko": "여성 대리석 바닥 달리기 + 홀 잔향",
+   "duration_s": 5.18,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "118984",
+     "title": "female-foot-run-walk-marble.wav",
+     "author": "ragamuffin",
+     "url": "https://freesound.org/people/ragamuffin/sounds/118984/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/118984.mp3",
+     "raw_sha256": "032899ebf77360fe3ddf07045a5cade349c176ebd7a740ecd2a0b3c081b6a61c"
+    }
+   ],
+   "processing": [
+    "구간 0.5s~3.5s",
+    "접근감 음량 램프 0.6→1.0",
+    "합성 IR 잔향 hall(wet 0.3)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "footsteps_run_stone/footsteps_run_stone_b_fs448856.wav",
+   "variant": "b",
+   "note_ko": "굽 신발 다다닥(또각 성향) + 홀 잔향",
+   "duration_s": 5.18,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "448856",
+     "title": "MUS152 High heels running hard floor_1 Thy Nguyen.wav",
+     "author": "ThyNguyen92",
+     "url": "https://freesound.org/people/ThyNguyen92/sounds/448856/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/448856.mp3",
+     "raw_sha256": "226a61598eba125818a40208b6a37448c1b62181f61a1d054627633af87d9656"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.0s",
+    "ffmpeg 필터 lowpass=f=7000",
+    "접근감 음량 램프 0.6→1.0",
+    "합성 IR 잔향 hall(wet 0.3)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -19 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "footsteps_run_stone/footsteps_run_stone_c_fs397333.wav",
+   "variant": "c",
+   "note_ko": "맨발에 가까운 부드러운 홀 달리기",
+   "duration_s": 5.18,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "397333",
+     "title": "barefoot hall running",
+     "author": "Splushionsindasky",
+     "url": "https://freesound.org/people/Splushionsindasky/sounds/397333/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/397333.mp3",
+     "raw_sha256": "90416e67018db1ce64e2d8929cd33f99fbbb724b800d49633dcee26ba6e4a55f"
+    }
+   ],
+   "processing": [
+    "구간 0.4s~3.4s",
+    "접근감 음량 램프 0.6→1.0",
+    "합성 IR 잔향 hall(wet 0.3)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -18 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "dress_rustle": [
+  {
+   "file": "dress_rustle/dress_rustle_a_fs556711.wav",
+   "variant": "a",
+   "note_ko": "천 바스락 연속 3초",
+   "duration_s": 3.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "556711",
+     "title": "Rustling fabric",
+     "author": "NachtmahrTV",
+     "url": "https://freesound.org/people/NachtmahrTV/sounds/556711/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/556711.mp3",
+     "raw_sha256": "3773c103f63b93ebce227b10eb1b6cb9f7e4c16f37be128ecd84b3f13dee9ad2"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.0s",
+    "페이드 in 0.05s / out 0.3s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "dress_rustle/dress_rustle_b_fs864644.wav",
+   "variant": "b",
+   "note_ko": "부드러운 천 쓸림 3초",
+   "duration_s": 3.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "864644",
+     "title": "Moving on bedsheets",
+     "author": "nugsano",
+     "url": "https://freesound.org/people/nugsano/sounds/864644/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/864644.mp3",
+     "raw_sha256": "881a9f2ba91101f07e5c21775f82f5599203115f75c50eec4adae1945d5bdcfb"
+    }
+   ],
+   "processing": [
+    "구간 0.3s~3.3s",
+    "ffmpeg 필터 lowpass=f=6000",
+    "페이드 in 0.05s / out 0.3s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "dress_rustle/dress_rustle_c_fs389417.wav",
+   "variant": "c",
+   "note_ko": "두꺼운 천이 쓸고 지나감 3초",
+   "duration_s": 3.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "389417",
+     "title": "Comforter Cloth Pass.wav",
+     "author": "RossBell",
+     "url": "https://freesound.org/people/RossBell/sounds/389417/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/389417.mp3",
+     "raw_sha256": "b604874e0dd14fd0e999298a00a49e2cd25e740317b5664ffc9a91e6f3c35d2c"
+    }
+   ],
+   "processing": [
+    "구간 4.9s~7.9s",
+    "페이드 in 0.05s / out 0.3s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "panting_female": [
+  {
+   "file": "panting_female/panting_female_a_fs151215.wav",
+   "variant": "a",
+   "note_ko": "여성 숨 몰아쉼 4회",
+   "duration_s": 4.03,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "151215",
+     "title": "Female Breathing Heavily (2)",
+     "author": "OwlStorm",
+     "url": "https://freesound.org/people/OwlStorm/sounds/151215/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/151215.mp3",
+     "raw_sha256": "2181745f0ca317edb08c99ca687693b99a85339378ff4047f877cdaff9f2b048"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.3s",
+    "합성 IR 잔향 room(wet 0.1)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "panting_female/panting_female_b_fs95567.wav",
+   "variant": "b",
+   "note_ko": "빠르고 얕은 헐떡임",
+   "duration_s": 3.73,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "95567",
+     "title": "breathing_female.wav",
+     "author": "Kuroseishin",
+     "url": "https://freesound.org/people/Kuroseishin/sounds/95567/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/95567.mp3",
+     "raw_sha256": "8b5ae938748e27b08761a5d64b7a29254dae8a47babac74af1b48b80545cc7c2"
+    }
+   ],
+   "processing": [
+    "구간 0s~3.0s",
+    "합성 IR 잔향 room(wet 0.1)",
+    "페이드 in 0.05s / out 0.4s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "panting_female/panting_female_c_fs346213.wav",
+   "variant": "c",
+   "note_ko": "숨 크게 들이켜고 내쉬기(간격 넓음)",
+   "duration_s": 3.73,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "346213",
+     "title": "Women gasping.wav",
+     "author": "FloydP",
+     "url": "https://freesound.org/people/FloydP/sounds/346213/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/346213.mp3",
+     "raw_sha256": "bf676cbcd8a39546d4b2bf4aa966f5de49e5e64213c3d0bd334d93dfd314f311"
+    }
+   ],
+   "processing": [
+    "구간 0.3s~3.3s",
+    "합성 IR 잔향 room(wet 0.1)",
+    "페이드 in 0.02s / out 0.3s",
+    "레벨 -22 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "wind_gate": [
+  {
+   "file": "wind_gate/wind_gate_a_fs734663.wav",
+   "variant": "a",
+   "note_ko": "부드러운 산들바람, 서서히 들어옴 8.5초",
+   "duration_s": 8.5,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "734663",
+     "title": "Wind - Soft breeze",
+     "author": "Vrymaa",
+     "url": "https://freesound.org/people/Vrymaa/sounds/734663/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/734663.mp3",
+     "raw_sha256": "6988aee9761a786f0af3aff997a873d19e9354ef0d1deb8514e48a2d534f490a"
+    }
+   ],
+   "processing": [
+    "구간 0s~8.5s",
+    "페이드 in 0.6s / out 1.5s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "wind_gate/wind_gate_b_fs146932.wav",
+   "variant": "b",
+   "note_ko": "문 열리며 훅 들어오는 돌풍 7.7초",
+   "duration_s": 7.7,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "146932",
+     "title": "Wind Gust",
+     "author": "crashoverride6",
+     "url": "https://freesound.org/people/crashoverride6/sounds/146932/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/146932.mp3",
+     "raw_sha256": "012dcc168ce1bb237e2c64bf14c2ba824d5a517c2b17efad16579b21b2ca6e1d"
+    }
+   ],
+   "processing": [
+    "구간 0s~7.7s",
+    "페이드 in 0.2s / out 1.5s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "wind_gate/wind_gate_c_fs459977.wav",
+   "variant": "c",
+   "note_ko": "잔잔한 지속 바람 8초(E2 대기 중에도 가능)",
+   "duration_s": 8.0,
+   "channels": 2,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "459977",
+     "title": "Soft Wind",
+     "author": "florianreichelt",
+     "url": "https://freesound.org/people/florianreichelt/sounds/459977/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/459977.mp3",
+     "raw_sha256": "e1cf29f5305a79edb5e57fb658c35e307078c392fb6bb6e8e8941e1ea7f67423"
+    }
+   ],
+   "processing": [
+    "구간 22s~30s",
+    "페이드 in 1.5s / out 1.5s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ],
+ "cat_purr": [
+  {
+   "file": "cat_purr/cat_purr_a_fs130968.wav",
+   "variant": "a",
+   "note_ko": "낮고 고른 그르릉 6초",
+   "duration_s": 6.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "130968",
+     "title": "Cat purring",
+     "author": "cubilon",
+     "url": "https://freesound.org/people/cubilon/sounds/130968/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/130968.mp3",
+     "raw_sha256": "1baf38d2e32b3f0a2aa46217643f73a9a597c387b0de17861f177b129af44e7a"
+    }
+   ],
+   "processing": [
+    "구간 5s~11s",
+    "페이드 in 0.4s / out 0.8s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_purr/cat_purr_b_fs508688.wav",
+   "variant": "b",
+   "note_ko": "가깝고 또렷한 그르릉 6초",
+   "duration_s": 6.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "508688",
+     "title": "SND_CatPurring_Loop_01.wav",
+     "author": "megrez7274",
+     "url": "https://freesound.org/people/megrez7274/sounds/508688/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/508688.mp3",
+     "raw_sha256": "e7e57136769593472994f811050cdaa3efea780108e552a12e1d86ddcc5e3a71"
+    }
+   ],
+   "processing": [
+    "구간 0s~6s",
+    "페이드 in 0.4s / out 0.8s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  },
+  {
+   "file": "cat_purr/cat_purr_c_fs86756.wav",
+   "variant": "c",
+   "note_ko": "숨소리 섞인 따뜻한 그르릉 6초",
+   "duration_s": 6.0,
+   "channels": 1,
+   "loop": false,
+   "sources": [
+    {
+     "type": "freesound",
+     "id": "86756",
+     "title": "purring cat.wav",
+     "author": "skyn production",
+     "url": "https://freesound.org/people/skyn%20production/sounds/86756/",
+     "license": "CC0 1.0",
+     "raw_file": "_raw/freesound/86756.mp3",
+     "raw_sha256": "5bb46ab22ebe74da935ab53c0b7815c3ebc10165d9402d2cc6756648447c611b"
+    }
+   ],
+   "processing": [
+    "구간 2s~8s",
+    "페이드 in 0.4s / out 0.8s",
+    "레벨 -24 dBFS(최대 0.4초 RMS), 피크 -1 dBFS 제한"
+   ]
+  }
+ ]
+}

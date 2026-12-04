@@ -4,7 +4,7 @@ Runs one Unreal process for the portal cinematic work under the shared lock.
   -Mode capture : offscreen d3d12 PIE capture (capture_pie.py), saves nothing
 Waits (up to 40 min) while any UnrealEditor / UnrealEditor-Cmd / UnrealBuildTool / Build process runs or the lock exists.
 #>
-param([ValidateSet('author','capture','probe')][string]$Mode = 'author', [string]$Label = 'run')
+param([ValidateSet('author','capture','probe')][string]$Mode = 'author', [string]$Label = 'run', [string]$Script = 'probe_portal_keys.py', [string]$Only = '')
 $ErrorActionPreference = 'Stop'
 $Root = 'C:\Users\whghk\Catrun'
 $Here = Join-Path $Root 'Scripts\PortalCinematic'
@@ -39,6 +39,7 @@ try {
         "-UserDir=$user", "-abslog=$log",
         '-ini:EditorPerProjectUserSettings:[/Script/UnrealEd.EditorLoadingSavingSettings]:bAutoSaveEnable=False',
         '-ini:EditorPerProjectUserSettings:[/Script/LiveCoding.LiveCodingSettings]:bEnabled=False')
+    $env:CATRUN_PORTAL_ONLY = $Only
     if ($Mode -eq 'author') {
         $backup = Join-Path $Root "Saved\Backups\PortalCinematic_$stamp"
         New-Item -ItemType Directory $backup | Out-Null
@@ -52,7 +53,7 @@ try {
             '-EnablePlugins=UMGToolSet,EditorToolset', '-culture=en') + $common
         $p = Start-Process -FilePath (Join-Path $Eng 'UnrealEditor-Cmd.exe') -ArgumentList (Join-Quoted $args_) -PassThru -WindowStyle Hidden
     } elseif ($Mode -eq 'probe') {
-        $script = (Join-Path $Here 'probe_portal_keys.py').Replace('\', '/')
+        $script = (Join-Path $Here $Script).Replace('\', '/')
         $args_ = @("$Root\Catrun.uproject", '-run=pythonscript', "-script=$script", '-nullrhi') + $common
         $p = Start-Process -FilePath (Join-Path $Eng 'UnrealEditor-Cmd.exe') -ArgumentList (Join-Quoted $args_) -PassThru -WindowStyle Hidden
     } else {

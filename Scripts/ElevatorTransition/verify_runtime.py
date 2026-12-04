@@ -2,13 +2,17 @@
 Test-only placement is explicit; no authored packages are saved.
 """
 import unreal as u
-import json,time,traceback,math,re
+import json,time,traceback,math,re,os,uuid
 from pathlib import Path
 ROOT=Path(u.Paths.project_dir()).resolve();OUT=ROOT/'Saved/ElevatorTransition/Runtime'
+# An explicit runner directory is preferred; direct runs still never reuse old evidence.
+OUT=Path(os.environ.get('CATRUN_ELEVATOR_VERIFY_OUT',str(OUT/uuid.uuid4().hex))).resolve()
 OUT.mkdir(parents=True,exist_ok=True)
+assert not (OUT/'report.json').exists(),'Refusing to overwrite previous runtime evidence'
 ED=u.get_editor_subsystem(u.UnrealEditorSubsystem);LE=u.get_editor_subsystem(u.LevelEditorSubsystem)
 GS=u.GameplayStatics;SYS=u.load_object(None,'/Script/Engine.Default__SubsystemBlueprintLibrary')
 S={'phase':'startup','started':time.monotonic(),'samples':[],'checks':[],'shots':[],'success':False,'run':'revision3_isolation_blend_peek_arrival'}
+S.update(run_id=os.environ.get('CATRUN_ELEVATOR_VERIFY_ID',uuid.uuid4().hex),output=str(OUT))
 def vec(v):return list(v.to_tuple())
 def persist():
     (OUT/'report.json').write_text(json.dumps({k:v for k,v in S.items() if k!='handle'},ensure_ascii=False,indent=2),encoding='utf8')
@@ -58,7 +62,43 @@ def snap(w,cat,d):
         'clip':d.get_active_clip_index(),'cat':vec(cat.get_actor_location()),'mesh':vec(cat.mesh.get_world_location()),
         'ignored':pc.is_move_input_ignored(),'view':pc.get_view_target().get_name(),
         'camera':vec(cam.get_camera_location()),'clock':clock(w),'weight':{'offset':d.cabin_weight.get_current_offset(),'target':d.cabin_weight.get_target_offset(),'mass':d.cabin_weight.get_supported_mass_kg()},'title_visible':bool(titles(w))}
+def reentry_wait_status(current,game_elapsed,wall_elapsed,seen_alignment=False):
+    # One F press only. Wait for the observable state instead of assuming a frame rate.
+    if game_elapsed>5 or wall_elapsed>15:return 'timeout'
+    if current=='DEPARTURE':return 'started'
+    if current=='WAITING' and seen_alignment:return 'cancelled'
+    if current not in ('WAITING','ALIGNING'):return 'unexpected_state'
+    return 'waiting'
+def transition_diagnostic():
+    # Capture before EndPIE: teardown warnings are not evidence of an earlier failure.
+    data={'phase':S['phase'],'wall_elapsed':time.monotonic()-S.get('changed',S['started'])}
+    def read(name,fn):
+        try:data[name]=fn()
+        except Exception as exc:data[name]={'unavailable':str(exc)}
+    w=ED.get_game_world()
+    if not w:return dict(data,world=None)
+    read('world',w.get_path_name);read('game_seconds',lambda:GS.get_time_seconds(w))
+    read('game_elapsed',lambda:GS.get_time_seconds(w)-S.get('at',GS.get_time_seconds(w)))
+    cat=GS.get_player_character(w,0);pc=GS.get_player_controller(w,0)
+    read('pawn',lambda:cat.get_path_name() if cat else None)
+    read('controller',lambda:pc.get_path_name() if pc else None)
+    read('pawn_controller',lambda:cat.get_controller().get_path_name() if cat and cat.get_controller() else None)
+    read('controller_pawn',lambda:pc.get_pawn().get_path_name() if pc and pc.get_pawn() else None)
+    read('pawn_location',lambda:vec(cat.get_actor_location()) if cat else None)
+    read('view_target',lambda:pc.get_view_target().get_path_name() if pc and pc.get_view_target() else None)
+    read('input_ignored',lambda:pc.is_move_input_ignored() if pc else None)
+    read('camera_location',lambda:vec(GS.get_player_camera_manager(w,0).get_camera_location()))
+    ds=GS.get_all_actors_of_class(w,u.CatrunElevatorTransition)
+    if ds:
+        d=ds[0]
+        read('state',lambda:state(d));read('lease',lambda:d.exit_transition.has_exit_lease())
+        read('timeline',d.get_timeline_seconds);read('clip',d.get_active_clip_index)
+    else:data['director']=None
+    return data
 def finish(error=None):
+    if error is not None:
+        try:S['failure_before_teardown']=transition_diagnostic()
+        except Exception as exc:S['failure_before_teardown']={'unavailable':str(exc),'phase':S['phase']}
     S.update(success=error is None,error=error);advance('shutdown')
     if ED.get_game_world():GS.set_game_paused(ED.get_game_world(),False);LE.editor_request_end_play()
 def tick(dt):
@@ -70,6 +110,8 @@ def tick(dt):
                 else:print('E23_TEST_FAILED_RETAINED_EDITOR',S['error'])
             return
         assert time.monotonic()-S['started']<360,'Test timeout'
+        if S['phase']=='skip_run' and time.monotonic()-S['changed']>15:
+            check('reentry_starts',False,{'reason':'wall_timeout','snapshot':transition_diagnostic()})
         w=ED.get_game_world()
         if not w:return
         cat=GS.get_player_character(w,0);pc=GS.get_player_controller(w,0)
@@ -269,11 +311,17 @@ def tick(dt):
             place(cat,(715,-1530,26.2));S['at']=game;advance('skip_start');return
         if phase=='skip_start':
             if game-S['at']<1:return
-            key(w,'F',True);S['at']=game;advance('skip_run');return
+            key(w,'F',True);S['at']=game;S['reentry_rows']=[];S['reentry_saw_alignment']=False;advance('skip_run');return
         if phase=='skip_run':
             key(w,'F',False)
-            if game-S['at']<1.3:return
-            check('reentry_starts',state(d)=='DEPARTURE');key(w,'SpaceBar',True);advance('skip_travel');return
+            current=state(d);rows=S['reentry_rows']
+            if not rows or rows[-1]['state']!=current or game-rows[-1]['game_seconds']>=.2:
+                rows.append(transition_diagnostic());persist()
+            outcome=reentry_wait_status(current,game-S['at'],time.monotonic()-S['changed'],S['reentry_saw_alignment'])
+            if current=='ALIGNING':S['reentry_saw_alignment']=True
+            if outcome=='waiting':return
+            check('reentry_starts',outcome=='started',{'reason':outcome,'snapshot':transition_diagnostic()})
+            key(w,'SpaceBar',True);advance('skip_travel');return
         if phase=='skip_travel':
             key(w,'SpaceBar',False)
             if 'Stage3' not in w.get_name():return

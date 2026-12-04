@@ -122,7 +122,7 @@ TSharedRef<SWidget> UCatrunPlayHUD::RebuildWidget()
 		ControlsPanel = Bottom;
 		ControlsPanel->SetVisibility(ESlateVisibility::Collapsed);
 		Context = AddText(BottomBox,TEXT("ContextHint"),TEXT("주변을 살펴보세요."),19,Accent);
-		AddText(BottomBox,TEXT("Controls"),TEXT("WASD 이동   ·   Ctrl 살금살금   ·   Shift 달리기   ·   Space 방울   ·   F 상호작용"),16,Ink);
+
 
 		PausePanel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(),TEXT("PausePanel"));
 		PausePanel->SetBrushColor(CatrunHUDStyle::Ink.CopyWithNewOpacity(.94f));
@@ -165,15 +165,6 @@ void UCatrunPlayHUD::Refresh()
 	auto* Flow = UCatrunLevelFlowSubsystem::Get(this);
 	if (!Cat || !Flow || !ObjectiveTitle) return;
  const FString InteractKey=UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Interact).ToString();
- if (auto* Controls=Cast<UTextBlock>(WidgetTree->FindWidget(TEXT("Controls"))))
-  Controls->SetText(Copy(FString::Printf(TEXT("%s/%s/%s/%s 이동 · %s 살금살금 · %s 달리기 · %s 방울 · %s 상호작용"),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Forward).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Back).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Left).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Right).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Sneak).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Run).ToString(),
-   *UCatrunInputBindings::GetEffectiveKeyLabel(ECatrunInputSlot::Bell).ToString(),*InteractKey)));
 	bool bDebugGuidance = false;
 #if !UE_BUILD_SHIPPING
 	bDebugGuidance = CVarDebugGuidance.GetValueOnGameThread() != 0;

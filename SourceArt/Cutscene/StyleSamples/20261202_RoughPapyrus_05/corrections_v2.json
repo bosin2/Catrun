@@ -1,0 +1,38 @@
+{
+  "generation_mode": "built-in image_gen",
+  "revision": "v2 facial constraints",
+  "rules": [
+    "Do not draw eyes, eyelids, eyelashes or eyebrows on the queen's veil; omit covered eyes.",
+    "Cat has no mouth, smile, mouth slit, tongue or teeth. Queen mouth is allowed."
+  ],
+  "current_samples": [
+    "01_OP_05_WindowNight_sample.png",
+    "02_OP_01_Window_sample.png",
+    "03_OP_04a_Bell_sample_v2.png",
+    "04_EP_B1_Hug_sample_v2.png",
+    "05_EP_B2_BellOff_sample_v2.png"
+  ],
+  "corrections": [
+    {
+      "id": "OP_04a",
+      "filename": "03_OP_04a_Bell_sample_v2.png",
+      "input": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\StyleSamples\\20261202_RoughPapyrus_05\\03_OP_04a_Bell_sample.png",
+      "prompt": "Use case: precise-object-edit. Correct ONLY the named facial marks in this existing approved illustration. Keep the composition, all body poses and proportions, framing, rough broken black brushwork, exact dark parchment tone and dense fiber texture, collar/bell state, clothes, hands and every other detail unchanged. This is a tiny localized correction, not a redraw or a restyle. Keep canvas size and aspect ratio. Do not add anything. All ink stays black. No new symbols, decoration, text or accessories.\nThe BLACK CAT MUST HAVE NO MOUTH. Remove the small pale crescent smile visible below the cat's muzzle near the upper center of the image. Fill that crescent with the SAME rough patchy black ink texture as the surrounding cat face, so there is no mouth, slit, curved smile, tongue or teeth at all. Do not replace the smile with any other mouth mark. Keep the cat's head/chin outline and whiskers unchanged, and retain any actual nose. Do not modify the bell, collar or hands. The only visible edit should be the disappearance of the cat's little crescent mouth.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-e7e3653f-1683-44da-a40c-3f769b28fd4c.png"
+    },
+    {
+      "id": "EP_B1",
+      "filename": "04_EP_B1_Hug_sample_v2.png",
+      "input": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\StyleSamples\\20261202_RoughPapyrus_05\\04_EP_B1_Hug_sample.png",
+      "prompt": "Use case: precise-object-edit. Correct ONLY the named facial marks in this existing approved illustration. Keep the composition, all body poses and proportions, framing, rough broken black brushwork, exact dark parchment tone and dense fiber texture, collar/bell state, clothes, hands and every other detail unchanged. This is a tiny localized correction, not a redraw or a restyle. Keep canvas size and aspect ratio. Do not add anything. All ink stays black. No new symbols, decoration, text or accessories.\nThe DEMON QUEEN'S VEIL must cover her eyes. Remove BOTH short curved closed-eye/eyebrow strokes currently drawn ON TOP of her veil at approximately (47%,35%) and (55%,31%) of the whole image. Restore those small areas to the underlying parchment and unobtrusive existing veil/hair texture. NO visible eye, eyelid, eyelash, eyebrow, eye-shaped dash, or eye outline over or through the veiled eye area. Do not confuse long vertical cloth/hair strokes with eyes; preserve the simple long fold strokes and veil lower boundary. Her eyes are fully concealed. Keep the QUEEN'S smiling mouth BELOW the veil unchanged.\nThe CAT must have NO mouth, smile, mouth slit, teeth or tongue. Keep its existing large eyes, tiny nose, whiskers and black face, removing a mouth mark only if one is present. Queen keeps her mouth; cat has none. No other changes.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-e8258700-70a6-4109-afb6-8927108996b0.png"
+    },
+    {
+      "id": "EP_B2",
+      "filename": "05_EP_B2_BellOff_sample_v2.png",
+      "input": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cutscene\\StyleSamples\\20261202_RoughPapyrus_05\\05_EP_B2_BellOff_sample.png",
+      "prompt": "Use case: precise-object-edit. Correct ONLY the named facial marks in this existing approved illustration. Keep the composition, all body poses and proportions, framing, rough broken black brushwork, exact dark parchment tone and dense fiber texture, collar/bell state, clothes, hands and every other detail unchanged. This is a tiny localized correction, not a redraw or a restyle. Keep canvas size and aspect ratio. Do not add anything. All ink stays black. No new symbols, decoration, text or accessories.\nThe DEMON QUEEN'S VEIL must cover her eyes. Remove BOTH short thick near-horizontal eyelid/eyebrow crossbars currently drawn ON TOP of her veil at approximately (47%,36%) and (55%,32%) of the whole image. Restore those small areas to the underlying parchment texture and simple veil/hair folds. Do not leave small horizontal remnants that still look like eyes. NO visible eye, eyelid, eyelash, eyebrow, eye-shaped dash, or eye outline over or through the veiled eye area. Preserve long vertical fold/hair strokes and the curved lower edge of the veil. Her eyes are fully concealed. Keep the QUEEN'S small tender mouth BELOW the veil unchanged.\nThe CAT must have NO mouth, smile, mouth slit, teeth or tongue. Preserve its large eyes, tiny nose, whiskers, body and all pose details. Keep the open bell collar in her hands and cat's bare neck unchanged. Queen keeps her mouth; cat has none. No other changes.",
+      "source": "C:\\Users\\whghk\\.codex\\generated_images\\01a23614-654e-78f1-8785-69d588bb16e7\\exec-ec0f0654-6f6c-47f1-acf0-64a782a7f5a9.png"
+    }
+  ]
+}

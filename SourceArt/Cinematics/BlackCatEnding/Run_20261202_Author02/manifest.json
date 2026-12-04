@@ -1,0 +1,99 @@
+{
+ "created": "2026-12-02T23:26:26",
+ "fps": 30,
+ "turn_side": "left",
+ "native_to_game_scale": 2,
+ "coordinates": "Blender native meters, -Y forward, +Z up. root bone fixed at the Idle root (no translation track change).",
+ "clips": [
+  {
+   "action": "AN_BlackCat_Ending_LookBackGaze",
+   "frames": [
+    1,
+    91
+   ],
+   "seconds": 3.0,
+   "loop": false,
+   "use": "continuous working action: turn f1-46 + hold f46-91 (f46 shared)",
+   "split": {
+    "turn": [
+     1,
+     46
+    ],
+    "hold": [
+     46,
+     91
+    ]
+   }
+  },
+  {
+   "action": "AN_BlackCat_Ending_EarPerkLookBack",
+   "frames": [
+    1,
+    46
+   ],
+   "seconds": 1.5,
+   "loop": false,
+   "use": "OpeningEnding.md E1 4.0-5.5 s",
+   "events": {
+    "ears_perk_start": 5,
+    "ears_up": 10,
+    "anticipation": [
+     9,
+     15
+    ],
+    "turn_start": 13,
+    "blink": [
+     16,
+     22
+    ],
+    "head_arrives_overshoot": [
+     27,
+     31
+    ],
+    "settled_into_gaze": 46
+   }
+  },
+  {
+   "action": "AN_BlackCat_Ending_HeldGazeTail",
+   "frames": [
+    1,
+    46
+   ],
+   "seconds": 1.5,
+   "loop": true,
+   "source_frames_in_continuous": [
+    46,
+    91
+   ],
+   "use": "OpeningEnding.md E1 16.5-18 s (loop if held longer)",
+   "events": {
+    "ear_twitch": 28,
+    "breath_cycle_frames": 45,
+    "tail_cycle_frames": 45
+   }
+  }
+ ],
+ "seam": "LookBackGaze f46 == EarPerkLookBack f46 == HeldGazeTail f1 (same pose object); HeldGazeTail f46 == f1; LookBackGaze f46-91 == HeldGazeTail f1-46. Never returns to the front Idle.",
+ "turn": {
+  "side": "left",
+  "direction": "yaw about +Z, CCW from above = toward the cat left side (+X, ear_L)",
+  "note": "Initial proposal chosen from the rest skeleton; confirm against the source joint range/silhouette in render_review.py. Not the Refine 120 deg number."
+ },
+ "root": "root location/rotation identical to Idle f1 on every frame; Actor/component offsets (0,0,-24), yaw -90, scale 2 are NOT baked in.",
+ "pose_limits_deg": {
+  "yaw": {
+   "lumbar": 6.0,
+   "spine": 12.0,
+   "chest": 20.0,
+   "neck": 38.0,
+   "head": 42.0
+  },
+  "neck_plus_head_yaw": 80.0,
+  "head_pitch_up": 9.0,
+  "head_tilt": 7.0,
+  "ear_erect": 14.0,
+  "ear_swivel_sound": 55.0,
+  "ear_swivel_gaze": 12.0
+ },
+ "work_blend": "C:\\Users\\whghk\\Catrun\\SourceArt\\Cinematics\\BlackCatEnding\\Run_20261202_Author02\\SK_BlackCat_EndingE1.blend"
+}

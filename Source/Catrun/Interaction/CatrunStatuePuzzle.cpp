@@ -98,7 +98,8 @@ void ACatrunStatuePuzzle::Tick(float DeltaSeconds)
 		if (Link.bDrivenThisFrame || Link.bPressed || Link.PushVelocity.IsNearlyZero() || !Settings) continue;
 		float Speed = Link.PushVelocity.Size();
 		const FVector Direction = Link.PushVelocity.GetSafeNormal();
-		const float Distance = IntegratePushSpeed(Speed,0,Settings->PushDeceleration,DeltaSeconds);
+		const float PushScale = FMath::Clamp(Settings->PushSpeedScale,.1f,1.f);
+		const float Distance = IntegratePushSpeed(Speed,0,Settings->PushDeceleration*PushScale,DeltaSeconds);
 		Link.PushVelocity = Direction*Speed;
 		MoveStatue(Link,Direction*Distance,nullptr);
 	}
@@ -201,7 +202,10 @@ bool ACatrunStatuePuzzle::TryPushStatue(int32 Index,ACharacter* Cat,FVector Inpu
 	const double Side=FMath::Abs(Direction.X!=0 ? FromStatue.Y : FromStatue.X);
 	if (Gap < -5 || Gap > Settings->ContactDistance || Side > SideHalf-Radius*.25 || FMath::Abs(FromStatue.Z)>Link.StatueExtent.Z+50) return false;
 	float Speed=FMath::Max(0.f,float(FVector::DotProduct(Link.PushVelocity,Direction)));
-	const float Distance=IntegratePushSpeed(Speed,FMath::Min(Settings->PushSpeed,UCatrunCatStateComponent::GetStatuePushSpeedLimit(*Cat)),Settings->PushAcceleration,DeltaSeconds);
+	// Apply pacing after the locomotion cap so walking, running and sneaking all slow proportionally.
+	const float PushScale=FMath::Clamp(Settings->PushSpeedScale,.1f,1.f);
+	const float TargetSpeed=FMath::Min(Settings->PushSpeed,UCatrunCatStateComponent::GetStatuePushSpeedLimit(*Cat))*PushScale;
+	const float Distance=IntegratePushSpeed(Speed,TargetSpeed,Settings->PushAcceleration*PushScale,DeltaSeconds);
 	Link.PushVelocity=Direction*Speed;
 	Link.LastPusher=Cat;
 	Link.bDrivenThisFrame=true;

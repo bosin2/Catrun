@@ -152,6 +152,12 @@ bool FCatrunStageProgressCrossProcessTest::RunTest(const FString&)
 
 	if (bWrite)
 	{
+		TestFalse(TEXT("Fresh profile has not seen the opening"), Session->CanSkipOpening());
+		TestFalse(TEXT("Fresh profile has not seen ending A"), Session->CanSkipEnding(ECatrunEnding::Leave));
+		TestFalse(TEXT("Fresh profile has not seen ending B"), Session->CanSkipEnding(ECatrunEnding::Stay));
+		if (!TestTrue(TEXT("Completed opening is recorded before New Game"), Session->MarkOpeningSeen())
+			|| !TestTrue(TEXT("Completed ending A is recorded before New Game"), Session->MarkEndingSeen(ECatrunEnding::Leave))) return false;
+		TestTrue(TEXT("Cinematic-only profile offers no Continue stage"), Session->GetContinueStageId().IsNone());
 		{
 			FProgressProcessWorld Menu(*Instance, TEXT("ProgressMenu"));
 			if (!TestTrue(TEXT("New Game requests native tutorial travel"), Menu.GetFlow()->StartGame())
@@ -177,13 +183,18 @@ bool FCatrunStageProgressCrossProcessTest::RunTest(const FString&)
 		TestTrue(TEXT("Accepted Stage2 chapter arrival schedules the existing checkpoint"), Session->SaveCurrentCheckpoint(ProcessStage2) != 0);
 		Session->AdvanceClock(Stage2Elapsed);
 		TestEqual(TEXT("Stage2 still counts down during the live attempt"), Session->GetRemainingSeconds(Stage2Id), Stage2Budget - Stage2Elapsed);
+		TestTrue(TEXT("New Game and chapter arrivals retain opening history"), Session->CanSkipOpening());
+		TestTrue(TEXT("New Game and chapter arrivals retain ending A history"), Session->CanSkipEnding(ECatrunEnding::Leave));
+		TestFalse(TEXT("New Game and chapter arrivals do not invent ending B history"), Session->CanSkipEnding(ECatrunEnding::Stay));
 		TestTrue(TEXT("Chapter write is pending at the orderly shutdown boundary"), Session->IsSavePending());
 		return true;
 	}
 
 	const auto* Disk = Session->LoadSavedProgress();
 	if (!TestNotNull(TEXT("A fresh process can read the slot through the production decoder"), Disk)) return false;
-	TestEqual(TEXT("The slot is written using schema v4"), Disk->SchemaVersion, UCatrunProgressSave::CurrentSchemaVersion);
+	TestEqual(TEXT("The slot is written using the current schema"), Disk->SchemaVersion, UCatrunProgressSave::CurrentSchemaVersion);
+	TestTrue(TEXT("Fresh process reads the persisted opening flag"), Disk->bOpeningSeen);
+	TestEqual(TEXT("Fresh process reads only ending A as seen"), Disk->EndingsSeen, int32(ECatrunEnding::Leave));
 	TestEqual(TEXT("The slot retains Stage2 as the Continue target"), Disk->StageId, Stage2Id);
 	TestEqual(TEXT("The slot retains the Stage2 unlock"), Disk->HighestUnlockedStageId, Stage2Id);
 	TestTrue(TEXT("The slot retains completed onboarding"), Disk->HasCompletedOnboarding());
@@ -222,6 +233,9 @@ bool FCatrunStageProgressCrossProcessTest::RunTest(const FString&)
 		TestFalse(TEXT("Menu arrival requests no save"), Session->Arrive(Stage2.TakeTravelURL()));
 	}
 	TestFalse(TEXT("Stage2 clock, reset and menu do not enqueue a write"), Session->IsSavePending());
+	TestTrue(TEXT("Fresh read, Continue, reset and menu retain opening skip permission"), Session->CanSkipOpening());
+	TestTrue(TEXT("Fresh read, Continue, reset and menu retain ending A skip permission"), Session->CanSkipEnding(ECatrunEnding::Leave));
+	TestFalse(TEXT("Fresh read, Continue, reset and menu keep ending B unskippable"), Session->CanSkipEnding(ECatrunEnding::Stay));
 	return true;
 }
 #endif

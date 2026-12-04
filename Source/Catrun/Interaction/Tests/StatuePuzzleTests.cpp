@@ -322,8 +322,8 @@ bool FStatuePushTest::RunTest(const FString&)
 	FStatueFixture F;
 	TestFalse(TEXT("Cannot pull a statue by moving away"),F.Puzzle->TryPushStatue(0,F.Cat,FVector(0,-1,0),.05f));
 	TestTrue(TEXT("Cat behind the statue can push it"),F.Puzzle->TryPushStatue(0,F.Cat,FVector(0,1,0),.05f));
-	TestTrue(TEXT("Weighted push accelerates from rest"),F.Statue->GetActorLocation().Equals(FVector(0,.2,0),.001));
-	F.Cat->SetActorLocation(FVector(0,-87.8,26));
+	TestTrue(TEXT("Weighted push accelerates from rest at the slower pace"),F.Statue->GetActorLocation().Equals(FVector(0,.13,0),.001));
+	F.Cat->SetActorLocation(FVector(0,-87.87,26));
 	UCatrunBasketInteractionComponent* Actions=NewObject<UCatrunBasketInteractionComponent>(F.Cat);
 	Actions->RegisterComponent();
 	Actions->Busy=true;
@@ -520,14 +520,45 @@ bool FStatueWeightTest::RunTest(const FString&)
 		F.Cat->SetActorLocation(FVector(800,0,26));
 		for (int32 N=0;N<Frames;++N) F.Puzzle->Tick(1.f/Frames);
 		TestTrue(TEXT("Released statue stops"),F.Puzzle->Links[0].PushVelocity.IsNearlyZero());
-		TestTrue(TEXT("Deceleration adds the physical stopping distance"),FMath::IsNearlyEqual(float(F.Statue->GetActorLocation().Y-Driven),10000.f/480.f,.01f));
+		TestTrue(TEXT("Deceleration adds the physical stopping distance"),FMath::IsNearlyEqual(float(F.Statue->GetActorLocation().Y-Driven),4225.f/312.f,.01f));
 		return Driven;
 	};
 	const double At30=Simulate(30), At120=Simulate(120);
 	TestTrue(TEXT("30 and 120Hz travel agree"),FMath::Abs(At30-At120)<.01);
-	TestTrue(TEXT("One second includes acceleration then capped cruise"),FMath::Abs(At30-68.75)<.01);
+	TestTrue(TEXT("One second includes acceleration then the slower capped cruise"),FMath::Abs(At30-44.6875)<.01);
 	float Speed=0;
 	TestTrue(TEXT("A long frame integrates the full duration"),FMath::IsNearlyEqual(ACatrunStatuePuzzle::IntegratePushSpeed(Speed,100,160,1),68.75f));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStatuePushPacingTest,"Catrun.Stage2.PushPacingScalesAllLocomotionModes",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FStatuePushPacingTest::RunTest(const FString&)
+{
+	const auto* AuthoredSettings=LoadObject<UCatrunStatuePuzzleSettings>(nullptr,
+		TEXT("/Game/Systems/Interaction/Puzzles/DA_StatuePuzzleSettings.DA_StatuePuzzleSettings"));
+	if (!TestNotNull(TEXT("Shared authored settings load"),AuthoredSettings)) return false;
+	TestEqual(TEXT("Existing settings inherit the slower default without rewriting a map"),AuthoredSettings->PushSpeedScale,.65f);
+	struct FMode { float LocomotionCap; float ExpectedSpeed; };
+	for (const FMode Mode : {FMode{74.f,48.1f},FMode{119.f,65.f},FMode{48.f,31.2f}})
+	{
+		FStatueFixture F;
+		F.Puzzle->Settings=DuplicateObject<UCatrunStatuePuzzleSettings>(AuthoredSettings,F.Puzzle);
+		F.Cat->GetCharacterMovement()->MaxWalkSpeed=Mode.LocomotionCap;
+		for (int32 Frame=0;Frame<120;++Frame)
+		{
+			F.Cat->SetActorLocation(F.Statue->GetActorLocation()+FVector(0,-88,26));
+			if (!TestTrue(TEXT("All locomotion modes retain physical push contact"),
+				F.Puzzle->TryPushStatue(0,F.Cat,FVector::RightVector,1.f/60.f))) return false;
+		}
+		TestTrue(TEXT("Final push speed is 35 percent below its previous locomotion-limited cap"),
+			FMath::IsNearlyEqual(float(F.Puzzle->Links[0].PushVelocity.Size()),Mode.ExpectedSpeed,.001f));
+		F.Cat->SetActorLocation(FVector(800,0,26));
+		F.Puzzle->Tick(1.f/60.f);
+		TestTrue(TEXT("The first release tick clears the driven marker and begins deceleration"),
+			F.Puzzle->Links[0].PushVelocity.Size()>0. && F.Puzzle->Links[0].PushVelocity.Size()<Mode.ExpectedSpeed);
+		for (int32 Frame=1;Frame<30;++Frame) F.Puzzle->Tick(1.f/60.f);
+		TestTrue(TEXT("Slower motion still stops within the original release interval"),F.Puzzle->Links[0].PushVelocity.IsNearlyZero());
+	}
 	return true;
 }
 
