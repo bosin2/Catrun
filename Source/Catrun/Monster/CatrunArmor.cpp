@@ -1,4 +1,5 @@
 #include "CatrunArmor.h"
+#include "Sound/CatrunSfx.h"
 #include "CatrunMarkSubsystem.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
 #include "LevelFlow/CatrunEndingDirector.h"
@@ -308,6 +309,7 @@ float ACatrunArmor::AnimationLength(const UAnimationAsset* Anim) const
 
 void ACatrunArmor::PlayAnimation(UAnimationAsset* Anim, bool bLoop, float Rate)
 {
+	AudioAnimRate = Rate;
 	AnimationRequested(Anim, bLoop, Rate);
 	if (!bUseBlueprintAnimation && Anim && GetMesh())
 	{
@@ -348,6 +350,7 @@ void ACatrunArmor::SetAction(EArmorAction NewAction)
 	Action = NewAction;
 	ActionTime = 0.f;
 	ActionDuration = 0.f;
+	AudioPrevActionTime = 0.f;
 
 	switch (NewAction)
 	{
@@ -765,10 +768,53 @@ void ACatrunArmor::Tick(float DeltaSeconds)
 	case EArmorAction::Looking:			TickLooking(DeltaSeconds);		break;
 	case EArmorAction::Catching:		TickCatching(DeltaSeconds);		break;
 	}
+	UpdateAnimationAudio();
 	UpdateMarkFollowing(DeltaSeconds);
 	UpdateDetection();
 	DrawDebug();
 	UpdateActionLabel();
+}
+
+namespace
+{
+	/** True when the clip clock went past Time (+ any whole number of Cycles when Cycle > 0) this frame. */
+	bool CrossedCue(float Prev, float Now, float Time, float Cycle)
+	{
+		if (Cycle <= 0.f) return Prev < Time && Now >= Time;
+		return FMath::FloorToFloat((Now - Time) / Cycle) > FMath::FloorToFloat((Prev - Time) / Cycle);
+	}
+}
+
+void ACatrunArmor::UpdateAnimationAudio()
+{
+	// Footsteps on the run / walk clip's foot contacts, clanks on the react / look / turn clips' settles.
+	// The clip clock is ActionTime x play rate (actions restart their clip and ActionTime together).
+	const float PrevTime = ActionTime < AudioPrevActionTime ? 0.f : AudioPrevActionTime; // restarted this frame
+	AudioPrevActionTime = ActionTime;
+	const float Rate = FMath::Max(AudioAnimRate, .01f);
+	const float Prev = PrevTime * Rate, Now = ActionTime * Rate;
+	if (Now <= Prev) return;
+	const UCatrunSfxSettings* Sfx = GetDefault<UCatrunSfxSettings>();
+	const FVector Feet = GetActorLocation() - FVector(0, 0, GetSimpleCollisionHalfHeight());
+
+	const bool bMoving = Action == EArmorAction::Walking || (Action == EArmorAction::OpeningDoor && DoorStep == EDoorStep::Approach);
+	if (bMoving)
+	{
+		const bool bWalk = bReturningToPost && WalkAnim;
+		const TArray<float>& Steps = bWalk ? Sfx->ArmorWalkStepTimes : Sfx->ArmorRunStepTimes;
+		const float Cycle = bWalk ? Sfx->ArmorWalkCycle : Sfx->ArmorRunCycle;
+		for (const float Step : Steps)
+			if (CrossedCue(Prev, Now, Step, Cycle))
+				UCatrunSfxLibrary::PlaySfx(this, bWalk ? ECatrunSfx::ArmorFootstepLight : ECatrunSfx::ArmorFootstepHeavy, Feet);
+		return;
+	}
+	const TArray<FCatrunAnimSoundCue>* Cues = nullptr;
+	if (Action == EArmorAction::Reacting || Action == EArmorAction::Looking) Cues = &Sfx->ArmorReactCues;
+	else if (Action == EArmorAction::Turning) Cues = &Sfx->ArmorTurnCues;
+	if (!Cues) return;
+	for (const FCatrunAnimSoundCue& Cue : *Cues)
+		if (CrossedCue(Prev, Now, Cue.Time, 0.f))
+			UCatrunSfxLibrary::PlaySfx(this, Cue.Sound, (Cue.Sound == ECatrunSfx::ArmorMove || Cue.Sound == ECatrunSfx::ArmorTurn) ? GetActorLocation() : Feet, Cue.Volume);
 }
 
 void ACatrunArmor::SetFollowingMark(bool bFollow)

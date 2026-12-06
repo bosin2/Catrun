@@ -84,6 +84,10 @@ private:
 	FRotator CameraFromRotation = FRotator::ZeroRotator;
 	float FramingFromYaw = 0.f, FramingTargetYaw = 0.f;
 	float Elapsed = 0.f, PickupElapsed = 0.f, GrabElapsed = 0.f, FadeElapsed = 0.f, PickupDuration = 0.f;
+	/** The grab sound played this session (timed to the pick-up clip, or at the grab notify if that comes first). */
+	bool bGrabSoundPlayed = false;
+	float LastPickupClipTime = -1.f; // crouch/lift cues already played up to this clip time
+	void PlayGrabSound(float StartInto = 0.f);
 	uint8 MovementMode = 0, CustomMode = 0;
 	bool bAbortPreparation = false;
 	bool bBeginningCapture = false, bCleaningUp = false, bEndingPlay = false;

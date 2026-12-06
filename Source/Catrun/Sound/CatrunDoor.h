@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "CatrunDoor.generated.h"
 
+class UAudioComponent;
 class UBoxComponent;
 class UStaticMeshComponent;
 namespace CatrunArmorPath { struct FDoorLane; }
@@ -89,6 +90,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Door", meta = (ClampMin = "0.01"))
 	float OpenDuration = 2.7f;
 
+	// The opening creak starts once the leaf has turned this many degrees (and is swinging). Larger = later.
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Door|Sound", meta = (ClampMin = "0.0", ClampMax = "45.0"))
+	float CreakStartAngle = 8.f;
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -107,8 +112,22 @@ private:
 	// Puts the hinge on the left or the right edge of the doorway. The closed door looks the same.
 	void SetHingeOnRight(bool bOnRight);
 	void ApplyLeafAngle(float Angle);
+	// The creak follows the leaf: it starts when the leaf really starts to swing (the armor's hand pulls it),
+	// gets louder and higher while it swings fast, and fades out when the leaf stops.
+	void UpdateCreak(float DeltaSeconds);
 
 	bool bIsOpen = false;
+
+	bool bCreakArmed = false;		// opened, the creak waits for the leaf to move
+	FVector CreakLocation = FVector::ZeroVector;
+	float CreakEarshot = 0.f;
+	float CreakBaseVolume = 1.f;
+	float CreakBasePitch = 1.f;
+	float CreakMotion = 0.f;		// degrees turned since the last tick
+	float CreakLevel = 0.f;			// smoothed leaf speed relative to the timed opening speed
+	float CreakStill = 0.f;			// seconds the leaf has not moved while the creak plays
+	float CreakPeak = 0.f;			// loudest volume multiplier this opening (logged)
+	TWeakObjectPtr<UAudioComponent> Creak;
 
 	// Hand-driven opening state.
 	bool bHandDriven = false;

@@ -1,4 +1,5 @@
 #include "CatrunExitTransitionComponent.h"
+#include "Sound/CatrunPortalAudio.h"
 #include "CatrunElevatorTransition.h"
 #include "CatrunLevelFlow.h"
 #include "Interaction/CatrunBasketInteractionComponent.h"
@@ -120,6 +121,7 @@ void UCatrunExitTransitionComponent::ClearAcceptedStage1PortalMark()
     if (!IsCurrentLease(LeaseSerial) || !Exit || !Exit->bUseExitTransition
         || !Exit->ActorHasTag(TEXT("CatrunAuthoredStage1Exit"))) return;
     if (auto* Marks = UCatrunMarkSubsystem::Get(this)) Marks->ClearMark(TEXT("accepted Stage1 portal"));
+    UCatrunPortalAudio::Begin(this, ECatrunPortalScore::Departure);
 }
 
 void UCatrunExitTransitionComponent::RememberOwnedViewTarget(AActor* ViewTarget)

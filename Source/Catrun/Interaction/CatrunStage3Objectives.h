@@ -99,6 +99,8 @@ private:
 	FRotator AlignmentRotation;
 	float AlignmentElapsed = 0.f;
 	bool bClipStarted = false;
+	bool bChainSoundPlayed = false;
+	TWeakObjectPtr<class UAudioComponent> FinalGateLoop;
 	FVector LeftStart, RightStart;
 	float FinalOffset = 0.f;
 	float FinalGateTime = 0.f;

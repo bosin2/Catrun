@@ -1,4 +1,7 @@
 #include "CatrunCapturePresentationComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
+#include "Sound/CatrunSfx.h"
 #include "CatrunMarkSubsystem.h"
 #include "CatrunArmor.h"
 #include "Interaction/CatrunBasketInteractionComponent.h"
@@ -91,6 +94,8 @@ bool UCatrunCapturePresentationComponent::BeginCapture(APawn* InCat, const UCatr
 	Settings = InSettings;
 	++SessionId;
 	Elapsed = PickupElapsed = GrabElapsed = FadeElapsed = 0.f;
+	bGrabSoundPlayed = false;
+	LastPickupClipTime = -1.f;
 	OriginalTransform = InCat->GetActorTransform();
 	bCollision = InCat->GetActorEnableCollision();
 	// Acquisition is already reserved; only now end door/turn presentation and snapshot stable idle.
@@ -291,9 +296,20 @@ FVector UCatrunCapturePresentationComponent::HandsLocation() const
 	return Armor->GetActorLocation() + Armor->GetActorForwardVector()*35.f + FVector(0,0,40.f);
 }
 
+void UCatrunCapturePresentationComponent::PlayGrabSound(float StartInto)
+{
+	bGrabSoundPlayed = true;
+	if (!Cat.IsValid() || !UCatrunSfxLibrary::CanPlay(this)) return;
+	float Volume = 1.f, Pitch = 1.f;
+	if (USoundBase* Sound = UCatrunSfxLibrary::PickSound(ECatrunSfx::ArmorGrab, Volume, Pitch))
+		UGameplayStatics::PlaySoundAtLocation(this, Sound, Cat->GetActorLocation(), Volume, Pitch, StartInto);
+}
+
 bool UCatrunCapturePresentationComponent::NotifyGrab(int32 InSessionId)
 {
 	if (!IsCurrentSession(InSessionId, ECatrunCapturePhase::Pickup)) return false;
+	// A grab earlier than the clip timing: play now, from just before the sound's peak.
+	if (!bGrabSoundPlayed) PlayGrabSound(FMath::Max(0.f, GetDefault<UCatrunSfxSettings>()->ArmorGrabPeak - .06f));
 	GrabFrom = Cat->GetActorLocation();
 	GrabRotation = Cat->GetActorRotation();
 	GrabElapsed = 0.f;
@@ -358,6 +374,16 @@ void UCatrunCapturePresentationComponent::TickComponent(float DeltaTime, ELevelT
 	if (Phase == ECatrunCapturePhase::Pickup || Phase == ECatrunCapturePhase::Holding)
 	{
 		PickupElapsed += DeltaTime;
+		// Grab sound peaks when the hands close on the cat in the pick-up clip.
+		const UCatrunSfxSettings* Sfx = GetDefault<UCatrunSfxSettings>();
+		const float ClipTime = PickupElapsed * FMath::Max(.1f, PickupPlayRate);
+		if (!bGrabSoundPlayed && ClipTime >= Sfx->ArmorGrabAnimTime - Sfx->ArmorGrabPeak)
+			PlayGrabSound();
+		// The body bending down and standing back up with the cat.
+		for (const FCatrunAnimSoundCue& Cue : Sfx->ArmorPickupCues)
+			if (Cue.Time > LastPickupClipTime && Cue.Time <= ClipTime)
+				UCatrunSfxLibrary::PlaySfx(this, Cue.Sound, Armor->GetActorLocation() + FVector(0.f, 0.f, 60.f), Cue.Volume);
+		LastPickupClipTime = ClipTime;
 		// BP notifies are authoritative when present; bounded fallback prevents missing notifies softlocking.
 		const float GrabDeadline = FMath::Min(Settings->CatchGrabLatestTime / FMath::Max(.1f, PickupPlayRate), PickupDuration * .8f);
 		if (Phase == ECatrunCapturePhase::Pickup && (PickupElapsed >= GrabDeadline || (!bUseBlueprintPresentation && FVector::Dist(HandsLocation(), Cat->GetActorLocation()) <= Settings->CatchGrabDistance)))

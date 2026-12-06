@@ -106,6 +106,12 @@ public:
 	TObjectPtr<UCatrunStatuePuzzleSettings> Settings;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Puzzle")
 	TArray<FCatrunStatuePuzzleLink> Links;
+	// Effect-sound loops (statue scrape while it moves, portcullis while it lowers), one per link.
+	TArray<TWeakObjectPtr<class UAudioComponent>> PushLoops, GateLoops;
+	TArray<TOptional<FVector>> StatueLocations;
+	TArray<float> PushQuiet, GateQuiet;
+	TArray<bool> GateMovedThisFrame;
+	void UpdateLoopAudio(float DeltaSeconds);
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Puzzle") TObjectPtr<UCatrunPuzzleRevealComponent> Reveal;
 	/** Revision changes on reset; callbacks must retain it to reject stale presentation. */
 	UPROPERTY(BlueprintAssignable, Category="Puzzle") FCatrunStatueEvent OnPuzzleEvent;

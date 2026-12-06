@@ -1,4 +1,5 @@
 #include "CatrunMarkSubsystem.h"
+#include "Sound/CatrunSfx.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
 
 #include "Catrun.h"
@@ -135,6 +136,7 @@ void UCatrunMarkSubsystem::ApplyMark(APawn& Cat)
 	bMarked = true;
 	FollowTimer = 0.f;
 	CreateVisual(Cat);
+	UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::MarkApply, Cat.GetActorLocation());
 	UE_LOG(LogCatrunSound, Log, TEXT("The cat is marked."));
 }
 
@@ -166,6 +168,7 @@ void UCatrunMarkSubsystem::Tick(float DeltaTime)
 	// Hideout entry counts from the first moment of the get-in animation.
 	if (CatrunCat::IsSafeFromCatch(Cat))
 	{
+		if (bMarked) UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::MarkRemove, Cat->GetActorLocation());
 		ClearMark(TEXT("the cat is in a hideout"));
 		return;
 	}

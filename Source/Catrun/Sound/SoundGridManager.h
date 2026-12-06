@@ -74,6 +74,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Sound")
 	bool HasGrid() const { return Grid.IsValid(); }
 
+	/** Open-path distance in cm from ListenerLocation to Location over the grid (walls, closed doors and blockers
+	 *  cut it, as for gameplay sound). For effect-sound earshot only: never touches the latest emission's fields.
+	 *  -1 = no grid / off the grid; MAX_flt = no path within MaxDistance. Cached per listener cell for 0.25 s. */
+	float GetListenerPathDistance(const FVector& ListenerLocation, const FVector& Location, float MaxDistance) const;
+
 	// Actor tag for furniture that fills its floor area up to head height (the Stage2 bookshelves).
 	// Sound goes around it like around a wall. ObstacleTag alone never blocks sound.
 	// The shape must be at least one grid cell thick.
@@ -178,6 +183,10 @@ private:
 
 	// Number of closed doors and sound-blocking furniture covering each cell. > 0 blocks sound.
 	TArray<uint8> ClosedGateCells;
+	mutable TArray<float> ListenerField;
+	mutable int32 ListenerFieldCell = INDEX_NONE;
+	mutable float ListenerFieldBudget = 0.f;
+	mutable double ListenerFieldTime = -1.0;
 	// 1 = covered by furniture with SoundBlockerTag. The armor path does not use this.
 	TArray<uint8> SoundBlockerCells;
 	TMap<TWeakObjectPtr<ACatrunDoor>, TArray<int32>> DoorCells;

@@ -1,4 +1,6 @@
 #include "CatrunStatuePuzzle.h"
+#include "Components/AudioComponent.h"
+#include "Sound/CatrunSfx.h"
 #include "Settings/CatrunInputBindings.h"
 #include "CatrunPuzzleRevealComponent.h"
 #include "CatrunPuzzleSuspension.h"
@@ -104,6 +106,39 @@ void ACatrunStatuePuzzle::Tick(float DeltaSeconds)
 		MoveStatue(Link,Direction*Distance,nullptr);
 	}
 	UpdatePlatesAndGates(DeltaSeconds);
+	UpdateLoopAudio(DeltaSeconds);
+}
+void ACatrunStatuePuzzle::UpdateLoopAudio(float DeltaSeconds)
+{
+	const int32 Num=Links.Num();
+	PushLoops.SetNum(Num); GateLoops.SetNum(Num); StatueLocations.SetNum(Num);
+	PushQuiet.SetNum(Num); GateQuiet.SetNum(Num); GateMovedThisFrame.SetNum(Num);
+	for (int32 Index=0; Index<Num; ++Index)
+	{
+		const auto& Link=Links[Index];
+		// Statue scrape: plays while the statue really slides (teleports and resets do not count).
+		bool bPushMoving=false;
+		if (IsValid(Link.Statue))
+		{
+			const FVector Here=Link.Statue->GetActorLocation();
+			if (StatueLocations[Index].IsSet())
+			{
+				const float Moved=FVector::Dist2D(Here,StatueLocations[Index].GetValue());
+				bPushMoving=Moved>.05f && Moved<30.f;
+			}
+			StatueLocations[Index]=Here;
+		}
+		PushQuiet[Index]=bPushMoving ? 0.f : PushQuiet[Index]+DeltaSeconds;
+		if (bPushMoving && !PushLoops[Index].IsValid() && IsValid(Link.Statue))
+			PushLoops[Index]=UCatrunSfxLibrary::StartLoop(ECatrunSfx::StatuePushLoop,Link.Statue->GetRootComponent());
+		else if (PushQuiet[Index]>.12f && PushLoops[Index].IsValid()) UCatrunSfxLibrary::StopLoop(PushLoops[Index]);
+		// Portcullis: plays while the gate moves.
+		GateQuiet[Index]=GateMovedThisFrame[Index] ? 0.f : GateQuiet[Index]+DeltaSeconds;
+		if (GateMovedThisFrame[Index] && !GateLoops[Index].IsValid() && IsValid(Link.Gate))
+			GateLoops[Index]=UCatrunSfxLibrary::StartLoop(ECatrunSfx::PortcullisLowerLoop,Link.Gate->GetRootComponent());
+		else if (GateQuiet[Index]>.12f && GateLoops[Index].IsValid()) UCatrunSfxLibrary::StopLoop(GateLoops[Index]);
+		GateMovedThisFrame[Index]=false;
+	}
 }
 float ACatrunStatuePuzzle::IntegratePushSpeed(float& Speed, float Target, float Acceleration, float DeltaSeconds)
 {
@@ -253,6 +288,7 @@ bool ACatrunStatuePuzzle::TrySeat(int32 Index)
 	Link.bRevealPending=true;
 	Link.bSeating=false;
 	Link.Plate->SetActorLocation(Link.InitialPlate-FVector(0,0,Settings->PlateTravel),false);
+	UCatrunSfxLibrary::PlaySfx(this,ECatrunSfx::StatueLock,Link.SeatLocation);
 	NotifyObstaclesChanged();
 	OnPlateChanged(Link.PuzzleId,true);
 	if (!IsValid(this) || !IsValid(Link.Statue) || !IsValid(Link.Plate) || !IsValid(Link.Gate) || Link.Revision!=Revision || !Link.bPressed) return false;
@@ -314,11 +350,14 @@ void ACatrunStatuePuzzle::UpdatePlatesAndGates(float DeltaSeconds)
 		{
 			Link.GateOffset=Offset;
 			Link.Gate->SetActorLocation(Link.InitialGate+FVector(0,0,Offset),false);
+			if (GateMovedThisFrame.IsValidIndex(Index)) GateMovedThisFrame[Index]=true;
 			Changed=true;
 		}
 		if (Link.bPressed && !Link.bCompleted && FMath::IsNearlyEqual(Link.GateOffset,-Link.RequiredGateTravel))
 		{
 			Link.bCompleted=true;
+			if (GateLoops.IsValidIndex(Index)) UCatrunSfxLibrary::StopLoop(GateLoops[Index]);
+			UCatrunSfxLibrary::PlaySfx(this,ECatrunSfx::PortcullisStop,Link.Gate->GetActorLocation());
 			if (Broadcast(Index,ECatrunStatueEvent::Completed,Revision) && Link.bCompleted)
 				Reveal->GateOpened(Link.PuzzleId);
 		}

@@ -1,4 +1,5 @@
 #include "CatrunLevelFlow.h"
+#include "Sound/CatrunPortalAudio.h"
 #include "CatrunPlayHUD.h"
 #include "CatrunEndingDirector.h"
 #include "CatrunProgressSave.h"
@@ -1413,6 +1414,7 @@ bool UCatrunLevelFlowSubsystem::ClaimArrivalTitleGate(UCatrunExitTransitionCompo
     if (GetWorld() != Owner.GetWorld() || !IsStage2PortalArrival() || bArrivalTitleReleased) return false;
     if (ArrivalTitleOwner.IsValid()) return ArrivalTitleOwner.Get() == &Owner;
     ArrivalTitleOwner = &Owner;
+    UCatrunPortalAudio::Begin(this, ECatrunPortalScore::Arrival);
     return true;
 }
 

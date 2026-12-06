@@ -1,4 +1,6 @@
 #include "CatrunStage3Objectives.h"
+#include "Components/AudioComponent.h"
+#include "Sound/CatrunSfx.h"
 #include "CatrunStatuePuzzle.h"
 #include "CatrunBasketInteractionComponent.h"
 #include "CatrunPuzzleSuspension.h"
@@ -152,6 +154,7 @@ void ACatrunStage3Objectives::CommitRelease(int32 Index)
 	if (D.bReleased) return;
 	D.bReleased = true;
 	if (D.LockBolt) D.LockBolt->AddActorWorldOffset(D.LockBolt->GetActorRotation().RotateVector(FVector(0,0,16)));
+	UCatrunSfxLibrary::PlaySfx(this,ECatrunSfx::LockRelease,D.LockBolt ? D.LockBolt->GetActorLocation() : D.Ring->GetActorLocation());
 	if (auto* Grid = ASoundGridManager::Get(this))
 	{
 		FCatrunSoundEvent Event;
@@ -193,12 +196,17 @@ void ACatrunStage3Objectives::UpdateInteraction(float DeltaSeconds)
 		FHitResult Hit; Cat->SetActorLocation(FMath::Lerp(AlignmentStart,AlignmentTarget,FMath::SmoothStep(0.f,1.f,T)),true,&Hit);
 		if (Hit.bBlockingHit) { FinishInteraction(true); return; }
 		Cat->SetActorRotation(AlignmentRotation);
-		if (T>=1.f) { Cat->GetMesh()->PlayAnimation(ReleaseAnimation,false); bClipStarted=true; }
+		if (T>=1.f) { Cat->GetMesh()->PlayAnimation(ReleaseAnimation,false); bClipStarted=true; bChainSoundPlayed=false; }
 		return;
 	}
 	auto* Single=Cat->GetMesh()->GetSingleNodeInstance();
 	if (!Single || Single->GetCurrentAsset()!=ReleaseAnimation) { FinishInteraction(true); return; }
 	const float Time=Single->GetCurrentTime();
+	if (Time>=GetDefault<UCatrunSfxSettings>()->ChainPullAnimTime && !bChainSoundPlayed)
+	{
+		bChainSoundPlayed=true; // links rattle from the moment the mouth takes the ring; the heaviest clank lands as the pin comes out
+		UCatrunSfxLibrary::PlaySfx(this,ECatrunSfx::ChainPull,D.Ring->GetActorLocation());
+	}
 	if (Time>=24.f/30.f)
 	{
 		const float Frame=FMath::Clamp(Time*30.f,24.f,48.f);
@@ -360,13 +368,29 @@ void ACatrunStage3Objectives::AdvanceFinalGate(float DeltaSeconds)
 		|| FinalLeafLeft->HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed)
 		|| FinalLeafRight->HasAnyFlags(RF_BeginDestroyed | RF_FinishDestroyed)) { SetActorTickEnabled(false); return; }
 	const bool bWasOpen = FinalGateTime>=FinalGateDuration;
+	const float PreviousGateTime = FinalGateTime;
 	FinalGateTime=FMath::Min(FinalGateTime+FMath::Max(0.f,DeltaSeconds),FinalGateDuration);
+	if (PreviousGateTime<=FinalGateHold && FinalGateTime>FinalGateHold && FinalGateTime<FinalGateDuration && !FinalGateLoop.IsValid())
+		FinalGateLoop=UCatrunSfxLibrary::StartLoopAt(this,ECatrunSfx::FinalGateLoop,(LeftStart+RightStart)*.5);
 	if (FinalGateTime>=FinalGateDuration-1e-4f) FinalGateTime=FinalGateDuration;
 	FinalOffset=FinalGateOffsetAt(FinalGateTime);
 	FinalLeafLeft->SetActorLocation(LeftStart-FVector(FinalOffset,0,0));
 	FinalLeafRight->SetActorLocation(RightStart+FVector(FinalOffset,0,0));
+	if (UAudioComponent* Loop=FinalGateLoop.Get(); Loop && FinalGateTime<FinalGateDuration)
+	{
+		// Rumble follows the leaves' speed (still unlatch beat, ease-in-out slide, slow into the stops).
+		const float Span=FMath::Max(FinalGateDuration-FinalGateHold,.01f);
+		const float Speed=(FinalGateOffsetAt(FinalGateTime+.02f)-FinalGateOffsetAt(FinalGateTime-.02f))/.04f;
+		const float MaxSpeed=2.6f*FinalGateTravel/Span;
+		Loop->AdjustVolume(.05f,.35f+.65f*FMath::Clamp(Speed/FMath::Max(MaxSpeed,1.f),0.f,1.f));
+	}
 	if (FinalGateTime<FinalGateDuration) return;
-	if (!bWasOpen) StopGateMotionShake(); // the leaves stopped: so does the rumble (impact shake is separate)
+	if (!bWasOpen)
+	{
+		StopGateMotionShake(); // the leaves stopped: so does the rumble (impact shake is separate)
+		UCatrunSfxLibrary::StopLoop(FinalGateLoop);
+		UCatrunSfxLibrary::PlaySfx(this,ECatrunSfx::FinalGateStop,(LeftStart+RightStart)*.5);
+	}
 	if (IsFinalRevealOpening())
 	{
 		// Hold the camera on the open gate, then hand it back to the cat (eased return).

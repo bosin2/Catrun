@@ -1,4 +1,5 @@
 #include "CatrunCatStateComponent.h"
+#include "Sound/CatrunSfx.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -171,6 +172,9 @@ void UCatrunCatStateComponent::UpdateFootsteps(float DeltaTime)
 
 void UCatrunCatStateComponent::EmitFootstep(bool bRunning)
 {
+	if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
+		UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::CatFootstep,
+			Character->GetActorLocation() - FVector(0, 0, Character->GetSimpleCollisionHalfHeight()), bRunning ? 1.f : .75f);
 	ASoundGridManager* Manager = ASoundGridManager::Get(this);
 	if (!Manager || !GetOwner())
 	{

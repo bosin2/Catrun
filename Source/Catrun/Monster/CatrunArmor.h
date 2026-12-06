@@ -382,6 +382,10 @@ private:
 
 	// Stuck detection while walking (see TickWalking).
 	float StuckTimer = 0.f;
+	/** Footsteps and plate clanks follow the playing clip's clock (ActionTime x play rate), see UCatrunSfxSettings. */
+	float AudioAnimRate = 1.f;
+	float AudioPrevActionTime = 0.f;
+	void UpdateAnimationAudio();
 	FVector LastWalkLocation = FVector::ZeroVector;
 	float MarkRepathTimer = 0.f;
 	FIntPoint MarkTargetCell = FIntPoint(INT32_MIN, INT32_MIN);	// where the cat was at the last path plan

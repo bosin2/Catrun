@@ -386,6 +386,25 @@ void ASoundGridManager::DeliverPendingSounds()
 	}
 }
 
+float ASoundGridManager::GetListenerPathDistance(const FVector& ListenerLocation, const FVector& Location, float MaxDistance) const
+{
+	if (!HasGrid()) return -1.f;
+	const auto IsCell = [this](int32 C) { return IsSoundCell(C); };
+	const int32 From = Grid.FindNearestCell(ListenerLocation, 3, IsCell);
+	const int32 To = Grid.FindNearestCell(Location, 3, IsCell);
+	if (From == INDEX_NONE || To == INDEX_NONE) return -1.f;
+	const double Now = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	if (From != ListenerFieldCell || MaxDistance != ListenerFieldBudget || Now < ListenerFieldTime || Now - ListenerFieldTime > .25)
+	{
+		RefreshPuzzleObstacles();
+		CatrunSoundPropagation::Run(Grid, ClosedGateCells, From, MaxDistance, ListenerField);
+		ListenerFieldCell = From;
+		ListenerFieldBudget = MaxDistance;
+		ListenerFieldTime = Now;
+	}
+	return ListenerField.IsValidIndex(To) ? ListenerField[To] : -1.f;
+}
+
 float ASoundGridManager::GetRemainingBudgetAt(const FVector& WorldLocation) const
 {
 	if (LastDistance.IsEmpty())

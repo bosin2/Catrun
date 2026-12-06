@@ -1,4 +1,5 @@
 #include "CatrunBasketInteractionComponent.h"
+#include "Sound/CatrunSfx.h"
 #include "Settings/CatrunInputBindings.h"
 #include "UI/CatrunBasketPromptWidget.h"
 #include "CatrunPuzzleSuspension.h"
@@ -295,6 +296,8 @@ void UCatrunBasketInteractionComponent::EnterBasket(ACatrunHideBasket* Basket, c
 		false, nullptr, ETeleportType::TeleportPhysics);
 	Basket->PlayDirectionalCloth(true, Location-Basket->GetHiddenLocation(), AnimationPlayRate);
 	const float Duration = PlayCharacterAnimation(EnterAnimation);
+	// Starts with the enter clip; the entry delay puts the rustle on the drop into the basket.
+	UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::BasketEnter, Basket->GetActorLocation(), 1.f, 1.f, AnimationPlayRate);
 	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this,
 		&UCatrunBasketInteractionComponent::FinishEnter, Duration, false);
 }
@@ -539,6 +542,8 @@ void UCatrunBasketInteractionComponent::ExitBasket()
 	CatOwner->GetMesh()->SetVisibility(true, true);
 	ActiveBasket->PlayDirectionalCloth(false, ExitWorldDirection, AnimationPlayRate);
 	const float Duration = PlayCharacterAnimation(ExitAnimation);
+	// Starts with the exit clip; the entry delay puts the rustle on the jump out (cloth peak ~1 s).
+	UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::BasketExit, ActiveBasket->GetActorLocation(), 1.f, 1.f, AnimationPlayRate);
 	GetWorld()->GetTimerManager().SetTimer(AnimationTimer, this,
 		&UCatrunBasketInteractionComponent::FinishExit, Duration, false);
 }
