@@ -1,5 +1,13 @@
 # Catrun 작업 인계
 
+## 2026-12-07 — MainMenu·Tutorial 침대의 누운 마왕을 최신 마왕으로 교체 (미커밋)
+
+- 옛 `SK_DemonKing_A`(수면 루프) 액터를 삭제하고 `SK_Tutorial_Maou_Sleeping`(새 마왕, `A_Maou_Sleep_Loop` animationscale01판, DeskMaterials 재질)을 배치. 머리가 베개에 얹히도록 옛 위치 + (56,0,3)cm, 머리 쪽 8° 들어 올림. Zzz·베개·카메라·고양이는 그대로.
+- 사용자 지시 "베일 없애, 침대를 뚫잖아": 수면용으로 베일 4종(Veil_Front/Long/Top/Trim)을 뺀 `SleepBed_20261207/SK_Maou_v3_Sleep_NoVeil`(같은 스켈레톤, 원본 `Maou_33_Final.blend`에서 step33과 같은 설정으로 내보냄). 원본 SK_Maou_v3는 그대로. 수면 모션에 표정 키가 없어 눈을 뜨고 있었음 → 이 수면용 메시의 얼굴에 `Fcl_EYE_Close`·`Fcl_EYE_Iris_Hide`·`Fcl_EYE_Highlight_Hide`를 1로 구워 넣음(이 메시는 모프 없음).
+- 사용자 지시 "이불 어색하니 블렌더에서 수정": 옛 이불은 거구 마왕 실루엣이라 새 마왕(무릎 세운 수면 자세)과 안 맞음 → 수면 자세 위에 높이맵으로 다시 덮은 `SleepBed_20261207/SM_Blanket_MaouBed`(어깨 아래 접힘단, 고양이 자리 뭉친 이불 더미, UV는 침구 아틀라스의 원래 이불 섬 안). 맵의 `SM_Tutorial_Blanket` 메시만 교체, 원본 `SM_Blanket_DemonBed_A` 보존.
+- 스크립트: `Scripts/MaouBed20261207/`(bl_noveil → bl_blanket → apply_maou_bed → capture_maou_bed). 소스 `SourceArt/Tutorial/MaouBed20261207/`. 맵 백업·캡처: `Saved/MaouBedSwap20261207/`.
+- `SoundTest_Tutorial`은 옛 마왕 그대로(보조 맵이라 손대지 않음). 실제 PIE 손플레이 확인은 안 함(렌더 캡처로만 확인).
+
 ## 2026-11-26 — 품질점검 후 결함 5건 + 갑옷 문 회귀 수정 (미커밋)
 
 - 수정 전 소스 백업: `Saved/QualityFix20261126/Source_before`, `source_before.patch`. 빌드 로그·자동화 결과도 같은 폴더.

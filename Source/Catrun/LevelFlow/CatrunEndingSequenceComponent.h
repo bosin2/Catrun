@@ -70,6 +70,10 @@ public:
      * Disabled by default for legacy content and lifecycle-only fixtures. */
     UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Ending|Entry") bool bAdaptOutcomePlayer = false;
     UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Ending|Entry") FTransform StayReferenceEntry;
+    /** Maou breathes while she waits for the choice. E1 pauses on its last frame, so this looping clip
+     * (authored from that frame's pose) plays on the actor's mesh during the choice only. Optional. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Ending|Wait") TObjectPtr<AActor> WaitingBreathActor;
+    UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Ending|Wait") TObjectPtr<UAnimSequence> WaitingBreathClip;
     static bool MakeArrivalOrigin(const FTransform& ReferenceEntry, const FTransform& ActualEntry, FTransform& Origin);
     /** BP must bind a content-validated media/epilogue consumer before arming. */
     UPROPERTY(BlueprintAssignable, Category="Ending") FCatrunEpilogueRequested OnEpilogueRequested;
@@ -91,6 +95,7 @@ private:
     bool PrepareOutcomePlayer(ALevelSequenceActor* Actor, FText& Failure);
     bool UpdateOutcomePlayer(const UMovieSceneSequencePlayer& Sequence, FFrameTime Current, FText& Failure);
     void RetirePlayers();
+    void StartWaitingBreath();
     void Fail(const FText& Reason);
     void SequenceUpdated(const UMovieSceneSequencePlayer& Sequence, FFrameTime Current, FFrameTime Previous);
     UFUNCTION() void GateOpening();

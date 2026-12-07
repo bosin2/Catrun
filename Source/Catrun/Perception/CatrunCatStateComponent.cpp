@@ -172,9 +172,15 @@ void UCatrunCatStateComponent::UpdateFootsteps(float DeltaTime)
 
 void UCatrunCatStateComponent::EmitFootstep(bool bRunning)
 {
-	if (const ACharacter* Character = Cast<ACharacter>(GetOwner()))
+	const UWorld* World = GetWorld();
+	const float Now = World ? World->GetTimeSeconds() : 0.f;
+	const ACharacter* Character = Cast<ACharacter>(GetOwner());
+	if (Character && Now - LastStepSoundTime >= GetDefault<UCatrunSfxSettings>()->GameplayStepSoundMinGap)
+	{
+		LastStepSoundTime = Now;
 		UCatrunSfxLibrary::PlaySfx(this, ECatrunSfx::CatFootstep,
 			Character->GetActorLocation() - FVector(0, 0, Character->GetSimpleCollisionHalfHeight()), bRunning ? 1.f : .75f);
+	}
 	ASoundGridManager* Manager = ASoundGridManager::Get(this);
 	if (!Manager || !GetOwner())
 	{

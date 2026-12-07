@@ -1,0 +1,57 @@
+{
+  "status": "Generated art revision; visually inspected; game integration not performed",
+  "tool": "Built-in image_gen.imagegen",
+  "direction": "Fine absorbed warm-brown ink, reduced outline weight, shared parchment, original game cat reference",
+  "cat_reference": "GameCat_reference.png",
+  "identity_validation": "Qualitative comparison to same actual model reference. Not an exact geometry render; generated pose-dependent deviations may remain.",
+  "images": [
+    {
+      "file": "Opening/OP_00_HallPaint.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "2590fa352ce0bd49616b8a65b74994c6a820b489815efd1261e16fef0ec86a8d"
+    },
+    {
+      "file": "Opening/OP_01_Window.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "890f8315b8f6d2812960b489336a16535ab3d7f3c3826683bee44a0740b8080c"
+    },
+    {
+      "file": "Opening/OP_02_Caught.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "3f1c184360c7943c4e4c216ce42f5911343177f3bf7fc5b2d3fdc3726e267f2e"
+    },
+    {
+      "file": "Opening/OP_03_Command.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e8997b6425d57e664b65140864687b697fe168bc48c02d24dc7d049a462cb53e"
+    },
+    {
+      "file": "Opening/OP_04a_Bell.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b8cfb10bda0e2883640573b3dba7a02ca5e56e80e282f061cf5b6c55f2112131"
+    },
+    {
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "09b1869824cd8aef67a2e031dd6a10cd47a5d1bfef0318e05a423513847ceeaf"
+    },
+    {
+      "file": "Opening/OP_05_WindowNight.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "345a9473d17879f22f240a36a15b4e2bddea6e5be1c0da3b6db3667b86ad2bca"
+    },
+    {
+      "file": "Opening/OP_06_Sleep.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "20dc2bbdd4e4e728226a40ce5185a2915e390e4788d06e2e1efe041fcb595f38"
+    }
+  ]
+}

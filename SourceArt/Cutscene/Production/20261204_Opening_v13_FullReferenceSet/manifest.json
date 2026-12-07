@@ -1,0 +1,87 @@
+{
+  "scope": "Opening eight illustration images",
+  "game_integrated": false,
+  "reference_redraw_not_exact_model_projection": true,
+  "files": [
+    {
+      "id": "OP_00_HallPaint",
+      "file": "Opening/OP_00_HallPaint.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "6bd92a8be815cd6e812a358c2fd4f3a6f47a8d2f0e8c347849d70b7aa4d5808f",
+      "method": "User selected reference reused unchanged"
+    },
+    {
+      "id": "OP_01_Window",
+      "file": "Opening/OP_01_Window.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "fc1e500ffdf98d9ef582a1045df60d285ac1dcf755f8ebf2ac997fe507737b79",
+      "method": "Built-in image_gen reference edit"
+    },
+    {
+      "id": "OP_02_Caught",
+      "file": "Opening/OP_02_Caught.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "d4d8ed10d41ec34a163e607ce99a2f89d32e65706776526ef8bb70aa178895c7",
+      "method": "Previous corrected illustration reused unchanged"
+    },
+    {
+      "id": "OP_03_Command",
+      "file": "Opening/OP_03_Command.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b6ebda476b119304cb178da911c6d637a5cce0fda752c1ce1f7ba1fbd1618646",
+      "method": "Built-in image_gen reference edit"
+    },
+    {
+      "id": "OP_04a_Bell",
+      "file": "Opening/OP_04a_Bell.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "9d84775fdfb7c54d39ae663ab64855a1ae402020eaa149ab4de0c799f752e955",
+      "method": "Built-in image_gen reference edit"
+    },
+    {
+      "id": "OP_04b_HeadsTurn",
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ce9ee8941d1e76becdd1206e8b2485ec983614dc6640388766fa25d4a9156241",
+      "method": "Built-in image_gen reference edit"
+    },
+    {
+      "id": "OP_05_WindowNight",
+      "file": "Opening/OP_05_WindowNight.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a8d9652249e5f664f39b916f61c5686ab81861cbb97a132b3f8228612392c2f1",
+      "method": "Built-in image_gen reference edit"
+    },
+    {
+      "id": "OP_06_Sleep",
+      "file": "Opening/OP_06_Sleep.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "bb3545171e556b44ba5267b1eab6196b7d4cd2bb1aab2b0e55424fe56dfb26ae",
+      "method": "Built-in image_gen reference edit"
+    }
+  ]
+}

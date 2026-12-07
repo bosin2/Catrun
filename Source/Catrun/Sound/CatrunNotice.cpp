@@ -70,6 +70,13 @@ void UCatrunNoticeWidget::SetNoticeText(const FText& Text)
 	}
 }
 
+void UCatrunNoticeWidget::SetPlain(bool bPlain)
+{
+	if (!Plate) return;
+	Plate->SetBrushColor(bPlain ? FLinearColor::Transparent : FLinearColor::White);
+	Plate->SetPadding(bPlain ? FMargin(0.f) : FMargin(26.f, 19.f, 26.f, 0.f));
+}
+
 void UCatrunNoticeWidget::NativeTick(const FGeometry& Geometry, float DeltaSeconds)
 {
 	Super::NativeTick(Geometry, DeltaSeconds);
@@ -165,6 +172,7 @@ void UCatrunNoticeSubsystem::ShowNotice(const FText& Text, float Duration, ECatr
 	}
 	const float NoticeDuration = FMath::Max(Duration, 0.1f);
 	bStageTimeoutNotice = Policy == ECatrunNoticePolicy::StageTimeout;
+	Widget->SetPlain(false);
 	Widget->SetNoticeText(Text);
 	Widget->SetNoticePolicy(Policy, NoticeDuration);
 	Widget->SetVisibility(ESlateVisibility::HitTestInvisible);
@@ -177,6 +185,12 @@ void UCatrunNoticeSubsystem::ShowNotice(const FText& Text, float Duration, ECatr
 	{
 		World->GetTimerManager().SetTimer(HideTimer, this, &UCatrunNoticeSubsystem::HideNotice, NoticeDuration, false);
 	}
+}
+
+void UCatrunNoticeSubsystem::ShowKeyHint(const FKey& Key, float Duration)
+{
+	ShowNotice(Key.GetDisplayName(), Duration);
+	if (Widget && !bStageTimeoutNotice) Widget->SetPlain(true);
 }
 
 void UCatrunNoticeSubsystem::ClearStageTimeoutNotice()

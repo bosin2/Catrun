@@ -1,0 +1,82 @@
+{
+  "status": "GENERATED_VISUALLY_INSPECTED_NOT_GAME_INTEGRATED",
+  "tool": "image_gen.imagegen built-in edit",
+  "supersedes": "20261204_Opening_v4, rejected for black ink and hard outlines",
+  "style": "Warm faded sepia brown ink; low-contrast thinner softened lines and transparent brown washes on shared buff papyrus",
+  "images": [
+    {
+      "id": "OP_00_HallPaint",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_00_HallPaint.png",
+      "dimensions": [
+        1670,
+        941
+      ],
+      "sha256": "4cce81259aad79be025242c441a272819e13623f1a83a1e272a3450f2c0138f4"
+    },
+    {
+      "id": "OP_01_Window",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_01_Window.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "7530a16bb2b69b7a725f709391970b07610264c5cc1bc15b6a1ad6e2c76b2758"
+    },
+    {
+      "id": "OP_02_Caught",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_02_Caught.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "43f9d8ad6eb41a0843482fc5f7267b18d5ec1256fee1174d225485eb9ab78ceb"
+    },
+    {
+      "id": "OP_03_Command",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_03_Command.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a63419e0df85cf513019c66cb1b8d6e31c544f7c8accd9eaec89108c73c93e69"
+    },
+    {
+      "id": "OP_04a_Bell",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_04a_Bell.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a7d0b0f67404fe924d725647afabe55f501f8606206f865a5194699b55dfec10"
+    },
+    {
+      "id": "OP_04b_HeadsTurn",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_04b_HeadsTurn.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "1376432bfc9cb36140eaf9a8b0d140579975978407e81546b9eab82bd8fbf5b6"
+    },
+    {
+      "id": "OP_05_WindowNight",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_05_WindowNight.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "5abceeb9a7828a0d0b6c38fdb0c9d6af875158c8129a5bdbbc4667c1bbb2bb4d"
+    },
+    {
+      "id": "OP_06_Sleep",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v5_Sepia\\Opening\\OP_06_Sleep.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a2e21c3422df51b2f393cd77720891fe5c209859277b2171b6ed271a512732b2"
+    }
+  ],
+  "visual_review": "All8 outputs viewed. Maou original design retained, no full-character blur. Story/bell continuity and OP06 layout retained. No runtime or user artistic approval claimed.",
+  "prompts": "prompts.json"
+}

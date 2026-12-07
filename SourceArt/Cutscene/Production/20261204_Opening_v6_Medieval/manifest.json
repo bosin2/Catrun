@@ -1,0 +1,62 @@
+{
+  "status": "Generated candidate; visually inspected; NOT game integrated or user approved",
+  "tool": "image_gen.imagegen",
+  "direction": "Readable warm umber ink; shared medieval European manuscript/woodcut language; shared papyrus; game-model cat reference",
+  "supersedes": "v5 pale sepia and v4 black ink; older black-only/anime instructions overridden by latest user request",
+  "cat_reference": "SourceArt/BlackCat/SitSleep20261125/Previews/SeatedLowPoly.png",
+  "limitations": [
+    "Generative redraw: reference-based visual consistency, not identical geometry or pixel registration",
+    "Camera landmarks retained qualitatively; final MainMenu transition needs integration check",
+    "Native generated dimensions retained without pixel editing"
+  ],
+  "images": [
+    {
+      "file": "Opening/OP_00_HallPaint.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "78738b06c5758b0b2f2624890438fa457ac92c01a58155e14ccfc9fa55a1b8ee"
+    },
+    {
+      "file": "Opening/OP_01_Window.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "98c1de8f42540d3fc6879f46f067923125ff874cc9aa4aed4d607ea4be701b39"
+    },
+    {
+      "file": "Opening/OP_02_Caught.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "bb7183524ab9fc97ba3f60b377b3aaa96669bb3ffc64fd72a2628d1a69053b6c"
+    },
+    {
+      "file": "Opening/OP_03_Command.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6e11c4f079b0759b57ea569d2823478f0a658cf7164a1c1df6562132dcb1d0b0"
+    },
+    {
+      "file": "Opening/OP_04a_Bell.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "999377b7ae65c8c55d519f952662b536fa175b9b0c9d4e446e87b4497b20832e"
+    },
+    {
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "824449e77fbc96a519ea1c5ca00eb921e00c50900578e9ed8b079856070da093"
+    },
+    {
+      "file": "Opening/OP_05_WindowNight.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6bab571caf85ecf2ea0c543024a9ec5f360587eb94031f84297d65bfb3217463"
+    },
+    {
+      "file": "Opening/OP_06_Sleep.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "bc8e30da2c167cacb13ad0e69ba6c0ce173c4021c9912bd12dbd03f70f59f496"
+    }
+  ]
+}

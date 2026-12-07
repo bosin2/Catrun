@@ -124,6 +124,21 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category="Sfx")
 	TMap<ECatrunSfx, FCatrunSfxEntry> Entries;
 
+	/** Cinematic paw steps (UCatrunCinematicFootsteps): only the front paws make a sound — a cat's hind paw lands
+	 *  in the front paw's print, so four sounds per stride read as too busy (user, 2026-12-07). */
+	UPROPERTY(Config, EditAnywhere, Category="Cat Steps")
+	bool bCinematicFrontPawsOnly = true;
+	/** Shortest gap between two cinematic steps of one cat at normal speed (stretched in slow motion). */
+	UPROPERTY(Config, EditAnywhere, Category="Cat Steps", meta=(ClampMin="0", Units="Seconds"))
+	float CinematicStepMinGap = .32f;
+	UPROPERTY(Config, EditAnywhere, Category="Cat Steps", meta=(ClampMin="0"))
+	float CinematicStepVolume = .7f;
+	/** Gameplay: a step SOUND is skipped when the last one was less than this ago (armor hearing still gets every
+	 *  step). 0 = every step (walk 0.5 s, run 0.3 s, from DA_SoundSettings). 0.55 halves both: walk ~1 s, run 0.6 s
+	 *  (user: steps too frequent, 2026-12-07). */
+	UPROPERTY(Config, EditAnywhere, Category="Cat Steps", meta=(ClampMin="0", Units="Seconds"))
+	float GameplayStepSoundMinGap = .55f;
+
 	/** Armor foot contacts, read from the run / walk clips (bone heights, 2026-12-06): a step sound plays when
 	 *  the clip time passes one of these, repeating every Cycle seconds. */
 	UPROPERTY(Config, EditAnywhere, Category="Armor")

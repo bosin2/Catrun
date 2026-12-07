@@ -467,6 +467,7 @@ void UCatrunEndingSequenceComponent::TickComponent(float Dt, ELevelTick Type, FA
             ? Flow->BeginPlayerChoice(PlaybackId, QuarterView, LeaveBox, StayBox, Failure)
             : Completed == ECatrunCinematicPhase::Outcome && Flow->OutcomePlaybackFinished(PlaybackId);
         if (!Accepted) { Fail(Failure.IsEmpty() ? FText::FromString(TEXT("Ending completion no longer matches the active phase.")) : Failure); return; }
+        if (Completed == ECatrunCinematicPhase::Arrival) StartWaitingBreath();
     }
     if (!bPhasePending) return;
     bPhasePending = false;
@@ -488,6 +489,17 @@ void UCatrunEndingSequenceComponent::TickComponent(float Dt, ELevelTick Type, FA
         if (!OnEpilogueRequested.IsBound()) { Fail(FText::FromString(TEXT("Epilogue consumer was removed."))); return; }
         OnEpilogueRequested.Broadcast(PlaybackId, Ending);
     }
+}
+
+// The paused E1 no longer evaluates, so the mesh is free to loop the breathing clip. The outcome sequence's own
+// animation track rebinds the mesh when it starts; nothing has to be undone here.
+void UCatrunEndingSequenceComponent::StartWaitingBreath()
+{
+    if (!IsValid(WaitingBreathActor) || !IsValid(WaitingBreathClip)) return;
+    auto* Mesh = WaitingBreathActor->FindComponentByClass<USkeletalMeshComponent>();
+    if (!Mesh || !Mesh->GetSkeletalMeshAsset()
+        || WaitingBreathClip->GetSkeleton() != Mesh->GetSkeletalMeshAsset()->GetSkeleton()) return;
+    Mesh->PlayAnimation(WaitingBreathClip, true);
 }
 
 void UCatrunEndingSequenceComponent::RetirePlayers()

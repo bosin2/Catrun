@@ -1,0 +1,89 @@
+{
+  "status": "GENERATED_AND_VISUALLY_INSPECTED_NOT_GAME_INTEGRATED",
+  "tool": "image_gen.imagegen built-in edit",
+  "images": [
+    {
+      "id": "OP_00_HallPaint",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_00_HallPaint.png",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "sha256": "618bf3264c3f86ff1f1454ac1e8631496800a2693622ab1e86d578236ac1dc84"
+    },
+    {
+      "id": "OP_01_Window",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_01_Window.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "3f77d5f8d822c59ac5017aabe2024b5dd3d8a10343b730a18911d5d6147ae553"
+    },
+    {
+      "id": "OP_02_Caught",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_02_Caught.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "40300b82cf620cf1febf4880f82e46bf83f8bbc58cea8e04439c2022ed64715f"
+    },
+    {
+      "id": "OP_03_Command",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_03_Command.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "64de295f880fa11dc0d523980fdc0b28b37ebb1f0931944d836c1cdf373742af"
+    },
+    {
+      "id": "OP_04a_Bell",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_04a_Bell.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "e380598e709174821abb7e07c600c4edf331b07d81196302ee9d4668b5b3f5e7"
+    },
+    {
+      "id": "OP_04b_HeadsTurn",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_04b_HeadsTurn.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "d73de6a0ea2345c3333769c556355add02bf05b23f40ccea234b5b53330dcc99"
+    },
+    {
+      "id": "OP_05_WindowNight",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_05_WindowNight.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "e4a4b63620b6c93e6b517f1433db6ac31528aa31f0fae07ec0266418084342df"
+    },
+    {
+      "id": "OP_06_Sleep",
+      "path": "D:\\Catrun\\SourceArt\\Cutscene\\Production\\20261204_Opening_v4\\Opening\\OP_06_Sleep.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "2e1f8ed873a7fc5aef39ff3269af6dbaa84f9606cbfe01627fcfdf35d17c5e65"
+    }
+  ],
+  "style_anchor": "Opening/OP_03_Command.png",
+  "queen_identity_source": "../20261203_Redraw_v2/Opening/OP_03_Command.png",
+  "changes": [
+    "Restored original clear Maou costume, horns, veil and outline; removed v3 dissolved silhouette direction",
+    "Common buff papyrus with horizontal fibers; matte warm carbon-black ink with paper grain",
+    "Existing opening framing and story preserved; no cat mouths; bell first appears OP04a"
+  ],
+  "visual_scope": "All eight tool outputs inspected, OP06 reopened from saved file. Shared reference gives stylistic continuity; not pixel-identical paper texture. No Unreal or movie integration performed by Codex this turn.",
+  "dimensions_note": "Native generator output preserved without postprocessing. OP00 is1671x941 rather than1672x941; use existing fit-to-video during integration. All actual sizes listed.",
+  "prompts": "prompts.json",
+  "coordination": "CCCC mail failed because daemon unavailable; file handoff prepared, delivery not confirmed."
+}

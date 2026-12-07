@@ -1,0 +1,18 @@
+{
+  "scope": "Two existing shots, cat ink treatment only",
+  "method": "Original model render + deterministic contour/material boundary extraction; no AI regeneration",
+  "backgrounds_unchanged": true,
+  "original_model_geometry_unchanged": true,
+  "projection_matches_previous": true,
+  "game_integrated": false,
+  "files": [
+    {
+      "image": "Opening/OP_03_Command.png",
+      "sha256": "59f9d2c62a6d4d0cc45d3dffac41ad48d2cc846748863233f395665e2b4d7580"
+    },
+    {
+      "image": "Opening/OP_04b_HeadsTurn.png",
+      "sha256": "4ff3190b75f56a7e6c911701545372b7322736b8f6d209e4474f46551e408bde"
+    }
+  ]
+}

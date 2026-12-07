@@ -1,0 +1,186 @@
+[
+  {
+    "id": "OP_00_HallPaint",
+    "source_crop": [
+      161,
+      31,
+      539,
+      670
+    ],
+    "uniform_scale": 1.0172143974960877,
+    "output_model_size": [
+      385,
+      650
+    ],
+    "placement": [
+      738,
+      140
+    ],
+    "original_projection_alpha_sha256": "4bf42f968368437637b25983e690d7c9a19c2a6e149068137465078b537f54c5",
+    "saved_projection_alpha_sha256": "4bf42f968368437637b25983e690d7c9a19c2a6e149068137465078b537f54c5",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_01_Window",
+    "source_crop": [
+      98,
+      31,
+      602,
+      670
+    ],
+    "uniform_scale": 0.5477308294209703,
+    "output_model_size": [
+      276,
+      350
+    ],
+    "placement": [
+      512,
+      329
+    ],
+    "original_projection_alpha_sha256": "adc49a1383baa6d62f848694f8d0b8c58789ce1a9746ed10efccf58eb2044037",
+    "saved_projection_alpha_sha256": "adc49a1383baa6d62f848694f8d0b8c58789ce1a9746ed10efccf58eb2044037",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_02_Caught",
+    "source_crop": [
+      193,
+      31,
+      507,
+      670
+    ],
+    "uniform_scale": 0.594679186228482,
+    "output_model_size": [
+      187,
+      380
+    ],
+    "placement": [
+      1016,
+      155
+    ],
+    "original_projection_alpha_sha256": "f9e65c72355be52ed476b45b16b9a2b0023a6c40afc641130495c4c38dab2752",
+    "saved_projection_alpha_sha256": "f9e65c72355be52ed476b45b16b9a2b0023a6c40afc641130495c4c38dab2752",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_03_Command",
+    "source_crop": [
+      161,
+      31,
+      539,
+      670
+    ],
+    "uniform_scale": 0.3599374021909233,
+    "output_model_size": [
+      136,
+      230
+    ],
+    "placement": [
+      552,
+      646
+    ],
+    "original_projection_alpha_sha256": "163d01d2e0a5b7648562b874fc60be7c7707050ecf230d7c9d58b464f8099c46",
+    "saved_projection_alpha_sha256": "163d01d2e0a5b7648562b874fc60be7c7707050ecf230d7c9d58b464f8099c46",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_04a_Bell",
+    "source_crop": [
+      161,
+      31,
+      539,
+      670
+    ],
+    "uniform_scale": 1.0954616588419406,
+    "output_model_size": [
+      414,
+      700
+    ],
+    "placement": [
+      618,
+      175
+    ],
+    "original_projection_alpha_sha256": "df6f31bafd2060ca490b086b33d967994106f4c70566bae93059fb14e656c62a",
+    "saved_projection_alpha_sha256": "df6f31bafd2060ca490b086b33d967994106f4c70566bae93059fb14e656c62a",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_04b_HeadsTurn",
+    "source_crop": [
+      56,
+      31,
+      644,
+      670
+    ],
+    "uniform_scale": 0.5102040816326531,
+    "output_model_size": [
+      300,
+      326
+    ],
+    "placement": [
+      195,
+      551
+    ],
+    "original_projection_alpha_sha256": "56c7a5a7b8e6cf6732a3e85915a295ccb27304d4b993ae21194ee7113ce734bf",
+    "saved_projection_alpha_sha256": "56c7a5a7b8e6cf6732a3e85915a295ccb27304d4b993ae21194ee7113ce734bf",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_05_WindowNight",
+    "source_crop": [
+      78,
+      31,
+      622,
+      670
+    ],
+    "uniform_scale": 0.6103286384976526,
+    "output_model_size": [
+      332,
+      390
+    ],
+    "placement": [
+      424,
+      457
+    ],
+    "original_projection_alpha_sha256": "b5c61a36358bc24e69626177a7b39ef7d1520e4c9b6ab52228c3d8c5c16b27ff",
+    "saved_projection_alpha_sha256": "b5c61a36358bc24e69626177a7b39ef7d1520e4c9b6ab52228c3d8c5c16b27ff",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  },
+  {
+    "id": "OP_06_Sleep",
+    "source_crop": [
+      30,
+      108,
+      670,
+      592
+    ],
+    "uniform_scale": 0.5578512396694215,
+    "output_model_size": [
+      357,
+      270
+    ],
+    "placement": [
+      936,
+      595
+    ],
+    "original_projection_alpha_sha256": "809dcb7434add51fd81973c7b53b6c263345ac4656bc3397e9e0103209b40303",
+    "saved_projection_alpha_sha256": "809dcb7434add51fd81973c7b53b6c263345ac4656bc3397e9e0103209b40303",
+    "spatial_warp": false,
+    "feature_redraw": false,
+    "ai_after_model_render": false
+  }
+]

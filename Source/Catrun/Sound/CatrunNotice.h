@@ -8,6 +8,7 @@
 
 class UBorder;
 class UTextBlock;
+struct FKey;
 
 enum class ECatrunNoticePolicy : uint8
 {
@@ -27,6 +28,8 @@ public:
 	void SetNoticeText(const FText& Text);
 	void SetScreenAnchor(FVector2D Anchor);
 	void SetNoticePolicy(ECatrunNoticePolicy Policy, float Duration);
+	/** Bare text: no plate behind it (interaction key hints). */
+	void SetPlain(bool bPlain);
 
 protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;
@@ -57,6 +60,8 @@ public:
 	// A new notice replaces the one on screen. DeferredGameplay counts only readable time.
 	void ShowNotice(const FText& Text, float Duration, ECatrunNoticePolicy Policy = ECatrunNoticePolicy::Gameplay);
 	void ClearStageTimeoutNotice();
+	/** Just the key letter, no plate and no wording. */
+	void ShowKeyHint(const FKey& Key, float Duration);
 	static FText BellDeniedText();
 
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;

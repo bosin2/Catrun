@@ -112,14 +112,7 @@ void UCatrunPlayerStatusWidget::NativeConstruct()
 
 void UCatrunPlayerStatusWidget::AnnounceTimeLimit(const APawn& Pawn)
 {
- // The untimed tutorial never mentions that the next area counts down. One line, once, on the way out.
- const AActor* Exit = TutorialExit.Get();
- if (bTimeLimitAnnounced || !Exit || FVector::Dist2D(Pawn.GetActorLocation(), Exit->GetActorLocation()) > TimeLimitNoticeRadius) return;
- if (auto* Notice = UCatrunNoticeSubsystem::Get(this))
- {
-  bTimeLimitAnnounced = true;
-  Notice->ShowNotice(NSLOCTEXT("Catrun", "NextAreaTimed", "다음 구역부터 제한 시간이 있습니다."), 4.f, ECatrunNoticePolicy::DeferredGameplay);
- }
+ // No on-screen explanation: the timer itself appears in the next area.
 }
 
 void UCatrunPlayerStatusWidget::ScanOverlays()

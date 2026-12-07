@@ -373,6 +373,8 @@ void UCatrunMinimapWidget::NativeTick(const FGeometry& Geometry, float DeltaSeco
 		HoldProgress = 0.f;
 	const FVector2D ViewportSize = Geometry.GetLocalSize();
 	UpdateLayout(ViewportSize);
+	if (Map && HoldProgress > 0.f)
+		RefreshLegendEntries(*Map);
 	UpdateLegend(ViewportSize);
 	// Opacity leaves this widget ticking while game timers are paused.
 	SetRenderOpacity(bShow ? 1.f : 0.f);
@@ -459,20 +461,48 @@ void UCatrunMinimapWidget::BuildLegend()
  LegendPanel->SetBrush(FSlateRoundedBoxBrush(CatrunHUDStyle::Ink.CopyWithNewOpacity(.78f),4.f));
  LegendPanel->SetPadding(FMargin(10.f));
  LegendPanel->SetVisibility(ESlateVisibility::Collapsed);
- auto* Rows=WidgetTree->ConstructWidget<UVerticalBox>();
- LegendPanel->AddChild(Rows);
+ LegendRows=WidgetTree->ConstructWidget<UVerticalBox>();
+ LegendPanel->AddChild(LegendRows);
+ LegendMask=MAX_uint32;
+ LegendSlot=Root->AddChildToCanvas(LegendPanel);LegendSlot->SetAutoSize(true);LegendSlot->SetZOrder(20);
+}
+
+void UCatrunMinimapWidget::RefreshLegendEntries(const ACatrunMinimapPresenter& Map)
+{
+ if (!LegendRows || !WidgetTree) return;
+ struct FEntry { TSubclassOf<UUserWidget> Class; const TCHAR* Label; bool bPresent; };
+ TArray<FEntry> Entries;
+ Entries.Add({PlayerMarkerClass,TEXT("고양이"),true});
+ Entries.Add({ArmorMarkerClass,TEXT("갑옷"),!Map.ArmorPositions.IsEmpty()});
+ Entries.Add({CandleMarkerClass,TEXT("촛불"),!Map.CandlePositions.IsEmpty()});
+ const TPair<ECatrunMapLandmark,const TCHAR*> Landmarks[]={
+  {ECatrunMapLandmark::Basket,TEXT("바구니")},{ECatrunMapLandmark::SealRing,TEXT("봉인 고리")},
+  {ECatrunMapLandmark::ReleasedRing,TEXT("해제한 고리")},{ECatrunMapLandmark::Exit,TEXT("출구")},
+  {ECatrunMapLandmark::ClosedDoor,TEXT("닫힌 문")},{ECatrunMapLandmark::OpenDoor,TEXT("열린 문")},
+  {ECatrunMapLandmark::FixedOpening,TEXT("통로")},{ECatrunMapLandmark::CatHole,TEXT("캣홀")}};
+ for (const auto& Landmark:Landmarks)
+ {
+  const auto* Class=LandmarkMarkerClasses.Find(Landmark.Key);
+  const TArray<FVector2D>* Positions=Map.LandmarkPositions.Find(Landmark.Key);
+  Entries.Add({Class ? *Class : nullptr,Landmark.Value,Positions && !Positions->IsEmpty()});
+ }
+ uint32 Mask=0;
+ for (int32 i=0;i<Entries.Num();++i) if (Entries[i].Class && Entries[i].bPresent) Mask|=1u<<i;
+ if (Mask==LegendMask) return;
+ LegendMask=Mask;
+ LegendRows->ClearChildren();
  UHorizontalBox* Row=nullptr;
  int32 Index=0;
  const auto* Font=LoadObject<UFont>(nullptr,TEXT("/Game/Environment/Font/HSBombaram3_0_Regular_Font.HSBombaram3_0_Regular_Font"));
- auto Add=[&](TSubclassOf<UUserWidget> Class,const TCHAR* Label)
+ for (const FEntry& Entry:Entries)
  {
-  if (!Class) return;
-  auto* Icon=CreateWidget<UUserWidget>(this,Class);
-  if (!Icon) return;
+  if (!Entry.Class || !Entry.bPresent) continue;
+  auto* Icon=CreateWidget<UUserWidget>(this,Entry.Class);
+  if (!Icon) continue;
   if (Index++%2==0)
   {
    Row=WidgetTree->ConstructWidget<UHorizontalBox>();
-   Rows->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,2));
+   LegendRows->AddChildToVerticalBox(Row)->SetPadding(FMargin(0,2));
   }
   auto* Cell=WidgetTree->ConstructWidget<USizeBox>();Cell->SetWidthOverride(150.f);Cell->SetHeightOverride(26.f);
   auto* Contents=WidgetTree->ConstructWidget<UHorizontalBox>();Cell->AddChild(Contents);Row->AddChildToHorizontalBox(Cell);
@@ -480,19 +510,11 @@ void UCatrunMinimapWidget::BuildLegend()
   auto* IconSlot=CastChecked<USizeBoxSlot>(IconBox->AddChild(Icon));
   IconSlot->SetHorizontalAlignment(HAlign_Center);IconSlot->SetVerticalAlignment(VAlign_Center);
   Contents->AddChildToHorizontalBox(IconBox)->SetVerticalAlignment(VAlign_Center);
-  auto* Text=WidgetTree->ConstructWidget<UTextBlock>();Text->SetText(FText::FromString(Label));
+  auto* Text=WidgetTree->ConstructWidget<UTextBlock>();Text->SetText(FText::FromString(Entry.Label));
   Text->SetFont(Font ? FSlateFontInfo(Font,14,TEXT("Default")) : FCoreStyle::GetDefaultFontStyle("Regular",14));
   Text->SetColorAndOpacity(CatrunHUDStyle::Text);
   auto* TextSlot=Contents->AddChildToHorizontalBox(Text);TextSlot->SetPadding(FMargin(7,0,0,0));TextSlot->SetVerticalAlignment(VAlign_Center);
- };
- Add(PlayerMarkerClass,TEXT("고양이"));Add(ArmorMarkerClass,TEXT("갑옷"));Add(CandleMarkerClass,TEXT("촛불"));
- const TPair<ECatrunMapLandmark,const TCHAR*> Entries[]={
-  {ECatrunMapLandmark::Basket,TEXT("바구니")},{ECatrunMapLandmark::SealRing,TEXT("봉인 고리")},
-  {ECatrunMapLandmark::ReleasedRing,TEXT("해제한 고리")},{ECatrunMapLandmark::Exit,TEXT("출구")},
-  {ECatrunMapLandmark::ClosedDoor,TEXT("닫힌 문")},{ECatrunMapLandmark::OpenDoor,TEXT("열린 문")},
-  {ECatrunMapLandmark::FixedOpening,TEXT("통로")},{ECatrunMapLandmark::CatHole,TEXT("캣홀")}};
- for (const auto& Entry:Entries) if (const auto* Class=LandmarkMarkerClasses.Find(Entry.Key)) Add(*Class,Entry.Value);
- LegendSlot=Root->AddChildToCanvas(LegendPanel);LegendSlot->SetAutoSize(true);LegendSlot->SetZOrder(20);
+ }
 }
 
 void UCatrunMinimapWidget::UpdateLegend(const FVector2D& ViewportSize)

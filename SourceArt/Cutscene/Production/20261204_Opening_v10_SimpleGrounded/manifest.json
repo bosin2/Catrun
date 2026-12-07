@@ -1,0 +1,30 @@
+{
+  "status": "CORRECTED_TWO_SHOTS_NOT_GAME_INTEGRATED",
+  "background_method": "Built-in image_gen editing",
+  "cat_method": "Original game mesh render, uniform compositing, pigment treatment only",
+  "source_model_sha256": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+  "geometry_hash": "2fc0e6987830a28af38dd04ca7d1bdd93c43cd1c33988a154068c881fadbcee8",
+  "scope": [
+    "OP_03_Command",
+    "OP_04b_HeadsTurn"
+  ],
+  "other_six_shots": "Not revised in this pass",
+  "files": [
+    {
+      "file": "Opening/OP_03_Command.png",
+      "sha256": "20228303e8fa9eab6129c0e6417e1f524180d338274cf9d135587dae1db049b9",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "sha256": "ecc81cf62d1a1ced98ab646619e413ba35611011013316a6b9e6b065e1645527",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  ]
+}

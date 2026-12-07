@@ -42,8 +42,10 @@ UCatrunSfxSettings::UCatrunSfxSettings()
 	// Delays line the sound up with the clip that plays with the event (measured 2026-12-06, see
 	// Saved/CatAudioDirector/AnimSync): bell take scored against the bell bone hits; basket rustle peaks on the
 	// cloth / landing; door creak already starts on the grip so it has none.
-	// One pat the user picked (first step of 01g_Chabak_p4); the pitch jitter varies it. Footstep_02~04 are unused.
-	Entries.Add(ECatrunSfx::CatFootstep, Entry({TEXT("SFX_Cat_Footstep_01")}, 1.f, .06f));
+	// The user's own six paw steps (SW_SFX_CatStep_01~06, 2026-12-07); played in turn with a little pitch jitter.
+	// Cinematics play the same set from paw contacts (UCatrunCinematicFootsteps). The old SFX_Cat_Footstep_01~04 are unused.
+	Entries.Add(ECatrunSfx::CatFootstep, Entry({TEXT("SFX_Cat_Step_01"), TEXT("SFX_Cat_Step_02"), TEXT("SFX_Cat_Step_03"),
+		TEXT("SFX_Cat_Step_04"), TEXT("SFX_Cat_Step_05"), TEXT("SFX_Cat_Step_06")}, 1.f, .04f));
 	// Not played by code: BP_CatActions already plays the bell (S_CatBell_Test), the user keeps that one (2026-12-07).
 	Entries.Add(ECatrunSfx::CatBell, Entry({TEXT("SFX_Cat_Bell_Shake")}, 1.f, 0.f, .205f));
 	Entries.Add(ECatrunSfx::BasketEnter, Entry({TEXT("SFX_Basket_Enter")}, 1.f, .03f, .85f));

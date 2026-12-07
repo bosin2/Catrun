@@ -47,6 +47,7 @@ private:
 	TWeakObjectPtr<UActorComponent> CatActions;
 
 	float StepTimer = 0.f;
+	float LastStepSoundTime = -100.f;
 	int32 LastMoveMode = -1; // for the log: 0 sneak, 1 walk, 2 run
 
 	bool bEnteringHideout = false;

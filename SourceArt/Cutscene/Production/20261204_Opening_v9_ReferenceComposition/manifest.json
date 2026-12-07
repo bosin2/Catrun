@@ -1,0 +1,74 @@
+{
+  "status": "Artwork revision, visually inspected, NOT game integrated/user approved",
+  "style_authority": "User attachment preserved as StyleReference.png",
+  "scope": "Return to attached brown-ink parchment style; restore Maou identity from actual model and recompose opening scenes",
+  "cat": "Same original geometry all 8, tone/hatching only; pose and camera vary",
+  "source_preserved": true,
+  "model_geometry_before_after_equal": true,
+  "images": [
+    {
+      "file": "Opening/OP_00_HallPaint.png",
+      "sha256": "6282690e8df1febbfa1b719feb461c9805f019e2034551fce90cb143c6aa5ed3",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_01_Window.png",
+      "sha256": "af3de07994775031655e933ef96b879fa760e3b4d23da6fb7641f90118e65195",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_02_Caught.png",
+      "sha256": "c8f5b0b0701bf70e28fb3d8de448965562f7e83253e4b7389fc08e79b0b2382f",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_03_Command.png",
+      "sha256": "9afb6af2214fc152cd5c0d4e35370114f8c470a138d68914f1b9149178b4125d",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_04a_Bell.png",
+      "sha256": "9b40929589777c38a05438e9d7849767d2993392ef0b8e6abcfcf8af0d27a475",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "sha256": "b45fb056229a4e2e545e699daf870ae65fdc3a03a1520aa938ff3023859417ad",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_05_WindowNight.png",
+      "sha256": "38174c899ecab5471876ece64e797555e21c328f92941d4722a4f0b3528def77",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "Opening/OP_06_Sleep.png",
+      "sha256": "a64670533af329843e06536621540c8907c0898eeb63bdde383f4108d460a617",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  ]
+}

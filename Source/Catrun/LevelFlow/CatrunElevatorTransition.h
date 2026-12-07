@@ -144,6 +144,11 @@ public:
     TObjectPtr<USoundBase> StartSound;
     UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Elevator|Sound")
     TObjectPtr<USoundBase> DockLatchSound;
+    /** Wooden pulley/creak loop while the cabin climbs (departure ride and the arrival approach). Class default, maps untouched. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Elevator|Sound")
+    TSoftObjectPtr<USoundBase> RideLoopSound = TSoftObjectPtr<USoundBase>(FSoftObjectPath(TEXT("/Game/Audio/SFX/E2/SFX_Lift_Ride_Loop.SFX_Lift_Ride_Loop")));
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Elevator|Sound", meta=(ClampMin="0"))
+    float RideLoopVolume = .8f;
     UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Elevator|Input")
     FKey SkipKey;
 
@@ -186,6 +191,8 @@ private:
     void RestoreMinimap();
     void PositionArrivalTitle(APlayerController* PC, float DeltaSeconds);
     void UpdateJumpCamera(float Position);
+    /** Starts, keeps or fades the ride loop from the current state. */
+    void UpdateRideAudio();
     void ApplyCabinMotion(float Height, float Sway, float LanternSwing, float ChainPull, bool bMoveCat)
     {
         ApplyCabinMotion(Height, Sway, LanternSwing, ChainPull, bMoveCat, Height);
@@ -255,6 +262,8 @@ private:
     bool bPlayedStart = false;
     bool bPlayedPull = false;
     bool bPlayedLatch = false;
+    bool bRideAudioOn = false;
+    UPROPERTY(Transient) TObjectPtr<class UAudioComponent> RideAudio;
 
     // Zone presentation is owned before the cinematic acquires Controller/Cat.
     TWeakObjectPtr<APlayerController> MinimapController;

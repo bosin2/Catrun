@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "blender": "5.2.1 LTS",
+  "python": "3.13.13",
+  "background": true,
+  "file": "C:\\Users\\whghk\\Desktop\\CastleKit\\BlackCat\\Final\\SK_BlackCat_Final.blend",
+  "engines": [
+    "BLENDER_EEVEE",
+    "BLENDER_WORKBENCH",
+    "CYCLES"
+  ],
+  "engine": "BLENDER_EEVEE",
+  "gpu": {
+    "backend": "NONE",
+    "devices": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  },
+  "addons_enabled": [
+    "bl_ext.user_default.mcp",
+    "bl_pkg",
+    "blender_mcp",
+    "cycles",
+    "io_anim_bvh",
+    "io_curve_svg",
+    "io_mesh_uv_layout",
+    "io_scene_fbx",
+    "io_scene_gltf2",
+    "pose_library"
+  ],
+  "rigify_available": true,
+  "units": {
+    "system": "METRIC",
+    "scale_length": 1.0,
+    "length": "METERS"
+  },
+  "color": {
+    "view": "AgX",
+    "look": "None",
+    "display": "sRGB"
+  },
+  "frame_range": [
+    1,
+    241,
+    30
+  ],
+  "objects": {
+    "MESH": 1,
+    "ARMATURE": 1
+  },
+  "data": {
+    "meshes": 1,
+    "materials": 7,
+    "images": 0,
+    "actions": 11,
+    "node_groups": 0,
+    "collections": 0
+  }
+}

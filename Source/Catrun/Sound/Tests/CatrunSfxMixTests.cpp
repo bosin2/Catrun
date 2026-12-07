@@ -28,8 +28,9 @@ bool FCatrunSfxMixTest::RunTest(const FString&)
 			TestNotNull(*FString::Printf(TEXT("%s goes through a shared submix"), *Name), Wave->SoundSubmixObject.Get());
 			TestEqual(*FString::Printf(TEXT("%s loops only if it is a loop sound"), *Name),
 				Wave->bLooping, Soft.ToString().Contains(TEXT("_Loop")));
-			const bool bUi = Name.StartsWith(TEXT("UI"));
-			if (!bUi) TestTrue(*FString::Printf(TEXT("%s sends to the shared room reverb"), *Name), Wave->SoundSubmixSends.Num() > 0);
+			// Room reverb is optional: the sounds the user asked to be dry (2026-12-07) have no send.
+			for (const FSoundSubmixSendInfo& Send : Wave->SoundSubmixSends)
+				TestNotNull(*FString::Printf(TEXT("%s sends to a real submix"), *Name), Send.SoundSubmix.Get());
 		}
 	}
 	return true;

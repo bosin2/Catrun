@@ -1,0 +1,46 @@
+[
+  {
+    "id": "OP_03_Command",
+    "original_render_crop": [
+      161,
+      31,
+      539,
+      670
+    ],
+    "uniform_scale": 0.5555555555555556,
+    "model_pixels": [
+      210,
+      355
+    ],
+    "placement": [
+      715,
+      515
+    ],
+    "projection_mask_sha256": "9b0d503ca1656e95f426e97914551dbbae1ae19ffa370a3ddc8394ce63c4a6bb",
+    "spatial_warp": false,
+    "ai_redrawn_cat": false,
+    "original_model_geometry": true
+  },
+  {
+    "id": "OP_04b_HeadsTurn",
+    "original_render_crop": [
+      56,
+      31,
+      644,
+      670
+    ],
+    "uniform_scale": 0.5555555555555556,
+    "model_pixels": [
+      327,
+      355
+    ],
+    "placement": [
+      202,
+      530
+    ],
+    "projection_mask_sha256": "8e7720996ed5defbe6f0b15ff1e1e105b7933674b631a8219c4ad061de86cab8",
+    "spatial_warp": false,
+    "ai_redrawn_cat": false,
+    "original_model_geometry": true
+  }
+]

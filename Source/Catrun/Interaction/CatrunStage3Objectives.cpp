@@ -163,8 +163,6 @@ void ACatrunStage3Objectives::CommitRelease(int32 Index)
 		Event.BudgetOverride = ReleaseSoundBudget;
 		Grid->EmitSound(Event);
 	}
-	if (auto* Notice = UCatrunNoticeSubsystem::Get(this))
-		Notice->ShowNotice(FText::FromString(AllReleased() ? TEXT("봉쇄 장치 3개를 해제했습니다. 통제실의 동상을 발판에 놓으세요.") : TEXT("봉쇄 장치를 해제했습니다.")),3.f);
 }
 void ACatrunStage3Objectives::UpdateChain(FCatrunReleaseDevice& D)
 {
@@ -292,7 +290,7 @@ void ACatrunStage3Objectives::Tick(float DeltaSeconds)
 		const FKey Key = UCatrunInputBindings::GetEffectiveKey(ECatrunInputSlot::Interact);
 		if (Nearest!=PromptIndex || PromptTime<=0.f)
 		{
-			if (auto* Notice = UCatrunNoticeSubsystem::Get(this)) Notice->ShowNotice(FText::Format(NSLOCTEXT("Catrun","Stage3ReleaseHint","[{0}] 봉쇄 고리 당기기"),Key.GetDisplayName()),2.f);
+			if (auto* Notice = UCatrunNoticeSubsystem::Get(this)) Notice->ShowKeyHint(Key,2.f);
 			PromptTime=1.8f;
 		}
 		if (Cast<APlayerController>(Cat->GetController())->WasInputKeyJustPressed(Key)) TryRelease(Nearest,Cat);

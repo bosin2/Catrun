@@ -12,6 +12,7 @@ class ACatrunMinimapPresenter;
 class FCatrunMinimapTabInput;
 class UCanvasPanel;
 class UBorder;
+class UVerticalBox;
 class UImage;
 class UMaterialInterface;
 class USceneComponent;
@@ -107,6 +108,8 @@ private:
 	double GetHoldBlend() const;
 	void UpdateLayout(const FVector2D& ViewportSize);
 	void BuildLegend();
+	/** Lists only the marker kinds this stage actually has right now. */
+	void RefreshLegendEntries(const ACatrunMinimapPresenter& Map);
 	void UpdateLegend(const FVector2D& ViewportSize);
 	static FAnchorData GetFrameLayout(const FAnchorData& CompactLayout, const FVector2D& ViewportSize,
 		double HoldBlend, float InHoldSizeMultiplier);
@@ -122,6 +125,8 @@ private:
 	TWeakObjectPtr<ACatrunMinimapPresenter> Presenter;
 	UPROPERTY(Transient) TObjectPtr<UBorder> LegendPanel;
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> LegendSlot;
+	UPROPERTY(Transient) TObjectPtr<UVerticalBox> LegendRows;
+	uint32 LegendMask = MAX_uint32;
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> FrameSlot;
 	UPROPERTY(Transient) TObjectPtr<UCanvasPanelSlot> PlayerMarker;
 	UPROPERTY(Transient) TArray<TObjectPtr<UCanvasPanelSlot>> ArmorMarkers;

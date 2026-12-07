@@ -8,6 +8,7 @@
 #include "CatrunExitTransitionComponent.h"
 #include "CatrunElevatorWeightComponent.h"
 #include "CatrunLevelFlow.h"
+#include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/DecalComponent.h"
@@ -155,6 +156,7 @@ void ACatrunElevatorTransition::EndPlay(const EEndPlayReason::Type Reason)
 {
     if (auto* Marks = UCatrunMarkSubsystem::Get(this)) Marks->LeaveElevatorCorridor(*this);
     ExitTransition->OnTravelFailed.RemoveDynamic(this, &ACatrunElevatorTransition::HandleTravelFailure);
+    if (RideAudio) RideAudio->Stop();
     if (IsLiveEndPlay(GetWorld(), Reason)) CancelTransition();
     else RestorePresentation();
     RestoreCabinIsolation();
@@ -275,7 +277,7 @@ void ACatrunElevatorTransition::UpdateFreeWalk(ACharacter* Pawn, APlayerControll
     if (PromptCooldown <= 0.f)
     {
         if (auto* Notice = UCatrunNoticeSubsystem::Get(this))
-            Notice->ShowNotice(FText::Format(NSLOCTEXT("Catrun", "ElevatorPullHint", "[{0}] 승강기 고리 당기기"), Interact.GetDisplayName()), 1.9f);
+            Notice->ShowKeyHint(Interact, 1.9f);
         PromptCooldown = 1.7f;
     }
     if (PC->WasInputKeyJustPressed(Interact)) TryBegin(Pawn);
@@ -1287,9 +1289,37 @@ void ACatrunElevatorTransition::HandleTravelFailure(FText Reason)
     CancelTransition();
 }
 
+void ACatrunElevatorTransition::UpdateRideAudio()
+{
+    // On while the cabin climbs: from the start jolt to the blackout, and the arrival approach until the cabin settles.
+    const bool bWant = (State == ECatrunElevatorState::Departure && bPlayedStart)
+        || (State == ECatrunElevatorState::Arrival && !bPlayedLatch && PhaseSeconds < ApproachSeconds);
+    if (bWant == bRideAudioOn) return;
+    bRideAudioOn = bWant;
+    if (bWant)
+    {
+        USoundBase* Loop = RideLoopSound.LoadSynchronous();
+        if (!Loop) return;
+        if (!RideAudio) RideAudio = UGameplayStatics::SpawnSound2D(this, Loop, RideLoopVolume, 1.f, 0.f, nullptr, false, false);
+        if (RideAudio)
+        {
+            RideAudio->SetSound(Loop);
+            // Arrival starts already moving: short fade. Departure eases in under the start creak.
+            RideAudio->FadeIn(State == ECatrunElevatorState::Arrival ? .15f : .6f, RideLoopVolume,
+                FMath::FRandRange(0.f, FMath::Max(0.f, Loop->GetDuration() - 1.f)));
+        }
+    }
+    else if (RideAudio)
+    {
+        // Departure fades with the picture; arrival stops on the latch.
+        RideAudio->FadeOut(State == ECatrunElevatorState::Arrival || bPlayedLatch ? .25f : 1.2f, 0.f);
+    }
+}
+
 void ACatrunElevatorTransition::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    UpdateRideAudio();
     auto* PC = UGameplayStatics::GetPlayerController(this, 0);
     auto* Pawn = PC ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
     if (State == ECatrunElevatorState::Waiting)

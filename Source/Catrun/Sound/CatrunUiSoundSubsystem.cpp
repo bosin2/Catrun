@@ -120,13 +120,8 @@ TSharedPtr<SWidget> UCatrunUiSoundSubsystem::FindPressableUnder(const FVector2D&
 void UCatrunUiSoundSubsystem::HandleMouseMove(const FVector2D& ScreenPosition)
 {
 	if (!IsMouseUiActive()) { HoveredPressable.Reset(); return; }
-	const TSharedPtr<SWidget> Hovered = FindPressableUnder(ScreenPosition);
-	if (Hovered != HoveredPressable.Pin())
-	{
-		HoveredPressable = Hovered;
-		if (Hovered.IsValid() && Hovered->IsEnabled() && Hovered != FocusedPressable.Pin())
-			Play(static_cast<uint8>(ECatrunSfx::UISelect));
-	}
+	// Mouse hover is silent (user, 2026-12-07); keyboard/gamepad navigation still plays UISelect (HandleFocusChanging).
+	HoveredPressable = FindPressableUnder(ScreenPosition);
 }
 
 void UCatrunUiSoundSubsystem::HandleMouseDown(const FVector2D& ScreenPosition)

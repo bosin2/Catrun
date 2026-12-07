@@ -1,0 +1,78 @@
+{
+  "status": "Artwork candidate complete; visually inspected; no game integration or user approval claimed",
+  "cat_pipeline": "Original .blend -> existing rig poses/camera -> semantic flat render + Freestyle -> deterministic brown ink composite. Cat never passed to generative model after render.",
+  "same_source_mesh_all_8": true,
+  "source_preserved": true,
+  "source_sha256": "07a220d70764ff0cda34e77da3344797847b77547de8df7aa88a5eb6df8c3327",
+  "geometry_hash": "2fc0e6987830a28af38dd04ca7d1bdd93c43cd1c33988a154068c881fadbcee8",
+  "vertices": 7485,
+  "triangles": 14910,
+  "projection_masks_preserved": true,
+  "background_pipeline": "Built-in imagegen, sparse doodle background plates without cats",
+  "images": [
+    {
+      "file": "Opening/OP_00_HallPaint.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2315ee6e572ecf395db4ed54dfb3d26759e36781d800d48fa081b27ed53a942a"
+    },
+    {
+      "file": "Opening/OP_01_Window.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2a2434f14288c1d0f2a576ee7660a21cdd01a87327b53a559f737017c1ea6770"
+    },
+    {
+      "file": "Opening/OP_02_Caught.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ffd5f16f7087db4b5fff62e0c0455c2ac02a796156bb2c10c61ea68550fb6392"
+    },
+    {
+      "file": "Opening/OP_03_Command.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "653652ae1a7c06f474e3adeb17f79a30f636606437907420b57f875e875bd7fd"
+    },
+    {
+      "file": "Opening/OP_04a_Bell.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5489f5542156568ee40f171db8836d8db914f5dd04877c380c5af065a1ed8e17"
+    },
+    {
+      "file": "Opening/OP_04b_HeadsTurn.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "6f898b732c47c7489bb0a050cdadfc4e2453f19178a80cb9572c2f2f8132470a"
+    },
+    {
+      "file": "Opening/OP_05_WindowNight.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "82a7916c1e37e0ed6fc35174e808a38440e7adc2a6c79206f368f35ce43ff8b3"
+    },
+    {
+      "file": "Opening/OP_06_Sleep.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "3344734b05bf0ab7252a90e970b7372bcecba2ae311c1dcd82d5bffa3e8e37ce"
+    }
+  ]
+}
