@@ -77,6 +77,8 @@ public:
 	bool ConsumeArrivalTitle(const FString& Package);
 	int32 GetHighestUnlockedStageIndex();
 	bool IsProgressReadResolved() const { return bProgressLoaded; }
+	/** Speedrun unlock: any ending has been seen in this profile. */
+	bool HasSeenAnyEnding() { return EnsureProgressLoaded() && EndingsSeen != 0; }
 	void RefreshMenuWithProgressSnapshot(TFunctionRef<void()> Refresh);
 	const UCatrunProgressSave* LoadSavedProgress() const;
 	UFUNCTION(BlueprintPure, Category="Catrun|Progress")
@@ -254,6 +256,10 @@ public:
 	 * Rejection changes no state; asynchronous failure is routed to the same surviving owner. */
 	bool ReturnToMenuForPresentation(UObject* Owner, TFunction<void(const FString&)> Failure);
 	bool RestartStage();
+	/** Speedrun travel: untracked (story progress untouched), skips the stage intro like continue. */
+	bool TravelToSpeedrunStage(FName StageId);
+	/** Leaves a speedrun world for the menu, even from a paused result over a goal presentation. */
+	bool ReturnToMenuForSpeedrun();
 	/** The owner restores its own presentation after a same-world engine failure. Rejection returns false without invoking Failure. */
 	bool CompleteStageWithFailure(UObject* Owner, TFunction<void(const FString&)> Failure);
 	/** Same-map recovery also supports loaded development maps outside the canonical stage routes. */

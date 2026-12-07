@@ -35,6 +35,7 @@
 #include "Perception/CatrunSafeRestore.h"
 #include "SaveGameSystem.h"
 #include "UI/CatrunPlayerStatusWidget.h"
+#include "Speedrun/CatrunSpeedrunSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogCatrunFlow, Log, All);
 
@@ -440,7 +441,9 @@ void UCatrunLevelFlowSubsystem::Tick(float DeltaSeconds)
 {
 	if (PlayableStage.IsNone()) return;
 	const bool bAdvancing = IsGameplayTimeAdvancing();
-	if (auto* Session = GetFlowSession(GetWorld()); bAdvancing && Session && PlayableStage != TEXT("Tutorial"))
+	// Speedrun attempts have no story time limit; their own clock lives in UCatrunSpeedrunSubsystem.
+	if (auto* Session = GetFlowSession(GetWorld()); bAdvancing && Session && PlayableStage != TEXT("Tutorial")
+		&& !UCatrunSpeedrunSubsystem::SuppressesStoryClock(this))
 	{
 		// Do not charge the delta spanning release of a presentation or arrival.
 		if (bGameplayWasAdvancing) Session->AdvanceClock(DeltaSeconds);
@@ -592,6 +595,11 @@ bool UCatrunLevelFlowSubsystem::CompleteStageInternal(UObject* ExitOwner, UObjec
 	const auto* Settings = GetDefault<UCatrunLevelFlowSettings>();
 	const int32 Index = Settings->FindStageIndex(GetWorld()->GetOutermost()->GetName());
 	if (Index == INDEX_NONE) return false;
+	// Exits without a goal presentation stop the speedrun clock here. A finished single-stage attempt
+	// keeps its result screen; it never moves on to the next stage.
+	UCatrunSpeedrunSubsystem::NotifyStageGoal(this);
+	if (const auto* Speedrun = UCatrunSpeedrunSubsystem::Get(this); Speedrun && Speedrun->IsFinished()
+		&& Speedrun->GetMode() == ECatrunSpeedrunMode::SingleStage && UCatrunSpeedrunSubsystem::IsSpeedrunWorld(this)) return false;
 	if (Settings->Stages.IsValidIndex(Index + 1))
 	{
 		// Preserve the existing tutorial stair arrival Blueprint's URL option.
@@ -635,6 +643,9 @@ bool UCatrunLevelFlowSubsystem::ReturnToMenuForPresentation(UObject* Owner, TFun
 
 bool UCatrunLevelFlowSubsystem::RestartStage()
 {
+    // A speedrun restart is the whole attempt from zero (full run: Stage1).
+    if (UCatrunSpeedrunSubsystem::IsSpeedrunWorld(this))
+        if (auto* Speedrun = UCatrunSpeedrunSubsystem::Get(this)) return Speedrun->RestartAttempt(this);
     if (IsTransitioning()) return false;
     const auto* Settings = GetDefault<UCatrunLevelFlowSettings>();
     if (Settings->FindStageIndex(GetWorld()->GetOutermost()->GetName()) == INDEX_NONE) return false;
@@ -656,6 +667,36 @@ bool UCatrunLevelFlowSubsystem::RestartStage()
     // Travel now owns the world. Abort callbacks cannot reacquire a catch or replace this request.
     if (Capture.IsValid() && Restart->IsCatchOwner(Capture.Get())) Capture->AbortCapture();
     return true;
+}
+
+bool UCatrunLevelFlowSubsystem::TravelToSpeedrunStage(FName StageId)
+{
+    const int32 Index = FindStageId(StageId);
+    if (Index == INDEX_NONE || !IsAvailableStage(Index) || bTransitioning) return false;
+    auto* Restart = UCatrunRestartSubsystem::Get(this);
+    TWeakObjectPtr<UCatrunCapturePresentationComponent> Capture;
+    if (Restart && Restart->IsCatching()) Capture = Cast<UCatrunCapturePresentationComponent>(Restart->GetCatchOwner());
+    // A paused speedrun result can sit over a goal presentation that still owns the reservation; this world is being left.
+    const TWeakObjectPtr<UObject> Reservation = ExitReservation;
+    ExitReservation.Reset();
+    if (!TravelTo(GetDefault<UCatrunLevelFlowSettings>()->Stages[Index].Map, FString(), false, false,
+        ECatrunArrivalRestart::Continue, nullptr, -1, nullptr, {}, 0.f, true, ECatrunProgressArrival::ResetStage))
+    {
+        ExitReservation = Reservation;
+        return false;
+    }
+    if (Capture.IsValid() && Restart->IsCatchOwner(Capture.Get())) Capture->AbortCapture();
+    return true;
+}
+
+bool UCatrunLevelFlowSubsystem::ReturnToMenuForSpeedrun()
+{
+    if (bTransitioning) return false;
+    const TWeakObjectPtr<UObject> Reservation = ExitReservation;
+    ExitReservation.Reset();
+    if (TravelTo(GetDefault<UCatrunLevelFlowSettings>()->MainMenuMap)) return true;
+    ExitReservation = Reservation;
+    return false;
 }
 
 bool UCatrunLevelFlowLibrary::StartNewGame(const UObject* Context)
@@ -731,6 +772,7 @@ FCatrunStageClockState UCatrunLevelFlowSubsystem::GetStageClockState() const
     const auto* Session = GetFlowSession(GetWorld());
     State.RemainingSeconds = Session ? Session->GetRemainingSeconds(PlayableStage) : State.BudgetSeconds;
     State.bRunning = State.bTimed && State.RemainingSeconds > 0.f && IsGameplayTimeAdvancing();
+    if (UCatrunSpeedrunSubsystem::SuppressesStoryClock(this)) State.bTimed = State.bRunning = false;
     return State;
 }
 

@@ -1,4 +1,5 @@
 #include "UI/CatrunPlayerStatusWidget.h"
+#include "Speedrun/CatrunSpeedrunSubsystem.h"
 #include "UI/CatrunHUDStyle.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -159,7 +160,8 @@ void UCatrunPlayerStatusWidget::UpdateClockPlacement(const APawn* Pawn, float De
   return;
  }
  ClockHoldSeconds = FMath::Max(0.f, ClockHoldSeconds - DeltaSeconds);
- const float Target = bClockSpaceTaken || ClockHoldSeconds > 0.f ? 0.f : 1.f;
+ // Speedrun shows its own split timer instead of the story clock.
+ const float Target = bClockSpaceTaken || ClockHoldSeconds > 0.f || UCatrunSpeedrunSubsystem::IsSpeedrunWorld(this) ? 0.f : 1.f;
  ClockOpacity = FMath::FInterpConstantTo(ClockOpacity, Target, DeltaSeconds, 1.f / ClockFadeSeconds);
  ClockDock = FMath::FInterpConstantTo(ClockDock, bDock ? 1.f : 0.f, DeltaSeconds, 1.f / ClockDockSeconds);
 }

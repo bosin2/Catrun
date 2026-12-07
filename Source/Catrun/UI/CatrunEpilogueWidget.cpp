@@ -181,15 +181,18 @@ void UCatrunEpilogueWidget::Complete()
     UE_LOG(LogTemp,Display,TEXT("CatrunEpilogue complete id=%d"),Id);
     if (!Flow->ReturnToMenuAfterEnding(Id))OnFailure.Broadcast(FText::FromString(TEXT("Menu return was rejected; completed picture retained.")));
 }
+bool UCatrunEpilogueWidget::RequestSkip()
+{
+    auto* Flow=OwnerFlow.Get();
+    if (!Flow)return false;
+    if (Phase==EPhase::Complete){Flow->ReturnToMenuAfterEnding(Id);return true;}
+    if (Flow->CanSkipSelectedEnding() && Flow->SkipPreviouslySeenEnding(Id))
+    {CloseMedia();Wipe->Cancel();Phase=EPhase::Complete;Flow->ReturnToMenuAfterEnding(Id);return true;}
+    return false;
+}
 FReply UCatrunEpilogueWidget::NativeOnKeyDown(const FGeometry& Geometry,const FKeyEvent& Event)
 {
-    if (Event.GetKey()==EKeys::Escape || Event.GetKey()==EKeys::SpaceBar)
-        if (auto* Flow=OwnerFlow.Get())
-        {
-            if (Phase==EPhase::Complete){Flow->ReturnToMenuAfterEnding(Id);return FReply::Handled();}
-            if (Flow->CanSkipSelectedEnding() && Flow->SkipPreviouslySeenEnding(Id))
-            {CloseMedia();Wipe->Cancel();Phase=EPhase::Complete;Flow->ReturnToMenuAfterEnding(Id);return FReply::Handled();}
-        }
+    if ((Event.GetKey()==EKeys::Escape || Event.GetKey()==EKeys::SpaceBar) && RequestSkip())return FReply::Handled();
     return Super::NativeOnKeyDown(Geometry,Event);
 }
 void UCatrunEpilogueWidget::CloseMedia()

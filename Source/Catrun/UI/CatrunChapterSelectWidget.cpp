@@ -2,6 +2,8 @@
 
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Components/Button.h"
+#include "Components/HorizontalBoxSlot.h"
+#include "Speedrun/CatrunSpeedrunSubsystem.h"
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
 #include "Engine/World.h"
@@ -20,6 +22,18 @@ namespace
 UCatrunChapterSelectWidget* UCatrunChapterSelectWidget::OpenChapterSelection(
 	APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus)
 {
+	return OpenSelection(PlayerController, SourcePanel, ReturnFocus, false);
+}
+
+UCatrunChapterSelectWidget* UCatrunChapterSelectWidget::OpenSpeedrunSelection(
+	APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus)
+{
+	return OpenSelection(PlayerController, SourcePanel, ReturnFocus, true);
+}
+
+UCatrunChapterSelectWidget* UCatrunChapterSelectWidget::OpenSelection(
+	APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus, bool bSpeedrun)
+{
 	if (!IsValid(PlayerController) || !PlayerController->IsLocalController()) return nullptr;
 	UWorld* World = PlayerController->GetWorld();
 	if (!World || World->bIsTearingDown || !IsValid(SourcePanel) || SourcePanel->GetWorld() != World) return nullptr;
@@ -31,6 +45,7 @@ UCatrunChapterSelectWidget* UCatrunChapterSelectWidget::OpenChapterSelection(
 	if (!WidgetClass) return nullptr;
 	auto* Selector = CreateWidget<UCatrunChapterSelectWidget>(PlayerController, WidgetClass);
 	if (!Selector) return nullptr;
+	Selector->bSpeedrunMode = bSpeedrun;
 	Selector->PreviousPanel = SourcePanel;
 	Selector->PreviousFocus = ReturnFocus;
 	Selector->PreviousVisibility = SourcePanel->GetVisibility();
@@ -70,7 +85,19 @@ void UCatrunChapterSelectWidget::NativeConstruct()
 	StatusMessage = FText::GetEmpty();
 	if (auto* Button = Cast<UButton>(GetWidgetFromName(TEXT("Stage3Button"))))
 		Button->OnClicked.AddUniqueDynamic(this, &ThisClass::SelectStage3);
+	if (bSpeedrunMode) ApplySpeedrunLayout();
 	RefreshCards();
+}
+
+void UCatrunChapterSelectWidget::ApplySpeedrunLayout()
+{
+	if (auto* Heading = Cast<UTextBlock>(GetWidgetFromName(TEXT("ChapterHeading"))))
+		Heading->SetText(NSLOCTEXT("CatrunSpeedrun", "StageChallengeHeading", "스테이지별 도전"));
+	// The tutorial is not timed. Its card leaves the row; the remaining three keep the authored layout.
+	for (const TCHAR* Name : {TEXT("TutorialBounds"), TEXT("TutorialButton")})
+		if (auto* Widget = GetWidgetFromName(Name)) Widget->SetVisibility(ESlateVisibility::Collapsed);
+	if (auto* Stage1 = GetWidgetFromName(TEXT("Stage1Bounds")))
+		if (auto* CardSlot = Cast<UHorizontalBoxSlot>(Stage1->Slot)) { FMargin Pad = CardSlot->GetPadding(); Pad.Left = 0; CardSlot->SetPadding(Pad); }
 }
 
 void UCatrunChapterSelectWidget::SelectStage3() { SelectChapter(Stage3Id); }
@@ -153,20 +180,33 @@ bool UCatrunChapterSelectWidget::IsBusy() const
 
 FCatrunChapterInfo UCatrunChapterSelectWidget::GetChapter(FName StageId) const
 {
-	for (const FCatrunChapterInfo& Chapter : UCatrunLevelFlowLibrary::GetChapters(this))
-		if (Chapter.StageId == StageId) return Chapter;
+	for (FCatrunChapterInfo Chapter : UCatrunLevelFlowLibrary::GetChapters(this))
+		if (Chapter.StageId == StageId)
+		{
+			// Speedrun is unlocked by the ending, so every timed stage is open regardless of story continue progress.
+			if (bSpeedrunMode) Chapter.bUnlocked = UCatrunSpeedrunSubsystem::StageIndexFor(StageId) != INDEX_NONE;
+			return Chapter;
+		}
 	return FCatrunChapterInfo();
 }
 
 bool UCatrunChapterSelectWidget::CanSelectChapter(FName StageId) const
 {
+	if (bSpeedrunMode)
+	{
+		const auto* Flow = UCatrunLevelFlowSubsystem::Get(this);
+		return Flow && !Flow->IsTransitioning() && UCatrunSpeedrunSubsystem::StageIndexFor(StageId) != INDEX_NONE;
+	}
 	return !IsBusy() && UCatrunLevelFlowLibrary::CanContinueStage(this, StageId);
 }
 
 bool UCatrunChapterSelectWidget::SelectChapter(FName StageId)
 {
 	if (!CanSelectChapter(StageId)) return false;
-	const bool bAccepted = UCatrunLevelFlowLibrary::ContinueStage(this, StageId);
+	auto* Speedrun = UCatrunSpeedrunSubsystem::Get(this);
+	const bool bAccepted = bSpeedrunMode
+		? Speedrun && Speedrun->StartStage(this, UCatrunSpeedrunSubsystem::StageIndexFor(StageId))
+		: UCatrunLevelFlowLibrary::ContinueStage(this, StageId);
 	bObservedTravel = bAccepted;
 	bPreviouslyBusy = IsBusy();
 	StatusMessage = bAccepted ? NSLOCTEXT("Catrun", "ChapterLoading", "불러오는 중…")

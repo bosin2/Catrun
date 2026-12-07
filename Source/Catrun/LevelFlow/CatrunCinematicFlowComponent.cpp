@@ -1,4 +1,5 @@
 #include "CatrunCinematicFlowComponent.h"
+#include "Speedrun/CatrunSpeedrunSubsystem.h"
 #include "CatrunEndingChoiceComponent.h"
 #include "Interaction/CatrunBasketInteractionComponent.h"
 #include "Interaction/CatrunPuzzleSuspension.h"
@@ -193,6 +194,8 @@ bool UCatrunCinematicFlowComponent::BeginEndingInternal(ACharacter* Player, AAct
     { Cleanup(); return Reject(TEXT("Ending ownership changed during acquisition.")); }
     BeginPresentationMask();
     SetComponentTickEnabled(true);
+    // Reaching the ending stops a speedrun clock; choosing and watching the ending costs no time.
+    UCatrunSpeedrunSubsystem::NotifyStageGoal(this);
     return ChangePhase(ECatrunCinematicPhase::Arrival);
 }
 
@@ -292,6 +295,8 @@ void UCatrunCinematicFlowComponent::ChoiceSelected(ECatrunEnding Ending)
     if (!LockPlayer(true)) { Cleanup(); return; }
     SelectedEnding = Ending;
     if (auto* Session = UCatrunLevelFlowLibrary::GetFlowSession(this)) bPreviouslySeen = Session->CanSkipEnding(Ending);
+    // Speedrun is unlocked only after an ending; its endings are always skippable.
+    bPreviouslySeen |= UCatrunSpeedrunSubsystem::IsSpeedrunWorld(this);
     ChangePhase(ECatrunCinematicPhase::Outcome);
 }
 

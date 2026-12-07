@@ -31,6 +31,8 @@ public:
     UPROPERTY(EditDefaultsOnly,BlueprintReadOnly,Category="Epilogue",meta=(ClampMin="1",ClampMax="10")) float PictureSeconds=4.f;
     UFUNCTION(BlueprintCallable,Category="Epilogue") bool StartEpilogue(UCatrunCinematicFlowComponent* Flow,int32 PlaybackId,ECatrunEnding Ending,FText& Failure);
     UFUNCTION(BlueprintCallable,Category="Epilogue") void CancelEpilogue();
+    /** Same as Esc/Space: finish a completed picture or skip an ending the flow allows skipping. */
+    bool RequestSkip();
     UFUNCTION(BlueprintPure,Category="Epilogue") bool ValidateContent(ECatrunEnding Ending,FText& Failure) const;
     UFUNCTION(BlueprintPure,Category="Epilogue|Diagnostics") FString GetPresentationPhase() const;
     UFUNCTION(BlueprintPure,Category="Epilogue|Diagnostics") int32 GetPictureIndex() const { return Index; }

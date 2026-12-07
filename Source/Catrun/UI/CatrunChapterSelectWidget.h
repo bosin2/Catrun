@@ -14,6 +14,9 @@ class CATRUN_API UCatrunChapterSelectWidget : public UUserWidget
 public:
 	UFUNCTION(BlueprintCallable, Category="Catrun|Chapters")
 	static UCatrunChapterSelectWidget* OpenChapterSelection(APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus);
+	/** Same cards, Stage1-3 only: picking one starts a single-stage speedrun challenge. */
+	static UCatrunChapterSelectWidget* OpenSpeedrunSelection(APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus);
+	bool IsSpeedrunSelection() const { return bSpeedrunMode; }
 	/** Called by the shared Escape preprocessor before it opens settings. */
 	static bool CloseForWorld(UWorld* World);
 	UFUNCTION(BlueprintCallable, Category="Catrun|Chapters")
@@ -52,4 +55,7 @@ private:
 	bool bSourceRestored = false;
 	bool bObservedTravel = false;
 	bool bPreviouslyBusy = false;
+	bool bSpeedrunMode = false;
+	static UCatrunChapterSelectWidget* OpenSelection(APlayerController* PlayerController, UWidget* SourcePanel, UWidget* ReturnFocus, bool bSpeedrun);
+	void ApplySpeedrunLayout();
 };

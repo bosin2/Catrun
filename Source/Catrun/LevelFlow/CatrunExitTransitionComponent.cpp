@@ -1,4 +1,5 @@
 #include "CatrunExitTransitionComponent.h"
+#include "Speedrun/CatrunSpeedrunSubsystem.h"
 #include "Sound/CatrunPortalAudio.h"
 #include "CatrunElevatorTransition.h"
 #include "CatrunLevelFlow.h"
@@ -112,6 +113,13 @@ bool UCatrunExitTransitionComponent::AcquireExitLease(APawn* Pawn, FText& Failur
     Move->SetMovementMode(MOVE_None);
     // Movement-mode notifications can synchronously destroy/cancel the owning Blueprint.
     if (IsCurrentLease(Serial)) if (auto* Exit=Cast<ACatrunStageExit>(GetOwner())) Exit->RefreshExitTick();
+    // A stage's departure presentation (Stage1 portal, Stage2 elevator) is the speedrun goal; arrivals are not.
+    if (IsCurrentLease(Serial))
+    {
+        const auto* Elevator = Cast<ACatrunElevatorTransition>(GetOwner());
+        if (Cast<ACatrunStageExit>(GetOwner()) || (Elevator && !Elevator->bArrivalSide))
+            UCatrunSpeedrunSubsystem::NotifyStageGoal(this);
+    }
     return IsCurrentLease(Serial);
 }
 
