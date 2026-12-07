@@ -1,0 +1,262 @@
+#include "LevelFlow/CatrunLevelFixSubsystem.h"
+
+#include "LevelFlow/CatrunWallTransparencyController.h"
+#include "Monster/CatrunCandle.h"
+#include "Components/PrimitiveComponent.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "TimerManager.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogCatrunLevelFix, Log, All);
+
+static TAutoConsoleVariable<int32> CVarCatrunWallDither(
+	TEXT("catrun.LevelFix.WallDither"), 1,
+	TEXT("1: swap the always-translucent wall materials for dither-masked copies when a level starts (default). 0: keep the originals (for A/B checks; takes effect on the next level start)."));
+
+static TAutoConsoleVariable<float> CVarCatrunWallFadeStrength(
+	TEXT("catrun.LevelFix.WallFadeStrength"), 0.65f,
+	TEXT("How far a wall in front of the cat fades: 1 = the original fade (10-12% of the wall left, which reads almost invisible once dithered), 0 = no fade. 0.65 (default) keeps about 40%, close to how the old translucent walls read. Applies live."));
+
+namespace
+{
+	const FName FadeStrengthParam(TEXT("DitherFadeStrength"));
+	const TCHAR* DitherRoot = TEXT("/Game/Systems/Camera/Occlusion/DitherMasked/");
+	const TCHAR* Stage3Uniform[] = {
+		TEXT("01e4c55a2330"), TEXT("072e223032fc"), TEXT("4d1f6bd5adc5"), TEXT("5401b55e8b82"), TEXT("72cd9beeae53"),
+		TEXT("8767321a9e9c"), TEXT("ad95d69e3d52"), TEXT("b605e696694e"), TEXT("c23d967537f8"), TEXT("d4022dc3fa29"),
+		TEXT("e5cab6329534"), TEXT("f65f2f78a42d"), TEXT("fbc7a50042f7") };
+
+	void AddPair(TMap<TSoftObjectPtr<UMaterialInterface>, TSoftObjectPtr<UMaterialInterface>>& Map, const FString& Source)
+	{
+		const FString Name = FPaths::GetBaseFilename(Source);
+		const FString Masked = FString(DitherRoot) + Name + TEXT("_DitherMasked");
+		Map.Add(TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(Source + TEXT(".") + Name)),
+			TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(Masked + TEXT(".") + Name + TEXT("_DitherMasked"))));
+	}
+
+	FString MapName(const UWorld& World)
+	{
+		return UWorld::RemovePIEPrefix(World.GetOutermost()->GetName());
+	}
+}
+
+UCatrunLevelFixSettings::UCatrunLevelFixSettings()
+{
+	AddPair(WallDitherReplacements, TEXT("/Game/Systems/Camera/Occlusion/Materials/M_WallSilhouette"));
+	AddPair(WallDitherReplacements, TEXT("/Game/Environment/Tutorial/Passages/CatHoleWallExtension20261125/Materials/M_CatHoleApproachSilhouette"));
+	AddPair(WallDitherReplacements, TEXT("/Game/Environment/Stage2/Architecture/Walls/Materials/M_Stage2_Walls_Occlusion"));
+	for (const TCHAR* Id : Stage3Uniform)
+		AddPair(WallDitherReplacements, FString(TEXT("/Game/Environment/Stage3/UserRevision20261204/Run_wall_uniform01/M_Uniform_")) + Id);
+	// Stage2 Candle_01 / Candle_02 (user request 2026-12-07): the view stays where the candle faces.
+	FixedSightCandles = { TEXT("/Game/Maps/Stage2:BP_Candle_C_0"), TEXT("/Game/Maps/Stage2:BP_Candle_C_1") };
+}
+
+bool UCatrunLevelFixSubsystem::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* World = Cast<UWorld>(Outer);
+	return World && (World->WorldType == EWorldType::Game || World->WorldType == EWorldType::PIE);
+}
+
+void UCatrunLevelFixSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+	Super::OnWorldBeginPlay(InWorld);
+	FixCandles(InWorld);
+	bEnabled = CVarCatrunWallDither.GetValueOnGameThread() != 0;
+	if (!bEnabled) return;
+	LoadReplacementTable();
+	if (ParentTable.IsEmpty()) return;
+	AppliedFadeStrength = FMath::Clamp(CVarCatrunWallFadeStrength.GetValueOnGameThread(), 0.f, 1.f);
+	for (TActorIterator<AActor> It(&InWorld); It; ++It) FixActor(*It);
+	FixWallControllers(InWorld);
+	SpawnHandle = InWorld.AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateUObject(this, &UCatrunLevelFixSubsystem::FixActor));
+	// A Blueprint may assign its silhouette material again in its own BeginPlay; put ours back.
+	InWorld.GetTimerManager().SetTimer(ReapplyTimer, FTimerDelegate::CreateUObject(this, &UCatrunLevelFixSubsystem::Reapply), .5f, true, 0.f);
+	UE_LOG(LogCatrunLevelFix, Log, TEXT("%s: %d translucent wall slots now dither-masked."), *MapName(InWorld), Bindings.Num());
+}
+
+void UCatrunLevelFixSubsystem::Deinitialize()
+{
+	if (UWorld* World = GetWorld())
+	{
+		World->RemoveOnActorSpawnedHandler(SpawnHandle);
+		World->GetTimerManager().ClearTimer(ReapplyTimer);
+	}
+	Bindings.Reset();
+	Cache.Reset();
+	ParentTable.Reset();
+	Super::Deinitialize();
+}
+
+void UCatrunLevelFixSubsystem::LoadReplacementTable()
+{
+	ParentTable.Reset();
+	for (const auto& Pair : GetDefault<UCatrunLevelFixSettings>()->WallDitherReplacements)
+	{
+		UMaterialInterface* Source = Pair.Key.LoadSynchronous();
+		UMaterialInterface* Masked = Pair.Value.LoadSynchronous();
+		if (Source && Masked && Masked->GetBlendMode() == BLEND_Masked) ParentTable.Add(Source, Masked);
+		else UE_LOG(LogCatrunLevelFix, Warning, TEXT("Wall dither pair skipped: %s -> %s"), *Pair.Key.ToString(), *Pair.Value.ToString());
+	}
+}
+
+UMaterialInterface* UCatrunLevelFixSubsystem::GetWallReplacement(UMaterialInterface* Material)
+{
+	if (!Material || Material->GetBlendMode() != BLEND_Translucent) return nullptr;
+	if (const TObjectPtr<UMaterialInterface>* Found = Cache.Find(Material)) return *Found;
+	// Walk up the parents (MI -> MI -> material) to the first one we have a masked copy of.
+	UMaterialInterface* MaskedParent = nullptr;
+	for (UMaterialInterface* Walk = Material; Walk && !MaskedParent; )
+	{
+		if (const TObjectPtr<UMaterialInterface>* Masked = ParentTable.Find(Walk)) MaskedParent = *Masked;
+		const UMaterialInstance* Instance = Cast<UMaterialInstance>(Walk);
+		Walk = Instance ? Instance->Parent.Get() : nullptr;
+	}
+	UMaterialInterface* Result = nullptr;
+	if (MaskedParent)
+	{
+		// Always an instance (also for a bare parent) so the fade strength can be set on it.
+		UMaterialInstanceDynamic* Instance = UMaterialInstanceDynamic::Create(MaskedParent, this,
+			MakeUniqueObjectName(this, UMaterialInstanceDynamic::StaticClass(), FName(Material->GetName() + TEXT("_Dither"))));
+		if (!Cast<UMaterial>(Material)) Instance->CopyMaterialUniformParameters(Material);
+		Instance->SetScalarParameterValue(FadeStrengthParam, AppliedFadeStrength);
+		Result = Instance;
+	}
+	Cache.Add(Material, Result);
+	return Result;
+}
+
+void UCatrunLevelFixSubsystem::FixActor(AActor* Actor)
+{
+	if (!Actor || !bEnabled || ParentTable.IsEmpty()) return;
+	TInlineComponentArray<UPrimitiveComponent*> Components(Actor);
+	for (UPrimitiveComponent* Component : Components) FixComponent(Component);
+}
+
+void UCatrunLevelFixSubsystem::FixComponent(UPrimitiveComponent* Component)
+{
+	if (!Component) return;
+	const int32 Num = Component->GetNumMaterials();
+	int32 Replaced = 0, AlreadyOurs = 0;
+	for (int32 Slot = 0; Slot < Num; ++Slot)
+	{
+		UMaterialInterface* Current = Component->GetMaterial(Slot);
+		if (Current && Bindings.ContainsByPredicate([&](const FBinding& B) { return B.Component == Component && B.Slot == Slot; }))
+		{
+			++AlreadyOurs;
+			continue;
+		}
+		UMaterialInterface* Replacement = GetWallReplacement(Current);
+		if (!Replacement) continue;
+		Component->SetMaterial(Slot, Replacement);
+		Bindings.Add({ Component, Slot, Current, Replacement });
+		++Replaced;
+	}
+	// Translucent slots cast no shadow before; a component made only of them keeps casting none.
+	if (Replaced > 0 && Replaced + AlreadyOurs == Num && !GetDefault<UCatrunLevelFixSettings>()->bReplacedWallsCastShadow)
+		Component->SetCastShadow(false);
+}
+
+void UCatrunLevelFixSubsystem::Reapply()
+{
+	const float Strength = FMath::Clamp(CVarCatrunWallFadeStrength.GetValueOnGameThread(), 0.f, 1.f);
+	if (Strength != AppliedFadeStrength)
+	{
+		AppliedFadeStrength = Strength;
+		for (const auto& Pair : Cache)
+			if (UMaterialInstanceDynamic* Instance = Cast<UMaterialInstanceDynamic>(Pair.Value))
+				Instance->SetScalarParameterValue(FadeStrengthParam, Strength);
+	}
+	for (FBinding& Binding : Bindings)
+	{
+		UPrimitiveComponent* Component = Binding.Component.Get();
+		UMaterialInterface* Replacement = Binding.Replacement.Get();
+		if (!Component || !Replacement) continue;
+		UMaterialInterface* Current = Component->GetMaterial(Binding.Slot);
+		if (Current == Replacement) continue;
+		// Something else changed the slot. Swap only if it is a translucent wall material again.
+		if (UMaterialInterface* Again = GetWallReplacement(Current))
+		{
+			Component->SetMaterial(Binding.Slot, Again);
+			Binding.Original = Current;
+			Binding.Replacement = Again;
+		}
+	}
+}
+
+void UCatrunLevelFixSubsystem::FixWallControllers(UWorld& World)
+{
+	// Stage3 swaps Opaque <-> Translucent pairs while the cat is behind a wall; its translucent
+	// half becomes the dither-masked copy so a faded wall still reads as one piece.
+	for (TActorIterator<ACatrunWallTransparencyController> It(&World); It; ++It)
+		for (FCatrunWallMaterialPair& Pair : It->MaterialPairs)
+			if (UMaterialInterface* Replacement = GetWallReplacement(Pair.Translucent)) Pair.Translucent = Replacement;
+}
+
+void UCatrunLevelFixSubsystem::FixCandles(UWorld& World) const
+{
+	const TArray<FString>& Fixed = GetDefault<UCatrunLevelFixSettings>()->FixedSightCandles;
+	if (Fixed.IsEmpty()) return;
+	const FString Map = MapName(World);
+	for (TActorIterator<ACatrunCandle> It(&World); It; ++It)
+	{
+		if (!Fixed.Contains(Map + TEXT(":") + It->GetName())) continue;
+		// Half-angle 0: no sweep, and tracking is clamped to the facing direction.
+		It->SweepHalfAngleOverride = 0.f;
+		UE_LOG(LogCatrunLevelFix, Log, TEXT("%s: view fixed (no sweep, no turn)."), *It->GetName());
+	}
+}
+
+#if WITH_EDITOR
+// A source material whose Opacity Mask pin was unconnected may carry "use constant" on that input; the
+// copy keeps it, so the dither node connected later is ignored and the wall never cuts away
+// (M_Stage2_Walls_Occlusion). This clears it on every masked copy; save the assets afterwards.
+static FAutoConsoleCommand GCatrunFixDitherMaskInputs(
+	TEXT("catrun.LevelFix.FixDitherMaskInputs"),
+	TEXT("Editor: clear 'use constant' on the Opacity Mask input of the dither-masked wall copies."),
+	FConsoleCommandDelegate::CreateLambda([]()
+	{
+		for (const auto& Pair : GetDefault<UCatrunLevelFixSettings>()->WallDitherReplacements)
+		{
+			UMaterial* Masked = Cast<UMaterial>(Pair.Value.LoadSynchronous());
+			UMaterialEditorOnlyData* Data = Masked ? Masked->GetEditorOnlyData() : nullptr;
+			if (!Data || !Data->OpacityMask.UseConstant) continue;
+			Masked->Modify();
+			Data->OpacityMask.UseConstant = false;
+			Masked->PostEditChange();
+			Masked->MarkPackageDirty();
+			UE_LOG(LogCatrunLevelFix, Display, TEXT("Cleared constant opacity mask: %s"), *Masked->GetPathName());
+		}
+	}));
+#endif
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCatrunLevelFixDefaultsTest, "Catrun.Rendering.LevelFix.DefaultsResolve",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FCatrunLevelFixDefaultsTest::RunTest(const FString&)
+{
+	const UCatrunLevelFixSettings* Settings = GetDefault<UCatrunLevelFixSettings>();
+	TestEqual(TEXT("Wall pairs"), Settings->WallDitherReplacements.Num(), 16);
+	for (const auto& Pair : Settings->WallDitherReplacements)
+	{
+		UMaterialInterface* Source = Pair.Key.LoadSynchronous();
+		UMaterialInterface* Masked = Pair.Value.LoadSynchronous();
+		TestNotNull(*FString::Printf(TEXT("Source %s"), *Pair.Key.ToString()), Source);
+		TestNotNull(*FString::Printf(TEXT("Masked %s"), *Pair.Value.ToString()), Masked);
+		if (Source) TestEqual(*FString::Printf(TEXT("%s is translucent"), *Pair.Key.ToString()), (int32)Source->GetBlendMode(), (int32)BLEND_Translucent);
+		if (Masked) TestEqual(*FString::Printf(TEXT("%s is masked"), *Pair.Value.ToString()), (int32)Masked->GetBlendMode(), (int32)BLEND_Masked);
+#if WITH_EDITORONLY_DATA
+		const UMaterial* MaskedMaterial = Cast<UMaterial>(Masked);
+		if (MaskedMaterial && MaskedMaterial->GetEditorOnlyData())
+			TestFalse(*FString::Printf(TEXT("%s opacity mask uses the dither node"), *Pair.Value.ToString()), MaskedMaterial->GetEditorOnlyData()->OpacityMask.UseConstant);
+#endif
+	}
+	TestTrue(TEXT("Stage2 Candle_01 fixed"), Settings->FixedSightCandles.Contains(TEXT("/Game/Maps/Stage2:BP_Candle_C_0")));
+	TestTrue(TEXT("Stage2 Candle_02 fixed"), Settings->FixedSightCandles.Contains(TEXT("/Game/Maps/Stage2:BP_Candle_C_1")));
+	return true;
+}
+#endif
