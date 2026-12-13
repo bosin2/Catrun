@@ -42,6 +42,10 @@ private:
  UWidget* CloneRowWidget(UWidget* Source, UCheckBox* SourceBox, FName BoxName, const FText& Label, UCheckBox*& OutBox, bool& bLabelSet);
  UFUNCTION() void HandleArmorAreaChanged(bool bIsChecked);
  UFUNCTION() void HandleInfiniteStaminaChanged(bool bIsChecked);
+ /** Screen mode "전체화면" (index 3 of WindowModeCombo), added and applied from C++. */
+ static FText FullscreenOption();
+ void SelectFullscreenIfActive();
+ UFUNCTION() void HandleApplyFullscreen();
  UPROPERTY(Transient) TObjectPtr<UCheckBox> ArmorAreaCheckBox;
  UPROPERTY(Transient) TObjectPtr<UCheckBox> InfiniteStaminaCheckBox;
  bool bStageRestartPending = false;

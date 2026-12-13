@@ -18,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Framework/Application/SlateApplication.h"
 #include "LevelFlow/CatrunLevelFlow.h"
+#include "GameFramework/GameUserSettings.h"
 namespace
 {
  // Copies the authored look of a widget or slot. Hierarchy, slots, navigation objects and event
@@ -38,6 +39,14 @@ namespace
 void UCatrunSettingsWidget::NativeOnInitialized()
 {
  Super::NativeOnInitialized();
+ // 2026-12-13 user: the screen mode list offers borderless window and fullscreen. The authored list stops at
+ // "테두리 없는 창" (index 2); fullscreen is index 3 and is handled here (the BP leaves unknown indices alone).
+ if (!IsDesignTime())
+ {
+  if (auto* Combo=Cast<UComboBoxString>(GetWidgetFromName(TEXT("WindowModeCombo"))); Combo && Combo->FindOptionIndex(FullscreenOption().ToString())==INDEX_NONE)
+   Combo->AddOption(FullscreenOption().ToString());
+  if (auto* Apply=Cast<UButton>(GetWidgetFromName(TEXT("ApplyButton")))) Apply->OnClicked.AddUniqueDynamic(this, &ThisClass::HandleApplyFullscreen);
+ }
  // Before the Slate widgets are built, so the new rows are in their final place from the start.
  if (IsDesignTime() || !WidgetTree || !UCatrunUserSettings::IsDeveloperModeAvailable()) return;
  ArmorAreaCheckBox = AddDeveloperRow(TEXT("NoArmorCaptureCheckBox"), TEXT("ArmorAreaCheckBox"),
@@ -132,12 +141,33 @@ void UCatrunSettingsWidget::NativeConstruct()
  if (ArmorAreaCheckBox) ArmorAreaCheckBox->SetIsChecked(UCatrunUserSettings::IsArmorAreaDebugEnabled());
  if (InfiniteStaminaCheckBox) InfiniteStaminaCheckBox->SetIsChecked(UCatrunUserSettings::IsInfiniteStaminaEnabled());
  OnSettingsDraftInitialized();
+ SelectFullscreenIfActive();
+}
+FText UCatrunSettingsWidget::FullscreenOption() { return NSLOCTEXT("Catrun","FullscreenOption","전체화면"); }
+void UCatrunSettingsWidget::SelectFullscreenIfActive()
+{
+ auto* Combo=Cast<UComboBoxString>(GetWidgetFromName(TEXT("WindowModeCombo")));
+ const UGameUserSettings* User=GEngine ? GEngine->GetGameUserSettings() : nullptr;
+ if (Combo && User && User->GetFullscreenMode()==EWindowMode::Fullscreen)
+  Combo->SetSelectedOption(FullscreenOption().ToString());
+}
+void UCatrunSettingsWidget::HandleApplyFullscreen()
+{
+ // Runs alongside the BP ApplyDraft (which ignores this index); either order ends in fullscreen.
+ auto* Combo=Cast<UComboBoxString>(GetWidgetFromName(TEXT("WindowModeCombo")));
+ UGameUserSettings* User=GEngine ? GEngine->GetGameUserSettings() : nullptr;
+ if (!Combo || !User || Combo->GetSelectedOption()!=FullscreenOption().ToString()) return;
+ User->SetFullscreenMode(EWindowMode::Fullscreen);
+ User->SetScreenResolution(User->GetDesktopResolution()); // exclusive fullscreen at the monitor's own size
+ User->ApplyResolutionSettings(false);
+ User->SaveSettings();
 }
 void UCatrunSettingsWidget::InitializeSettingsDraft()
 {
  const auto* Settings=UCatrunUserSettings::GetCatrunUserSettings();
  DraftBindings=Settings ? Settings->GetKeyboardBindings() : FCatrunKeyboardBindings();
  OnSettingsDraftInitialized();
+ SelectFullscreenIfActive();
 }
 void UCatrunSettingsWidget::ResetDraftKeys() { DraftBindings=FCatrunKeyboardBindings(); OnSettingsDraftInitialized(); }
 FKey UCatrunSettingsWidget::GetDraftKey(ECatrunInputSlot BindingSlot) const { return DraftBindings.Get(BindingSlot); }

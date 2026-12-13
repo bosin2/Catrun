@@ -29,6 +29,8 @@ class CATRUN_API ACatrunOpeningDirector : public AActor
 public:
     ACatrunOpeningDirector();
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Opening") bool bAutoStart=true;
+    /** 2026-12-13 user: the MainMenu "replay opening" button is removed. Kept as a switch, off. */
+    UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Opening") bool bShowReplayButton=false;
     UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Opening") TSubclassOf<UCatrunOpeningPlayerWidget> OpeningClass;
     UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Opening") TSubclassOf<UUserWidget> MainMenuClass;
     UFUNCTION(BlueprintCallable,Category="Opening") void ReplayOpening();

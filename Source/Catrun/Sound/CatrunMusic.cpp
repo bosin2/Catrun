@@ -52,7 +52,8 @@ UCatrunMusicSettings::UCatrunMusicSettings()
 		MapMusic(TEXT("Stage2"), TEXT("SW_BGM_Stage2_Loop"), true),
 		MapMusic(TEXT("Stage3"), TEXT("SW_BGM_Stage3_Loop"), true),
 	};
-	OpeningTrack = MusicAsset(TEXT("SW_BGM_Tutorial_Loop"));
+	// 2026-12-13 user: the opening movie plays with its own rain only, no music under it.
+	OpeningTrack = nullptr;
 	ChaseTrack = MusicAsset(TEXT("SW_BGM_Chase_Loop"));
 	HallTrack = MusicAsset(TEXT("SW_BGM_EndingHall_Loop"));
 }

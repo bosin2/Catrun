@@ -78,7 +78,7 @@ void ACatrunOpeningDirector::PollMenu()
         WaitingSeconds=0;
     }
     if (!PC || !PC->IsLocalController())return;
-    if (!ReplayControl)
+    if (!ReplayControl && bShowReplayButton)
     {
         ReplayControl=CreateWidget<UCatrunOpeningReplayWidget>(PC);
         if (ReplayControl)

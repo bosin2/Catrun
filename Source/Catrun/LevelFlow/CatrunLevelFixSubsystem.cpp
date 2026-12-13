@@ -58,6 +58,38 @@ UCatrunLevelFixSettings::UCatrunLevelFixSettings()
 		AddPair(WallDitherReplacements, Source, DitherRoot, TEXT("_DitherMasked"));
 		AddPair(WallFrontFadeReplacements, Source, FrontFadeRoot, TEXT("_FrontFade"));
 	}
+	// 2026-12-13 (user: "light behind the outer walls breaks into black pixels, like lag"): the masked occluders
+	// (doors, gate frame, bookshelf, Stage3 props) faded with DitherTemporalAA down to ~12 %, which TSR cannot
+	// resolve while the camera moves. Their front-fade copies (Scripts/CineSets/RenderBlock20261213/
+	// make_prop_front_fade.py) keep the same fade value as smooth translucency.
+	const TCHAR* S3 = TEXT("/Game/Environment/Stage3/");
+	const TCHAR* Props[] = {
+		TEXT("GothicRevision_20261125/CameraReadability/M_Cutaway_d4022dc3fa29"),
+		TEXT("GothicRevision_20261125/CameraReadability/M_Cutaway_c23d967537f8"),
+		TEXT("GothicRevision_20261125/CameraReadability/M_Cutaway_ad95d69e3d52"),
+		TEXT("GothicRevision_20261125/CameraReadability/M_Cutaway_72cd9beeae53"),
+		TEXT("FinalGuard/Materials/M_S3_wood_Occlusion"), TEXT("FinalGuard/Materials/M_S3_steel_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_steel_DeviceReadability"), TEXT("FinalGuard/Materials/M_S3_mortar_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_limestone_Occlusion"), TEXT("FinalGuard/Materials/M_S3_limestone_DeviceReadability"),
+		TEXT("FinalGuard/Materials/M_S3_leather_Occlusion"), TEXT("FinalGuard/Materials/M_S3_iron_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_iron_DeviceReadability"), TEXT("FinalGuard/Materials/M_S3_guard_pennon_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_grand_pennon_Occlusion"), TEXT("FinalGuard/Materials/M_S3_dressed_stone_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_dressed_stone_DeviceReadability"), TEXT("FinalGuard/Materials/M_S3_cloth_Occlusion"),
+		TEXT("FinalGuard/Materials/M_S3_brass_Occlusion"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_wood_Occlusion_26898ef3"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_limestone_Occlusion_32f0a66c"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_iron_Occlusion_d9ab5f17"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_iron_DeviceReadability_9aa6b255"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_guard_pennon_Occlusion_e0fc6a85"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_grand_pennon_Occlusion_8cd23a7f"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_dressed_stone_Occlusion_383dff3a"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_cloth_Occlusion_65db74da"),
+		TEXT("ColorCorrection_20261125/Parents/M_CC_S3_brass_Occlusion_77c6ec79") };
+	for (const TCHAR* Prop : Props) AddPair(WallFrontFadeReplacements, FString(S3) + Prop, FrontFadeRoot, TEXT("_FrontFade"));
+	const TCHAR* Repairs = TEXT("/Game/Environment/Shared/Castle/Architecture/OcclusionRepairs/");
+	for (const TCHAR* Prop : { TEXT("Stage1Door/M_Stage1Door_MaskedOcclusion"),
+		TEXT("Run_20261112_225554_243970/M_Room1Bookshelf_MaskedOcclusion"), TEXT("Run_20261112_225554_243970/M_GateFrame_MaskedOcclusion") })
+		AddPair(WallFrontFadeReplacements, FString(Repairs) + Prop, FrontFadeRoot, TEXT("_FrontFade"));
 	// Stage2 Candle_01 / Candle_02 (user request 2026-12-07): the view stays where the candle faces.
 	FixedSightCandles = { TEXT("/Game/Maps/Stage2:BP_Candle_C_0"), TEXT("/Game/Maps/Stage2:BP_Candle_C_1") };
 }
@@ -118,7 +150,10 @@ void UCatrunLevelFixSubsystem::LoadReplacementTable()
 
 UMaterialInterface* UCatrunLevelFixSubsystem::GetWallReplacement(UMaterialInterface* Material)
 {
-	if (!Material || Material->GetBlendMode() != BLEND_Translucent) return nullptr;
+	// Translucent walls, plus the dither-masked prop occluders (front-fade table only).
+	if (!Material) return nullptr;
+	const EBlendMode Blend = Material->GetBlendMode();
+	if (Blend != BLEND_Translucent && !(bFrontFade && Blend == BLEND_Masked)) return nullptr;
 	if (const TObjectPtr<UMaterialInterface>* Found = Cache.Find(Material)) return *Found;
 	// Walk up the parents (MI -> MI -> material) to the first one we have a copy of.
 	UMaterialInterface* MaskedParent = nullptr;
@@ -153,7 +188,7 @@ void UCatrunLevelFixSubsystem::FixComponent(UPrimitiveComponent* Component)
 {
 	if (!Component) return;
 	const int32 Num = Component->GetNumMaterials();
-	int32 Replaced = 0, AlreadyOurs = 0;
+	int32 Replaced = 0, AlreadyOurs = 0, ReplacedMasked = 0;
 	for (int32 Slot = 0; Slot < Num; ++Slot)
 	{
 		UMaterialInterface* Current = Component->GetMaterial(Slot);
@@ -165,13 +200,15 @@ void UCatrunLevelFixSubsystem::FixComponent(UPrimitiveComponent* Component)
 		}
 		UMaterialInterface* Replacement = GetWallReplacement(Current);
 		if (!Replacement) continue;
+		if (Current->GetBlendMode() == BLEND_Masked) ++ReplacedMasked;
 		Component->SetMaterial(Slot, Replacement);
 		MarkFrontLayer(Component);
 		Bindings.Add({ Component, Slot, Current, Replacement });
 		++Replaced;
 	}
 	// Translucent slots cast no shadow before; a component made only of them keeps casting none.
-	if (Replaced > 0 && Replaced + AlreadyOurs == Num && !GetDefault<UCatrunLevelFixSettings>()->bReplacedWallsCastShadow)
+	// Masked props did cast one: their copies cast it as masked, so leave the component as it was.
+	if (Replaced > 0 && ReplacedMasked == 0 && Replaced + AlreadyOurs == Num && !GetDefault<UCatrunLevelFixSettings>()->bReplacedWallsCastShadow)
 		Component->SetCastShadow(false);
 }
 
@@ -270,9 +307,11 @@ bool FCatrunLevelFixDefaultsTest::RunTest(const FString&)
 {
 	const UCatrunLevelFixSettings* Settings = GetDefault<UCatrunLevelFixSettings>();
 	TestEqual(TEXT("Wall pairs"), Settings->WallDitherReplacements.Num(), 16);
-	TestEqual(TEXT("Front fade pairs"), Settings->WallFrontFadeReplacements.Num(), 16);
+	// 16 wall parents + 31 dither-masked prop occluders (2026-12-13).
+	TestEqual(TEXT("Front fade pairs"), Settings->WallFrontFadeReplacements.Num(), 47);
 	for (const auto& Pair : Settings->WallFrontFadeReplacements)
 	{
+		TestNotNull(*FString::Printf(TEXT("Front fade source %s"), *Pair.Key.ToString()), Pair.Key.LoadSynchronous());
 		const UMaterial* Copy = Cast<UMaterial>(Pair.Value.LoadSynchronous());
 		TestNotNull(*FString::Printf(TEXT("Front fade %s"), *Pair.Value.ToString()), Copy);
 		if (!Copy) continue;

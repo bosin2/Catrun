@@ -1,5 +1,33 @@
 # Catrun 작업 인계
 
+## 2026-12-13 (2) — 메뉴·오프닝 BGM·벽 깜빡임·Stage2 첫 철창·전체화면 (미커밋)
+
+- **오프닝 다시보기 버튼 제거**: `ACatrunOpeningDirector::bShowReplayButton=false`(새 UPROPERTY). 버튼은 만들지 않고, 나머지 코드는 null 검사로 그대로 둠.
+- **오프닝 영상 BGM 제거**: `UCatrunMusicSettings::OpeningTrack=nullptr`(`CatrunMusic.cpp`). 영상 mp4 안의 빗소리·천둥·발소리만 남음.
+- **바깥 벽 뒤 조명 깨짐**(테스터: "큰 픽셀로 깨짐", 사용자: 바깥 벽 뒤 조명이 검은 픽셀로 렉처럼 깨짐)
+  - 원인: 문·문틀·책장과 Stage3 가림 소품의 가림 재질이 Masked + `DitherTemporalAA`로 12%까지 투명해짐. 카메라가 움직이면 TSR이 이 디더를 풀지 못해 검은·밝은 픽셀 덩어리가 끌려 다님. 처음 찾은 곳은 Stage1 `S1_Door_LowerHall_East_Open`의 `M_Stage1Door_MaskedOcclusion`.
+  - 수정 1: 디더 가림 재질 31개를 `/Game/Systems/Camera/Occlusion/FrontFade/<이름>_FrontFade`로 복사함. 투명도는 같고, 부드러운 반투명에 맨 앞 겹만 남김(벽 front-fade와 같은 방식). `CatrunLevelFixSubsystem` 생성자의 `WallFrontFadeReplacements`에 연결해 레벨 시작 때 바꿔 끼움(Masked 원본도 받도록 `GetWallReplacement` 확장). Masked였던 소품은 그림자를 계속 드리움. 원본 재질은 그대로임. 스크립트: `Scripts/CineSets/RenderBlock20261213/make_prop_front_fade.py`.
+  - 수정 2: FrontFade 47개 전부의 맨 앞 겹 판정을 계단에서 부드러운 경사로 바꿈. 거의 붙은 벽·천장 조각이 TSR 지터마다 체크무늬로 깜빡이던 것이 줄었음. 스크립트: `soften_front_layer.py`, 백업: `Saved/RenderBlock20261213/Before/FrontFade/`.
+  - 비교 촬영: `Saved/CineSets20261202/renderblock_fix01/before_after.png`, `renderblock_fix02/nearest.png`.
+- **Stage2 첫 철창 열림**: 8da90c6에서 `S2_Gate_11_Bars`가 문틀(1375,3210,-20)에서 시작점 뒤(1375,3950,-20)로 옮겨져 있었음. 8da90c6^의 값으로 되돌림. 실행해도 문틀에 닫힌 채로 남는 것 확인. 백업: `Saved/RenderBlock20261213/Before/Stage2.umap`. SoundTest_Stage2는 건드리지 않음.
+- **본 연출은 스페이스바로 스킵**: 새 `UCatrunCinematicSkipSubsystem`(월드 서브시스템, Slate 입력 전처리기)이 스페이스바 하나로 처리함.
+  - 오프닝 영상: 기존 규칙(본 적 있음 = `CanSkipOpening`) 그대로, 이제 키가 연결됨. 단, 본 오프닝은 원래 자동 재생되지 않음(다시보기 버튼도 제거됨).
+  - 엔딩 결과 연출: 기존 `SkipPreviouslySeenEnding`.
+  - 레벨 시퀀스(Stage2 포털 도착 등): 끝까지 한 번 본 시퀀스 경로를 `GameUserSettings.ini [/Script/Catrun.CatrunCinematicSkip] SeenSequences`에 기록함. 다음부터는 스페이스를 누르면 검은 화면 뒤에서 남은 부분을 약 0.1초 만에 빨리 돌림. 이벤트와 OnFinished는 정상 종료 때와 같이 실행됨.
+  - 엔딩(`/ClaudeEnding*`, BlackCatEnding)과 엘리베이터 시퀀스는 각자의 흐름에 맡김.
+  - 검사: Stage2 포털 도착에서 처음엔 스킵 거부 → 끝까지 보면 기록 → 재진입 후 스킵하면 0.09초 만에 끝남, 고양이 위치·게임 카메라 동일, 화면 정상(`Saved/CineSets20261202/skip04`, `skip06/after_skip.png`).
+- **설정 화면 모드에 "전체화면" 추가**: `UCatrunSettingsWidget`이 `WindowModeCombo`에 4번째 항목을 넣음. 적용 버튼에 연결되어 `EWindowMode::Fullscreen`으로 바꾸고 해상도는 데스크톱 해상도로 맞춤. 다시 열면 선택이 유지됨. BP는 바꾸지 않음. 검사: `Saved/CineSets20261202/settingsfs03/settings.json`.
+
+## 2026-12-13 — 엔딩 시네마틱 베일 불투명도↑ + 마왕 표정 움직임 (미커밋)
+
+- 사용자 지시 "시네마틱 베일 너무 투명, 엔딩 때 마왕 표정 움직이게". 대상은 Stage3에 연결된 `Run_claude_end19` 엔딩 3종(E1 도착·A 떠남·B 남음)과 선택 대기 루프 `Run_claude_breath02/AN_Maou_Ending_WaitBreath`.
+- 베일: `Run_claude_end19/M_Ending_VeilSheer`의 Opacity를 0.9에서 0.97로 올림. 이제 눈이 거의 안 보임.
+- 표정: SK_Maou_v3의 VRoid 모프(`Fcl_*` 56개) 커브를 클립마다 다시 씀. 눈 깜빡임, 숨쉬는 입, 입술 떨림, 놀람→웃음→작은 웃음소리 같은 변화를 넣음. 베일이 눈·눈썹을 가리므로 표정은 주로 입으로 드러남.
+  - end19 클립 6개와 WaitBreath는 그 자리에서 수정함.
+  - E1 앞부분(0~345프레임)에 쓰는 공용 클립 Idle/Run/SuddenStop/CatchBreath는 원본을 그대로 두고, `ClaudeEnding20261203/MaouFace20261213/*_Face`로 복사해 표정을 넣은 뒤 `LS_Ending_MaouArrive`만 복사본을 가리키게 함. Stage3 맵은 저장하지 않음.
+  - 뼈 포즈는 바뀌지 않음(수정 전후 비교 1e-3 이내).
+- 스크립트: `Scripts/CineSets/MaouFace20261213/`(probe.py, apply.py — 표정 키는 face_* 함수). 수정 전 백업: `Saved/CineSets20261202/maouface_apply01/Before/`. 촬영본: `claude_end19_{e1,a,b}_face01/`.
+
 ## 2026-12-07 — MainMenu·Tutorial 침대의 누운 마왕을 최신 마왕으로 교체 (미커밋)
 
 - 옛 `SK_DemonKing_A`(수면 루프) 액터를 삭제하고 `SK_Tutorial_Maou_Sleeping`(새 마왕, `A_Maou_Sleep_Loop` animationscale01판, DeskMaterials 재질)을 배치. 머리가 베개에 얹히도록 옛 위치 + (56,0,3)cm, 머리 쪽 8° 들어 올림. Zzz·베개·카메라·고양이는 그대로.
